@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="theme-color" content="#320b06">
-<title>PRIDE CARROM PRO</title>
+<title>PRIDE CARROM ROYAL</title>
 <style>
 :root{
   --gold-light:#ffe699;
@@ -16,7 +16,7 @@
 html,body{
   margin:0;
   min-height:100%;
-  background:radial-gradient(circle at 50% 38%, #751e14 0%, #440e09 52%, #1f0402 100%);
+  background:radial-gradient(circle at 50% 38%, #7a1f14 0%, #440e09 52%, #1d0402 100%);
   color:#fff;
   font-family:'Segoe UI',Roboto,Arial,Helvetica,sans-serif;
   overflow-x:hidden;
@@ -40,21 +40,21 @@ body{
 }
 
 .p-card{
-  background:linear-gradient(180deg, rgba(84,48,30,0.9), rgba(44,20,12,0.95));
-  border:1.5px solid #8a5a36;
+  background:linear-gradient(180deg, rgba(84,48,30,0.92), rgba(44,20,12,0.96));
+  border:1.5px solid #96633c;
   border-radius:14px;
   padding:6px 6px 8px;
   text-align:center;
-  box-shadow:0 6px 14px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.2);
+  box-shadow:0 6px 14px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.22);
   transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .p-card.right{
-  background:linear-gradient(180deg, rgba(66,46,44,0.9), rgba(34,20,20,0.95));
-  border-color:#6e5452;
+  background:linear-gradient(180deg, rgba(66,46,44,0.92), rgba(34,20,20,0.96));
+  border-color:#755856;
 }
 .p-card.active-turn{
   border-color:#2ee66b;
-  box-shadow:0 0 16px rgba(46, 230, 107, 0.45), 0 6px 14px rgba(0,0,0,0.65);
+  box-shadow:0 0 16px rgba(46, 230, 107, 0.5), 0 6px 14px rgba(0,0,0,0.65);
   transform:translateY(-2px);
 }
 
@@ -138,17 +138,17 @@ body{
 
 /* Canvas Board Container */
 .arena{
-  width:min(95vw, 490px);
+  width:min(95vw, 495px);
   aspect-ratio:1;
   position:relative;
-  border-radius:5.5%;
-  box-shadow:0 20px 44px rgba(0,0,0,0.9);
+  border-radius:5.8%;
+  box-shadow:0 22px 48px rgba(0,0,0,0.92), 0 0 0 2px #2c1306;
 }
 canvas#gameCanvas{
   width:100%;
   height:100%;
   display:block;
-  border-radius:5.5%;
+  border-radius:5.8%;
   touch-action:none;
   cursor:grab;
 }
@@ -187,7 +187,7 @@ canvas#gameCanvas:active{cursor:grabbing}
 /* Footer Controls */
 .footer-bar{
   width:100%;
-  max-width:490px;
+  max-width:495px;
   margin:16px auto 0;
   display:flex;
   align-items:center;
@@ -262,114 +262,4 @@ canvas#gameCanvas:active{cursor:grabbing}
           </linearGradient>
         </defs>
         <path d="M72 19 L76 7 L85 14 L90 4 L95 14 L104 7 L108 19 Z" fill="url(#goldRim)" stroke="#4a2805" stroke-width="1.2"/>
-        <path d="M24 26 Q24 19 34 19 L146 19 Q156 19 156 26 L166 32 Q170 44 166 56 L154 63 Q90 69 26 63 L14 56 Q10 44 14 32 Z" fill="url(#goldPlaque)" stroke="url(#goldRim)" stroke-width="3.2"/>
-        <path d="M28 24 L152 24 L160 34 Q163 44 160 53 L150 58 Q90 63 30 58 L20 53 Q17 44 20 34 Z" fill="none" stroke="#ffd97d" stroke-width="1" opacity="0.75"/>
-        <text x="90" y="39" text-anchor="middle" fill="#ffe699" font-size="16" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">PRIDE</text>
-        <text x="90" y="55" text-anchor="middle" fill="#ffd269" font-size="16" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">CARROM</text>
-      </svg>
-    </div>
-    <div class="pot-row">🪙 <span id="potVal">5,000</span></div>
-    <div class="pot-label">ROOM POT</div>
-  </div>
-
-  <!-- Player 2 (AI) -->
-  <div class="p-card right" id="cardP2">
-    <div class="avatar-frame">
-      <svg viewBox="0 0 64 64" fill="#455a64">
-        <circle cx="32" cy="22" r="12"/>
-        <path d="M12 58 C12 42, 52 42, 52 58 Z"/>
-      </svg>
-    </div>
-    <span class="p-name">PLAYER 2</span>
-    <div class="p-score-box"><span id="score2">0</span> <span class="badge-coin white"></span></div>
-  </div>
-</header>
-
-<main class="arena">
-  <canvas id="gameCanvas" width="1000" height="1000"></canvas>
-</main>
-
-<!-- Striker Position Slider -->
-<div class="slider-wrap">
-  <input type="range" id="strikerSlider" min="225" max="775" value="500" step="2" aria-label="Position Striker">
-</div>
-
-<!-- Golden Controls -->
-<div class="footer-bar">
-  <button class="gold-circle-btn" onclick="resetMatch()" title="New Match">↻</button>
-  <div class="turn-pill" id="turnBanner">YOUR TURN</div>
-  <button class="gold-circle-btn" id="soundBtn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
-</div>
-
-<script>
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-const slider = document.getElementById('strikerSlider');
-const turnBanner = document.getElementById('turnBanner');
-const cardP1 = document.getElementById('cardP1');
-const cardP2 = document.getElementById('cardP2');
-const score1El = document.getElementById('score1');
-const score2El = document.getElementById('score2');
-
-// Board Coordinate Space: 1000 x 1000
-const FRAME = 46;
-const PLAY_MIN = FRAME;
-const PLAY_MAX = 1000 - FRAME;
-const POCKET_R = 38;
-const POCKETS = [
-  { x: FRAME + 32, y: FRAME + 32 },
-  { x: 1000 - FRAME - 32, y: FRAME + 32 },
-  { x: FRAME + 32, y: 1000 - FRAME - 32 },
-  { x: 1000 - FRAME - 32, y: 1000 - FRAME - 32 }
-];
-
-// Pre-rendered Static Board Canvas for Ultra-Crisp 60fps Performance
-const boardCache = document.createElement('canvas');
-boardCache.width = 1000;
-boardCache.height = 1000;
-const bctx = boardCache.getContext('2d');
-
-// Synthesized Web Audio Sound Engine
-let audioCtx = null, soundEnabled = true;
-function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-}
-function playClack(intensity = 0.5) {
-  if (!soundEnabled) return;
-  initAudio();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'triangle';
-  const freq = 650 + Math.random() * 280 + intensity * 300;
-  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.055);
-  gain.gain.setValueAtTime(Math.min(0.45, intensity * 0.45), audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(); osc.stop(audioCtx.currentTime + 0.065);
-}
-function playPocketSound() {
-  if (!soundEnabled) return;
-  initAudio();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(280, audioCtx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(85, audioCtx.currentTime + 0.22);
-  gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(); osc.stop(audioCtx.currentTime + 0.25);
-}
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
-}
-
-// Draw High-Detail Carrom Board & Rainbow Phoenix once into boardCache
-function renderStaticBoard() {
-  bctx.clearRect(0, 0, 1000, 1000);
-
-  // 1. Rich Wood Outer Frame
-  const frameGrad = bctx.createLinearGradient(0, 0, 1000, 1
+        <path d="M24 26 Q24 19 34 19 L146 19 Q
