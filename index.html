@@ -83,4 +83,79 @@ body{padding:12px 10px 22px;overflow-x:hidden}
   display:inline-block;
 }
 .mini-coin.black{
-  background:radial-gradient
+  background:radial-gradient(circle at 35% 30%, #777, #111 70%);
+  border:1.5px solid #444;
+}
+.mini-coin.white{
+  background:radial-gradient(circle at 35% 30%, #fff, #d7c3a3 75%);
+  border:1.5px solid #a88d67;
+}
+
+.center-pot{
+  text-align:center;
+}
+.brand-badge{
+  background:linear-gradient(180deg, #5e1914, #2b0806);
+  border:2px solid #e5b557;
+  border-radius:12px;
+  padding:4px 14px;
+  font-weight:900;
+  font-size:clamp(13px, 3vw, 18px);
+  color:#ffd573;
+  text-shadow:0 2px 4px #000;
+  box-shadow:0 4px 12px #0009;
+  letter-spacing:1px;
+}
+.pot-val{
+  margin-top:4px;
+  font-size:clamp(16px, 3.5vw, 22px);
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 2px 5px #000;
+}
+.pot-val small{
+  display:block;
+  font-size:9px;
+  color:#f3c66f;
+  letter-spacing:1.5px;
+}
+
+/* Carrom Board Styling */
+.arena{
+  width:min(95vw, 560px);
+  margin:8px auto 0;
+  position:relative;
+}
+.board{
+  width:100%;
+  aspect-ratio:1;
+  position:relative;
+  padding:3.2%;
+  border-radius:6%;
+  background:linear-gradient(145deg, #2b180e, #140a05);
+  box-shadow:0 20px 45px rgba(0,0,0,0.85), inset 0 2px 3px rgba(255,255,255,0.2);
+  overflow:hidden;
+}
+
+/* 4 Orange Corner Bumpers */
+.corner-bumper{
+  position:absolute;
+  width:15%;
+  height:15%;
+  background:radial-gradient(circle at 50% 50%, #ff9800, #e65100);
+  z-index:1;
+}
+.cb-tl{top:0;left:0;border-bottom-right-radius:40%}
+.cb-tr{top:0;right:0;border-bottom-left-radius:40%}
+.cb-bl{bottom:0;left:0;border-top-right-radius:40%}
+.cb-br{bottom:0;right:0;border-top-left-radius:40%}
+
+.surface{
+  width:100%;
+  height:100%;
+  position:relative;
+  z-index:2;
+  border-radius:4.5%;
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(1deg, rgba(13
