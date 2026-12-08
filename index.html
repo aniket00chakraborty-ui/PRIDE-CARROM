@@ -3,20 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#3a0d08">
+<meta name="theme-color" content="#2b0905">
 <title>PRIDE CARROM</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
   min-height:100vh;
-  background:#3b0d08;
-  background-image:radial-gradient(circle at 50% 40%, #7a1c12 0%, #3b0d08 60%, #1c0301 100%);
+  background:#2b0905;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(145, 36, 20, 0.85) 0%, rgba(56, 12, 6, 0.96) 55%, #170301 100%);
   color:#fff;
   font-family:Arial,Helvetica,sans-serif;
   padding:12px 10px 24px;
   overflow-x:hidden;
+  user-select:none;
 }
+
+/* Top Header */
 .top{
+  width:94vw;
   max-width:520px;
   margin:0 auto 12px;
   display:flex;
@@ -28,38 +33,45 @@ body{
   display:flex;
   align-items:center;
   gap:8px;
-  background:rgba(25,8,5,0.65);
-  border:1.5px solid #784228;
-  border-radius:12px;
+  background:linear-gradient(180deg, rgba(58, 22, 14, 0.88), rgba(28, 9, 5, 0.92));
+  border:1.5px solid #7d472a;
+  border-radius:14px;
   padding:6px 10px;
+  box-shadow:0 6px 14px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,215,150,0.2);
 }
 .avatar{
-  width:42px;height:42px;border-radius:8px;
-  background:#546e7a;border:2px solid #90a4ae;
+  width:42px;height:42px;border-radius:9px;
+  background:linear-gradient(180deg,#607d8b,#37474f);
+  border:2px solid #90a4ae;
   display:flex;align-items:center;justify-content:center;
-  font-size:20px;
+  font-size:20px;box-shadow:inset 0 2px 4px rgba(255,255,255,0.25);
 }
-.avatar.active{background:#1976d2;border-color:#2ecc71;box-shadow:0 0 10px #2ecc71}
-.p-name{font-size:11px;font-weight:bold;letter-spacing:0.5px}
+.avatar.active{
+  background:linear-gradient(180deg,#2196f3,#0d47a1);
+  border-color:#2ecc71;
+  box-shadow:0 0 12px rgba(46,204,113,0.75);
+}
+.p-name{font-size:11px;font-weight:bold;letter-spacing:0.5px;color:#f5dec3}
 .p-score{font-size:19px;font-weight:900;color:#ffd573;display:flex;align-items:center;gap:5px;margin-top:2px}
 .dot-b,.dot-w{width:16px;height:16px;border-radius:50%;display:inline-block}
-.dot-b{background:#1a1a1a;border:1.5px solid #666}
-.dot-w{background:#f5e6cc;border:1.5px solid #a88d67}
+.dot-b{background:radial-gradient(circle at 35% 30%,#666,#111);border:1.5px solid #444}
+.dot-w{background:radial-gradient(circle at 35% 30%,#fff,#d7c3a3);border:1.5px solid #a88d67}
 
 .center-title{text-align:center}
 .badge{
-  background:linear-gradient(180deg,#6e2216,#2e0a05);
-  border:2px solid #e5b557;border-radius:10px;
-  padding:5px 12px;font-size:13px;font-weight:900;
+  background:linear-gradient(180deg,#7c2918,#360c06);
+  border:2px solid #e5b557;border-radius:12px;
+  padding:5px 14px;font-size:13px;font-weight:900;
   color:#ffd573;letter-spacing:0.8px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.7), inset 0 1px 2px rgba(255,245,190,0.45);
 }
-.pot{font-size:17px;font-weight:900;color:#ffd573;margin-top:4px}
-.pot span{display:block;font-size:9px;color:#e0b070;letter-spacing:1px}
+.pot{font-size:18px;font-weight:900;color:#ffd573;margin-top:4px;text-shadow:0 2px 4px #000}
+.pot span{display:block;font-size:9px;color:#e0b070;letter-spacing:1.2px}
 
-/* Board Wrapper using padding-bottom 100% (100% compatible with all Android/iOS WebViews) */
+/* Natural Rosewood & Plywood Carrom Board */
 .board-wrap{
-  width:92vw;
-  max-width:500px;
+  width:94vw;
+  max-width:520px;
   margin:0 auto;
   position:relative;
 }
@@ -67,38 +79,77 @@ body{
   width:100%;
   padding-bottom:100%;
   position:relative;
-  background:#4a2611;
-  border-radius:24px;
-  box-shadow:0 16px 35px rgba(0,0,0,0.85), inset 0 0 0 3px #291306;
+  /* Rich Varnished Rosewood Frame */
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 11px),
+    linear-gradient(145deg, #693818 0%, #3d1d0a 50%, #240f04 100%);
+  border-radius:26px;
+  box-shadow:
+    0 22px 45px rgba(0,0,0,0.9),
+    inset 0 2px 3px rgba(255,225,185,0.35),
+    inset 0 -3px 6px rgba(0,0,0,0.85),
+    0 0 0 2.5px #1f0c03;
   overflow:hidden;
 }
-.bumper{position:absolute;width:15%;height:15%;background:#ef6c00;z-index:1}
-.b1{top:0;left:0;border-bottom-right-radius:35%}
-.b2{top:0;right:0;border-bottom-left-radius:35%}
-.b3{bottom:0;left:0;border-top-right-radius:35%}
-.b4{bottom:0;right:0;border-top-left-radius:35%}
 
+/* Mitered Wood Frame Corner Joints */
+.board::before,.board::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(45deg, transparent 49.6%, rgba(20,8,2,0.75) 50%, transparent 50.4%),
+    linear-gradient(-45deg, transparent 49.6%, rgba(20,8,2,0.75) 50%, transparent 50.4%);
+}
+
+/* Leather/Rubber Corner Bumpers */
+.bumper{
+  position:absolute;width:15.2%;height:15.2%;
+  background:radial-gradient(circle at 40% 40%, #ff9e22 0%, #e65c00 70%, #9e3800 100%);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,0.45), inset 0 -2px 5px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.7);
+  z-index:2;
+}
+.b1{top:0;left:0;border-bottom-right-radius:38%}
+.b2{top:0;right:0;border-bottom-left-radius:38%}
+.b3{bottom:0;left:0;border-top-right-radius:38%}
+.b4{bottom:0;right:0;border-top-left-radius:38%}
+
+/* Inner Plywood Playing Surface */
 .surface{
   position:absolute;
-  top:3.4%;left:3.4%;right:3.4%;bottom:3.4%;
-  background:radial-gradient(circle, #ebd0aa 0%, #d9a872 70%, #bf864c 100%);
+  top:3.5%;left:3.5%;right:3.5%;bottom:3.5%;
+  background:#e3be91;
   border-radius:16px;
-  border:2px solid #3b1e0d;
-  z-index:2;
+  box-shadow:
+    inset 0 0 24px rgba(48, 22, 6, 0.8),
+    inset 0 0 4px rgba(30, 12, 2, 0.9),
+    0 0 0 2.5px #2e1507;
+  z-index:3;
   overflow:hidden;
 }
 
-/* Pockets */
+/* Procedural Real Wood Grain & Board Markings Canvas */
+#woodCanvas{
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  display:block;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Pockets with Recessed Felt Depth */
 .pocket{
-  position:absolute;width:10.5%;height:10.5%;border-radius:50%;
-  background:#111;border:2px solid #4d2912;z-index:5;
-  box-shadow:inset 0 3px 6px #000;
+  position:absolute;width:10.6%;height:10.6%;border-radius:50%;
+  background:radial-gradient(circle at 45% 45%, #030303 0%, #121212 68%, #2e2e2e 100%);
+  box-shadow:inset 0 5px 10px #000, 0 0 0 2px #4d2912, 0 1px 2px rgba(255,255,255,0.3);
+  z-index:5;
 }
 .pk1{top:1.5%;left:1.5%}.pk2{top:1.5%;right:1.5%}
 .pk3{bottom:1.5%;left:1.5%}.pk4{bottom:1.5%;right:1.5%}
 
-/* Baselines */
-.line{position:absolute;border:1.5px solid #6d4222;border-radius:99px;z-index:3;pointer-events:none}
+/* Baselines & End Circles */
+.line{
+  position:absolute;border:1.6px solid rgba(98, 54, 24, 0.88);
+  border-radius:99px;z-index:3;pointer-events:none;
+}
 .lt{top:13.5%;left:21%;width:58%;height:4.4%}
 .lb{bottom:13.5%;left:21%;width:58%;height:4.4%}
 .ll{left:13.5%;top:21%;width:4.4%;height:58%}
@@ -106,91 +157,98 @@ body{
 
 .end-dot{
   position:absolute;width:4.2%;height:4.2%;border-radius:50%;
-  background:#e65100;border:1.5px solid #5c3314;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%, #ff9e2c, #c95200);
+  border:1.5px solid #593012;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,0.4);
+  z-index:4;pointer-events:none;
 }
 .ed1{top:13.6%;left:21.1%}.ed2{top:13.6%;right:21.1%}
 .ed3{bottom:13.6%;left:21.1%}.ed4{bottom:13.6%;right:21.1%}
 .ed5{left:13.6%;top:21.1%}.ed6{left:13.6%;bottom:21.1%}
 .ed7{right:13.6%;top:21.1%}.ed8{right:13.6%;bottom:21.1%}
 
-/* Diagonal Lines */
-.diag{position:absolute;width:21%;height:1.5px;background:#6d4222;z-index:3;pointer-events:none}
-.d1{top:22%;left:13%;transform:rotate(45deg)}
-.d2{top:22%;right:13%;transform:rotate(-45deg)}
-.d3{bottom:22%;left:13%;transform:rotate(-45deg)}
-.d4{bottom:22%;right:13%;transform:rotate(45deg)}
-
-/* Classic Carrom Pool Center Mandala (Pure CSS - Zero SVG) */
-.center-mandala{
-  position:absolute;
-  top:33%;left:33%;width:34%;height:34%;
-  border-radius:50%;
-  border:2px solid #6d4222;
-  box-shadow:inset 0 0 0 4px rgba(109,66,34,0.22), inset 0 0 0 6px #6d4222;
-  display:flex;align-items:center;justify-content:center;
-  z-index:3;pointer-events:none;
-}
-.mandala-star{
-  width:72%;height:72%;
-  background:repeating-conic-gradient(from 0deg, #7a2c14 0deg 15deg, #d97b29 15deg 30deg);
-  border-radius:50%;
-  border:1.5px solid #5c3314;
-  display:flex;align-items:center;justify-content:center;
-}
-.mandala-core{
-  width:42%;height:42%;
-  border-radius:50%;
-  background:#b71c1c;
-  border:2px solid #f2c15a;
-}
-
 /* Aim Helper */
 .aim-ring{
-  position:absolute;width:30%;height:30%;border-radius:50%;
-  border:1.5px dashed rgba(60,30,10,0.6);
+  position:absolute;width:32%;height:32%;border-radius:50%;
+  border:1.5px dashed rgba(55,25,8,0.65);
   transform:translate(-50%,-50%);display:none;z-index:7;pointer-events:none;
 }
 .aim-line{
-  position:absolute;height:5px;background:#ff6d00;border-radius:3px;
-  transform-origin:left center;display:none;z-index:8;pointer-events:none;
+  position:absolute;height:5px;
+  background:linear-gradient(90deg, #ff3d00, #ffea00);
+  border-radius:3px;transform-origin:left center;display:none;z-index:8;pointer-events:none;
+  box-shadow:0 0 6px rgba(255,145,0,0.8);
 }
 
-/* Coins & Striker */
+/* Realistic Turned-Wood 3D Coins & Ivory Striker */
 .coin,.striker{position:absolute;border-radius:50%;z-index:6;touch-action:none;user-select:none}
-.coin{width:5.8%;height:5.8%;box-shadow:0 2px 4px rgba(0,0,0,0.6)}
-.white{background:radial-gradient(circle at 35% 30%, #fff, #e6cfa8 70%, #b39264);border:1.5px solid #8c6d43}
-.black{background:radial-gradient(circle at 35% 30%, #666, #1c1c1c 70%, #000);border:1.5px solid #333}
-.red{background:radial-gradient(circle at 35% 30%, #ff8a80, #d50000 70%, #7f0000);border:1.5px solid #8e0000}
+.coin{width:5.8%;height:5.8%}
+.white{
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #f3e4ca 55%, #c7a97e 100%);
+  border:1.5px solid #96764c;
+  box-shadow:
+    0 3px 5px rgba(0,0,0,0.55),
+    inset 0 1px 2px rgba(255,255,255,0.9),
+    inset 0 0 0 3.5px rgba(181,148,102,0.35),
+    inset 0 0 0 5.5px rgba(255,255,255,0.65);
+}
+.black{
+  background:radial-gradient(circle at 35% 30%, #616161 0%, #212121 55%, #080808 100%);
+  border:1.5px solid #3d3d3d;
+  box-shadow:
+    0 3px 5px rgba(0,0,0,0.65),
+    inset 0 1px 2px rgba(255,255,255,0.28),
+    inset 0 0 0 3.5px rgba(255,255,255,0.1),
+    inset 0 0 0 5.5px rgba(0,0,0,0.75);
+}
+.red{
+  background:radial-gradient(circle at 35% 30%, #ff8a80 0%, #d50000 58%, #7f0000 100%);
+  border:1.5px solid #8e0000;
+  box-shadow:
+    0 3px 5px rgba(0,0,0,0.6),
+    inset 0 1px 2px rgba(255,220,220,0.6),
+    inset 0 0 0 3.5px rgba(255,180,180,0.25),
+    inset 0 0 0 5.5px rgba(120,0,0,0.7);
+}
 .striker{
   width:7.4%;height:7.4%;
-  background:radial-gradient(circle at 35% 30%, #fff, #ffecb3 55%, #c99e57);
-  border:2px solid #ffe082;
-  box-shadow:0 0 12px rgba(255,224,130,0.9), 0 3px 6px rgba(0,0,0,0.6);
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fff7df 50%, #d9b677 85%, #9e7738 100%);
+  border:2px solid #f7d98c;
+  box-shadow:
+    0 0 14px rgba(255,223,128,0.9),
+    0 4px 7px rgba(0,0,0,0.65),
+    inset 0 0 0 3.5px rgba(214,178,114,0.45);
   z-index:9;cursor:grab;
 }
 
 /* Controls */
 .slider-box{
   width:88vw;max-width:420px;margin:14px auto 0;
-  background:#4a170e;border:2px solid #823626;border-radius:99px;padding:5px 12px;
+  background:linear-gradient(180deg,#3d120a,#5c1d12);
+  border:2px solid #823626;border-radius:99px;padding:5px 12px;
+  box-shadow:inset 0 3px 7px rgba(0,0,0,0.75);
 }
 .slider-box input{width:100%;appearance:none;background:transparent;display:block}
 .slider-box input::-webkit-slider-thumb{
   appearance:none;width:28px;height:28px;border-radius:50%;
-  background:#d85a3a;border:2px solid #ffab91;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#ff8a65,#b7472a 70%,#6e2211);
+  border:2px solid #ffab91;box-shadow:0 2px 6px #000;cursor:pointer;
 }
 .controls{
-  width:92vw;max-width:500px;margin:14px auto 0;
+  width:94vw;max-width:520px;margin:14px auto 0;
   display:flex;justify-content:space-between;align-items:center;
 }
 .btn{
   width:46px;height:46px;border-radius:50%;border:2px solid #f2c15a;
-  background:linear-gradient(180deg,#ffe082,#c98624);
+  background:radial-gradient(circle at 35% 30%,#ffe082,#c98624);
   color:#3b1a04;font-size:20px;font-weight:900;cursor:pointer;
+  box-shadow:0 0 12px rgba(242,193,90,0.4), 0 4px 8px #000;
 }
 .turn-box{
-  background:#3b120a;border:2px solid #e5b557;border-radius:99px;
-  padding:8px 26px;font-size:14px;font-weight:900;color:#ffd573;letter-spacing:1px;
+  background:linear-gradient(180deg,#4e1a10,#2a0b06);
+  border:2px solid #e5b557;border-radius:99px;
+  padding:8px 28px;font-size:14px;font-weight:900;color:#ffd573;letter-spacing:1px;
+  box-shadow:0 0 14px rgba(229,181,87,0.35), 0 4px 8px #000;
 }
 </style>
 </head>
@@ -222,6 +280,9 @@ body{
     <div class="bumper b1"></div><div class="bumper b2"></div>
     <div class="bumper b3"></div><div class="bumper b4"></div>
     <div class="surface" id="surface">
+      <!-- Real Wood Grain & Carrom Pool Artwork Canvas -->
+      <canvas id="woodCanvas" width="600" height="600"></canvas>
+
       <div class="line lt"></div><div class="line lb"></div>
       <div class="line ll"></div><div class="line lr"></div>
 
@@ -229,15 +290,6 @@ body{
       <div class="end-dot ed3"></div><div class="end-dot ed4"></div>
       <div class="end-dot ed5"></div><div class="end-dot ed6"></div>
       <div class="end-dot ed7"></div><div class="end-dot ed8"></div>
-
-      <div class="diag d1"></div><div class="diag d2"></div>
-      <div class="diag d3"></div><div class="diag d4"></div>
-
-      <div class="center-mandala">
-        <div class="mandala-star">
-          <div class="mandala-core"></div>
-        </div>
-      </div>
 
       <div class="aim-ring" id="aimCircle"></div>
       <div class="aim-line" id="aimArrow"></div>
@@ -249,16 +301,188 @@ body{
 </div>
 
 <div class="slider-box">
-  <input type="range" id="strikerSlider" min="23" max="77" value="50" step="0.5">
+  <input type="range" id="strikerSlider" min="23" max="77" value="50" step="0.5" aria-label="Striker Position">
 </div>
 
 <div class="controls">
-  <button class="btn" onclick="resetBoard()">↻</button>
+  <button class="btn" onclick="resetBoard()" title="Reset">↻</button>
   <div class="turn-box" id="turn">YOUR TURN</div>
-  <button class="btn" onclick="pauseGame()">☰</button>
+  <button class="btn" onclick="pauseGame()" title="Pause">☰</button>
 </div>
 
 <script>
+// 1. Procedural Natural Birch/Maple Plywood Texture + Classic Carrom Pool Mandala
+function drawNaturalWoodBoard() {
+  const canvas = document.getElementById('woodCanvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+
+  // Base warm natural wood radial lighting
+  const baseGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.72);
+  baseGrad.addColorStop(0, '#f0d5b0');
+  baseGrad.addColorStop(0.65, '#dfb37e');
+  baseGrad.addColorStop(1, '#c48d54');
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Fine organic wood grain fibers
+  for (let i = 0; i < 240; i++) {
+    const x = (i / 240) * w;
+    ctx.beginPath();
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(130, 78, 34, 0.055)' : 'rgba(255, 244, 224, 0.08)';
+    ctx.lineWidth = 1 + (i % 4) * 0.6;
+    ctx.moveTo(x, 0);
+    for (let y = 0; y <= h; y += 30) {
+      const wave = Math.sin(y * 0.012 + i * 0.25) * 4.5 + Math.cos(y * 0.005 + i * 0.1) * 3;
+      ctx.lineTo(x + wave, y);
+    }
+    ctx.stroke();
+  }
+
+  // Subtle wood knots & cathedral grain arches
+  ctx.save();
+  ctx.strokeStyle = 'rgba(125, 72, 28, 0.06)';
+  ctx.lineWidth = 1.4;
+  for (let r = 18; r < 140; r += 14) {
+    ctx.beginPath();
+    ctx.ellipse(w * 0.28, h * 0.42, r * 0.35, r * 1.4, 0.08, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(w * 0.76, h * 0.62, r * 0.3, r * 1.2, -0.06, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Varnished board border lines & diagonal foul arrows with U-turn arcs
+  const ink = 'rgba(94, 50, 20, 0.88)';
+  ctx.strokeStyle = ink;
+  ctx.fillStyle = ink;
+  ctx.lineWidth = 2;
+
+  function drawArrowHead(x, y, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-11, -5);
+    ctx.lineTo(-8, 0);
+    ctx.lineTo(-11, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 4 Diagonal Foul Lines + Curved Return Arcs
+  const corners = [
+    { x1: 192, y1: 192, x2: 80, y2: 80, ang: -Math.PI * 0.75, cx: 145, cy: 145, sa: -0.15 * Math.PI, ea: 0.65 * Math.PI },
+    { x1: 408, y1: 192, x2: 520, y2: 80, ang: -Math.PI * 0.25, cx: 455, cy: 145, sa: 0.35 * Math.PI, ea: 1.15 * Math.PI },
+    { x1: 192, y1: 408, x2: 80, y2: 520, ang: Math.PI * 0.75, cx: 145, cy: 455, sa: -0.65 * Math.PI, ea: 0.15 * Math.PI },
+    { x1: 408, y1: 408, x2: 520, y2: 520, ang: Math.PI * 0.25, cx: 455, cy: 455, sa: 0.85 * Math.PI, ea: 1.65 * Math.PI }
+  ];
+
+  corners.forEach(c => {
+    ctx.beginPath();
+    ctx.moveTo(c.x1, c.y1);
+    ctx.lineTo(c.x2, c.y2);
+    ctx.stroke();
+    drawArrowHead(c.x2, c.y2, c.ang);
+
+    // Curved U-turn arc
+    ctx.beginPath();
+    ctx.arc(c.cx, c.cy, 42, c.sa, c.ea);
+    ctx.stroke();
+  });
+
+  // Classic Carrom Pool Center Mandala (Inlaid Wood & Gold-Crimson Rosette)
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+
+  // Outer double carved rings
+  ctx.beginPath();
+  ctx.arc(0, 0, 102, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 245, 222, 0.22)';
+  ctx.fill();
+  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = ink;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 96, 0, Math.PI * 2);
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 84, 0, Math.PI * 2);
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Ornamental beads along outer ring
+  for (let i = 0; i < 36; i++) {
+    const a = (i * Math.PI) / 18;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * 90, Math.sin(a) * 90, 2.1, 0, Math.PI * 2);
+    ctx.fillStyle = ink;
+    ctx.fill();
+  }
+
+  // 16-Point Faceted Compass Star (Natural Rosewood & Amber-Gold Inlay)
+  for (let s = 0; s < 2; s++) {
+    const points = 8;
+    const outerR = s === 0 ? 74 : 81;
+    const innerR = 25;
+    const offset = s === 0 ? Math.PI / 8 : 0;
+
+    for (let i = 0; i < points; i++) {
+      const ang = (i * Math.PI * 2) / points + offset;
+      ctx.save();
+      ctx.rotate(ang);
+
+      // Right facet
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -outerR);
+      ctx.lineTo(10, -innerR);
+      ctx.closePath();
+      ctx.fillStyle = s === 0 ? '#c98224' : '#7a2b13';
+      ctx.fill();
+      ctx.stroke();
+
+      // Left facet
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -outerR);
+      ctx.lineTo(-10, -innerR);
+      ctx.closePath();
+      ctx.fillStyle = s === 0 ? '#f0be59' : '#d67422';
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+  }
+
+  // Inner Queen Medallion
+  ctx.beginPath();
+  ctx.arc(0, 0, 29, 0, Math.PI * 2);
+  ctx.fillStyle = '#edd0a6';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 18, 0, Math.PI * 2);
+  ctx.fillStyle = '#b71c1c';
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = '#f2c15a';
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+// 2. Game Physics & Striker Controls
 const surface = document.getElementById('surface');
 const turn = document.getElementById('turn');
 const strikerSlider = document.getElementById('strikerSlider');
@@ -438,6 +662,7 @@ function pauseGame() {
   turn.textContent = paused ? 'PAUSED' : 'YOUR TURN';
 }
 
+drawNaturalWoodBoard();
 resetBoard();
 requestAnimationFrame(step);
 </script>
