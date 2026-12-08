@@ -7,664 +7,109 @@
 <title>PRIDE CARROM</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{
-  min-height:100vh;
-  background:#2b0905;
-  background-image:
-    radial-gradient(circle at 50% 35%, rgba(145, 36, 20, 0.85) 0%, rgba(56, 12, 6, 0.96) 55%, #170301 100%);
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  padding:12px 10px 24px;
-  overflow-x:hidden;
-  user-select:none;
-}
-
-/* Top Header */
-.top{
-  width:94vw;
-  max-width:520px;
-  margin:0 auto 12px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-}
-.p-card{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:linear-gradient(180deg, rgba(58, 22, 14, 0.88), rgba(28, 9, 5, 0.92));
-  border:1.5px solid #7d472a;
-  border-radius:14px;
-  padding:6px 10px;
-  box-shadow:0 6px 14px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,215,150,0.2);
-}
-.avatar{
-  width:42px;height:42px;border-radius:9px;
-  background:linear-gradient(180deg,#607d8b,#37474f);
-  border:2px solid #90a4ae;
-  display:flex;align-items:center;justify-content:center;
-  font-size:20px;box-shadow:inset 0 2px 4px rgba(255,255,255,0.25);
-}
-.avatar.active{
-  background:linear-gradient(180deg,#2196f3,#0d47a1);
-  border-color:#2ecc71;
-  box-shadow:0 0 12px rgba(46,204,113,0.75);
-}
-.p-name{font-size:11px;font-weight:bold;letter-spacing:0.5px;color:#f5dec3}
+body{min-height:100vh;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);color:#fff;font-family:Arial,Helvetica,sans-serif;padding:12px 10px 24px;overflow-x:hidden;user-select:none}
+.top{width:94vw;max-width:520px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.p-card{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(58,22,14,.88),rgba(28,9,5,.92));border:1.5px solid #7d472a;border-radius:14px;padding:6px 10px;box-shadow:0 6px 14px #0009,inset 0 1px 1px #ffd79633}
+.avatar{width:42px;height:42px;border-radius:9px;background:linear-gradient(180deg,#607d8b,#37474f);border:2px solid #90a4ae;display:flex;align-items:center;justify-content:center;font-size:20px}
+.avatar.active{background:linear-gradient(180deg,#2196f3,#0d47a1);border-color:#2ecc71;box-shadow:0 0 12px #2ecc71bf}
+.p-name{font-size:11px;font-weight:bold;letter-spacing:.5px;color:#f5dec3}
 .p-score{font-size:19px;font-weight:900;color:#ffd573;display:flex;align-items:center;gap:5px;margin-top:2px}
 .dot-b,.dot-w{width:16px;height:16px;border-radius:50%;display:inline-block}
 .dot-b{background:radial-gradient(circle at 35% 30%,#666,#111);border:1.5px solid #444}
 .dot-w{background:radial-gradient(circle at 35% 30%,#fff,#d7c3a3);border:1.5px solid #a88d67}
-
 .center-title{text-align:center}
-.badge{
-  background:linear-gradient(180deg,#7c2918,#360c06);
-  border:2px solid #e5b557;border-radius:12px;
-  padding:5px 14px;font-size:13px;font-weight:900;
-  color:#ffd573;letter-spacing:0.8px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.7), inset 0 1px 2px rgba(255,245,190,0.45);
-}
+.badge{background:linear-gradient(180deg,#7c2918,#360c06);border:2px solid #e5b557;border-radius:12px;padding:5px 14px;font-size:13px;font-weight:900;color:#ffd573;letter-spacing:.8px;box-shadow:0 4px 12px #000b,inset 0 1px 2px #fff5}
 .pot{font-size:18px;font-weight:900;color:#ffd573;margin-top:4px;text-shadow:0 2px 4px #000}
 .pot span{display:block;font-size:9px;color:#e0b070;letter-spacing:1.2px}
-
-/* Natural Rosewood & Plywood Carrom Board */
-.board-wrap{
-  width:94vw;
-  max-width:520px;
-  margin:0 auto;
-  position:relative;
-}
-.board{
-  width:100%;
-  padding-bottom:100%;
-  position:relative;
-  /* Rich Varnished Rosewood Frame */
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 11px),
-    linear-gradient(145deg, #693818 0%, #3d1d0a 50%, #240f04 100%);
-  border-radius:26px;
-  box-shadow:
-    0 22px 45px rgba(0,0,0,0.9),
-    inset 0 2px 3px rgba(255,225,185,0.35),
-    inset 0 -3px 6px rgba(0,0,0,0.85),
-    0 0 0 2.5px #1f0c03;
-  overflow:hidden;
-}
-
-/* Mitered Wood Frame Corner Joints */
-.board::before,.board::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:
-    linear-gradient(45deg, transparent 49.6%, rgba(20,8,2,0.75) 50%, transparent 50.4%),
-    linear-gradient(-45deg, transparent 49.6%, rgba(20,8,2,0.75) 50%, transparent 50.4%);
-}
-
-/* Leather/Rubber Corner Bumpers */
-.bumper{
-  position:absolute;width:15.2%;height:15.2%;
-  background:radial-gradient(circle at 40% 40%, #ff9e22 0%, #e65c00 70%, #9e3800 100%);
-  box-shadow:inset 0 2px 4px rgba(255,255,255,0.45), inset 0 -2px 5px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.7);
-  z-index:2;
-}
-.b1{top:0;left:0;border-bottom-right-radius:38%}
-.b2{top:0;right:0;border-bottom-left-radius:38%}
-.b3{bottom:0;left:0;border-top-right-radius:38%}
-.b4{bottom:0;right:0;border-top-left-radius:38%}
-
-/* Inner Plywood Playing Surface */
-.surface{
-  position:absolute;
-  top:3.5%;left:3.5%;right:3.5%;bottom:3.5%;
-  background:#e3be91;
-  border-radius:16px;
-  box-shadow:
-    inset 0 0 24px rgba(48, 22, 6, 0.8),
-    inset 0 0 4px rgba(30, 12, 2, 0.9),
-    0 0 0 2.5px #2e1507;
-  z-index:3;
-  overflow:hidden;
-}
-
-/* Procedural Real Wood Grain & Board Markings Canvas */
-#woodCanvas{
-  position:absolute;
-  top:0;left:0;width:100%;height:100%;
-  display:block;
-  pointer-events:none;
-  z-index:1;
-}
-
-/* Pockets with Recessed Felt Depth */
-.pocket{
-  position:absolute;width:10.6%;height:10.6%;border-radius:50%;
-  background:radial-gradient(circle at 45% 45%, #030303 0%, #121212 68%, #2e2e2e 100%);
-  box-shadow:inset 0 5px 10px #000, 0 0 0 2px #4d2912, 0 1px 2px rgba(255,255,255,0.3);
-  z-index:5;
-}
-.pk1{top:1.5%;left:1.5%}.pk2{top:1.5%;right:1.5%}
-.pk3{bottom:1.5%;left:1.5%}.pk4{bottom:1.5%;right:1.5%}
-
-/* Baselines & End Circles */
-.line{
-  position:absolute;border:1.6px solid rgba(98, 54, 24, 0.88);
-  border-radius:99px;z-index:3;pointer-events:none;
-}
-.lt{top:13.5%;left:21%;width:58%;height:4.4%}
-.lb{bottom:13.5%;left:21%;width:58%;height:4.4%}
-.ll{left:13.5%;top:21%;width:4.4%;height:58%}
-.lr{right:13.5%;top:21%;width:4.4%;height:58%}
-
-.end-dot{
-  position:absolute;width:4.2%;height:4.2%;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%, #ff9e2c, #c95200);
-  border:1.5px solid #593012;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,0.4);
-  z-index:4;pointer-events:none;
-}
-.ed1{top:13.6%;left:21.1%}.ed2{top:13.6%;right:21.1%}
-.ed3{bottom:13.6%;left:21.1%}.ed4{bottom:13.6%;right:21.1%}
-.ed5{left:13.6%;top:21.1%}.ed6{left:13.6%;bottom:21.1%}
-.ed7{right:13.6%;top:21.1%}.ed8{right:13.6%;bottom:21.1%}
-
-/* Aim Helper */
-.aim-ring{
-  position:absolute;width:32%;height:32%;border-radius:50%;
-  border:1.5px dashed rgba(55,25,8,0.65);
-  transform:translate(-50%,-50%);display:none;z-index:7;pointer-events:none;
-}
-.aim-line{
-  position:absolute;height:5px;
-  background:linear-gradient(90deg, #ff3d00, #ffea00);
-  border-radius:3px;transform-origin:left center;display:none;z-index:8;pointer-events:none;
-  box-shadow:0 0 6px rgba(255,145,0,0.8);
-}
-
-/* Realistic Turned-Wood 3D Coins & Ivory Striker */
-.coin,.striker{position:absolute;border-radius:50%;z-index:6;touch-action:none;user-select:none}
+.board-wrap{width:94vw;max-width:520px;margin:0 auto;position:relative}
+.board{width:100%;padding-bottom:100%;position:relative;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 11px),linear-gradient(145deg,#693818,#3d1d0a 50%,#240f04);border-radius:26px;box-shadow:0 22px 45px #000e,inset 0 2px 3px #ffe1b959,inset 0 -3px 6px #000d,0 0 0 2.5px #1f0c03;overflow:hidden}
+.board:before,.board:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(45deg,transparent 49.6%,#140802bf 50%,transparent 50.4%),linear-gradient(-45deg,transparent 49.6%,#140802bf 50%,transparent 50.4%)}
+.bumper{position:absolute;width:15.2%;height:15.2%;background:radial-gradient(circle at 40% 40%,#ff9e22,#e65c00 70%,#9e3800);box-shadow:inset 0 2px 4px #ffffff73,inset 0 -2px 5px #0008,0 2px 6px #000b;z-index:2}
+.b1{top:0;left:0;border-bottom-right-radius:38%}.b2{top:0;right:0;border-bottom-left-radius:38%}.b3{bottom:0;left:0;border-top-right-radius:38%}.b4{bottom:0;right:0;border-top-left-radius:38%}
+.surface{position:absolute;top:3.5%;left:3.5%;right:3.5%;bottom:3.5%;background:#e3be91;border-radius:16px;box-shadow:inset 0 0 24px #301606cc,inset 0 0 4px #1e0c02e6,0 0 0 2.5px #2e1507;z-index:3;overflow:hidden}
+#woodCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+.pocket{position:absolute;width:10.6%;height:10.6%;border-radius:50%;background:radial-gradient(circle at 45% 45%,#030303,#121212 68%,#2e2e2e);box-shadow:inset 0 5px 10px #000,0 0 0 2px #4d2912,0 1px 2px #ffffff4d;z-index:5}
+.pk1{top:1.5%;left:1.5%}.pk2{top:1.5%;right:1.5%}.pk3{bottom:1.5%;left:1.5%}.pk4{bottom:1.5%;right:1.5%}
+.line{position:absolute;border:1.6px solid #623618e0;border-radius:99px;z-index:3;pointer-events:none}
+.lt{top:13.5%;left:21%;width:58%;height:4.4%}.lb{bottom:13.5%;left:21%;width:58%;height:4.4%}.ll{left:13.5%;top:21%;width:4.4%;height:58%}.lr{right:13.5%;top:21%;width:4.4%;height:58%}
+.end-dot{position:absolute;width:4.2%;height:4.2%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9e2c,#c95200);border:1.5px solid #593012;box-shadow:inset 0 1px 1px #ffffff66;z-index:4;pointer-events:none}
+.ed1{top:13.6%;left:21.1%}.ed2{top:13.6%;right:21.1%}.ed3{bottom:13.6%;left:21.1%}.ed4{bottom:13.6%;right:21.1%}.ed5{left:13.6%;top:21.1%}.ed6{left:13.6%;bottom:21.1%}.ed7{right:13.6%;top:21.1%}.ed8{right:13.6%;bottom:21.1%}
+.aim-ring{position:absolute;width:32%;height:32%;border-radius:50%;border:1.5px dashed #371908a6;transform:translate(-50%,-50%);display:none;z-index:7;pointer-events:none}
+.aim-line{position:absolute;height:5px;background:linear-gradient(90deg,#ff3d00,#ffea00);border-radius:3px;transform-origin:left center;display:none;z-index:8;pointer-events:none;box-shadow:0 0 6px #ff9100cc}
+.coin,.striker{position:absolute;border-radius:50%;z-index:6;touch-action:none;user-select:none;overflow:hidden}
 .coin{width:5.8%;height:5.8%}
-.white{
-  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #f3e4ca 55%, #c7a97e 100%);
-  border:1.5px solid #96764c;
-  box-shadow:
-    0 3px 5px rgba(0,0,0,0.55),
-    inset 0 1px 2px rgba(255,255,255,0.9),
-    inset 0 0 0 3.5px rgba(181,148,102,0.35),
-    inset 0 0 0 5.5px rgba(255,255,255,0.65);
-}
-.black{
-  background:radial-gradient(circle at 35% 30%, #616161 0%, #212121 55%, #080808 100%);
-  border:1.5px solid #3d3d3d;
-  box-shadow:
-    0 3px 5px rgba(0,0,0,0.65),
-    inset 0 1px 2px rgba(255,255,255,0.28),
-    inset 0 0 0 3.5px rgba(255,255,255,0.1),
-    inset 0 0 0 5.5px rgba(0,0,0,0.75);
-}
-.red{
-  background:radial-gradient(circle at 35% 30%, #ff8a80 0%, #d50000 58%, #7f0000 100%);
-  border:1.5px solid #8e0000;
-  box-shadow:
-    0 3px 5px rgba(0,0,0,0.6),
-    inset 0 1px 2px rgba(255,220,220,0.6),
-    inset 0 0 0 3.5px rgba(255,180,180,0.25),
-    inset 0 0 0 5.5px rgba(120,0,0,0.7);
-}
-.striker{
-  width:7.4%;height:7.4%;
-  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fff7df 50%, #d9b677 85%, #9e7738 100%);
-  border:2px solid #f7d98c;
-  box-shadow:
-    0 0 14px rgba(255,223,128,0.9),
-    0 4px 7px rgba(0,0,0,0.65),
-    inset 0 0 0 3.5px rgba(214,178,114,0.45);
-  z-index:9;cursor:grab;
-}
-
-/* Controls */
-.slider-box{
-  width:88vw;max-width:420px;margin:14px auto 0;
-  background:linear-gradient(180deg,#3d120a,#5c1d12);
-  border:2px solid #823626;border-radius:99px;padding:5px 12px;
-  box-shadow:inset 0 3px 7px rgba(0,0,0,0.75);
-}
+.coin img,.striker img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
+.white,.black,.red{background:transparent;box-shadow:0 3px 5px #0009}
+.white{border:1.5px solid #96764c}.black{border:1.5px solid #3d3d3d}.red{border:1.5px solid #d69a39}
+.striker{width:7.4%;height:7.4%;border:2px solid #f7d98c;box-shadow:0 0 14px #ffdf80e6,0 4px 7px #000a;z-index:9;cursor:grab;background:#123c80}
+.slider-box{width:88vw;max-width:420px;margin:14px auto 0;background:linear-gradient(180deg,#3d120a,#5c1d12);border:2px solid #823626;border-radius:99px;padding:5px 12px;box-shadow:inset 0 3px 7px #000c}
 .slider-box input{width:100%;appearance:none;background:transparent;display:block}
-.slider-box input::-webkit-slider-thumb{
-  appearance:none;width:28px;height:28px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#ff8a65,#b7472a 70%,#6e2211);
-  border:2px solid #ffab91;box-shadow:0 2px 6px #000;cursor:pointer;
-}
-.controls{
-  width:94vw;max-width:520px;margin:14px auto 0;
-  display:flex;justify-content:space-between;align-items:center;
-}
-.btn{
-  width:46px;height:46px;border-radius:50%;border:2px solid #f2c15a;
-  background:radial-gradient(circle at 35% 30%,#ffe082,#c98624);
-  color:#3b1a04;font-size:20px;font-weight:900;cursor:pointer;
-  box-shadow:0 0 12px rgba(242,193,90,0.4), 0 4px 8px #000;
-}
-.turn-box{
-  background:linear-gradient(180deg,#4e1a10,#2a0b06);
-  border:2px solid #e5b557;border-radius:99px;
-  padding:8px 28px;font-size:14px;font-weight:900;color:#ffd573;letter-spacing:1px;
-  box-shadow:0 0 14px rgba(229,181,87,0.35), 0 4px 8px #000;
-}
+.slider-box input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a65,#b7472a 70%,#6e2211);border:2px solid #ffab91;box-shadow:0 2px 6px #000;cursor:pointer}
+.controls{width:94vw;max-width:520px;margin:14px auto 0;display:flex;justify-content:space-between;align-items:center}
+.btn{width:46px;height:46px;border-radius:50%;border:2px solid #f2c15a;background:radial-gradient(circle at 35% 30%,#ffe082,#c98624);color:#3b1a04;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 0 12px #f2c15a66,0 4px 8px #000}
+.turn-box{background:linear-gradient(180deg,#4e1a10,#2a0b06);border:2px solid #e5b557;border-radius:99px;padding:8px 28px;font-size:14px;font-weight:900;color:#ffd573;letter-spacing:1px;box-shadow:0 0 14px #e5b55759,0 4px 8px #000}
+@media(max-width:370px){.p-card{padding:5px 6px;gap:5px}.avatar{width:34px;height:34px}.p-name{font-size:9px}.badge{font-size:11px;padding:5px 8px}.pot{font-size:15px}.turn-box{padding:8px 18px}}
 </style>
 </head>
 <body>
-
 <div class="top">
-  <div class="p-card">
-    <div class="avatar active">👤</div>
-    <div>
-      <div class="p-name">PLAYER 1</div>
-      <div class="p-score"><span id="score1">0</span> <span class="dot-b"></span></div>
-    </div>
-  </div>
-  <div class="center-title">
-    <div class="badge">👑 PRIDE CARROM</div>
-    <div class="pot">🪙 5,000<span>ROOM POT</span></div>
-  </div>
-  <div class="p-card">
-    <div>
-      <div class="p-name">PLAYER 2</div>
-      <div class="p-score"><span class="dot-w"></span> <span id="score2">0</span></div>
-    </div>
-    <div class="avatar">👤</div>
-  </div>
+ <div class="p-card"><div class="avatar active">👤</div><div><div class="p-name">PLAYER 1</div><div class="p-score"><span id="score1">0</span><span class="dot-b"></span></div></div></div>
+ <div class="center-title"><div class="badge">👑 PRIDE CARROM</div><div class="pot">🪙 5,000<span>ROOM POT</span></div></div>
+ <div class="p-card"><div><div class="p-name">PLAYER 2</div><div class="p-score"><span class="dot-w"></span><span id="score2">0</span></div></div><div class="avatar">👤</div></div>
 </div>
-
-<div class="board-wrap">
-  <div class="board">
-    <div class="bumper b1"></div><div class="bumper b2"></div>
-    <div class="bumper b3"></div><div class="bumper b4"></div>
-    <div class="surface" id="surface">
-      <!-- Real Wood Grain & Carrom Pool Artwork Canvas -->
-      <canvas id="woodCanvas" width="600" height="600"></canvas>
-
-      <div class="line lt"></div><div class="line lb"></div>
-      <div class="line ll"></div><div class="line lr"></div>
-
-      <div class="end-dot ed1"></div><div class="end-dot ed2"></div>
-      <div class="end-dot ed3"></div><div class="end-dot ed4"></div>
-      <div class="end-dot ed5"></div><div class="end-dot ed6"></div>
-      <div class="end-dot ed7"></div><div class="end-dot ed8"></div>
-
-      <div class="aim-ring" id="aimCircle"></div>
-      <div class="aim-line" id="aimArrow"></div>
-
-      <div class="pocket pk1"></div><div class="pocket pk2"></div>
-      <div class="pocket pk3"></div><div class="pocket pk4"></div>
-    </div>
-  </div>
-</div>
-
-<div class="slider-box">
-  <input type="range" id="strikerSlider" min="23" max="77" value="50" step="0.5" aria-label="Striker Position">
-</div>
-
-<div class="controls">
-  <button class="btn" onclick="resetBoard()" title="Reset">↻</button>
-  <div class="turn-box" id="turn">YOUR TURN</div>
-  <button class="btn" onclick="pauseGame()" title="Pause">☰</button>
-</div>
-
+<div class="board-wrap"><div class="board">
+ <div class="bumper b1"></div><div class="bumper b2"></div><div class="bumper b3"></div><div class="bumper b4"></div>
+ <div class="surface" id="surface">
+  <canvas id="woodCanvas" width="600" height="600"></canvas>
+  <div class="line lt"></div><div class="line lb"></div><div class="line ll"></div><div class="line lr"></div>
+  <div class="end-dot ed1"></div><div class="end-dot ed2"></div><div class="end-dot ed3"></div><div class="end-dot ed4"></div><div class="end-dot ed5"></div><div class="end-dot ed6"></div><div class="end-dot ed7"></div><div class="end-dot ed8"></div>
+  <div class="aim-ring" id="aimCircle"></div><div class="aim-line" id="aimArrow"></div>
+  <div class="pocket pk1"></div><div class="pocket pk2"></div><div class="pocket pk3"></div><div class="pocket pk4"></div>
+ </div>
+</div></div>
+<div class="slider-box"><input type="range" id="strikerSlider" min="23" max="77" value="50" step="0.5" aria-label="Striker Position"></div>
+<div class="controls"><button class="btn" onclick="resetBoard()" title="Reset">↻</button><div class="turn-box" id="turn">YOUR TURN</div><button class="btn" onclick="pauseGame()" title="Pause">☰</button></div>
 <script>
-// 1. Procedural Natural Birch/Maple Plywood Texture + Classic Carrom Pool Mandala
-function drawNaturalWoodBoard() {
-  const canvas = document.getElementById('woodCanvas');
-  if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-
-  // Base warm natural wood radial lighting
-  const baseGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.72);
-  baseGrad.addColorStop(0, '#f0d5b0');
-  baseGrad.addColorStop(0.65, '#dfb37e');
-  baseGrad.addColorStop(1, '#c48d54');
-  ctx.fillStyle = baseGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  // Fine organic wood grain fibers
-  for (let i = 0; i < 240; i++) {
-    const x = (i / 240) * w;
-    ctx.beginPath();
-    ctx.strokeStyle = i % 3 === 0 ? 'rgba(130, 78, 34, 0.055)' : 'rgba(255, 244, 224, 0.08)';
-    ctx.lineWidth = 1 + (i % 4) * 0.6;
-    ctx.moveTo(x, 0);
-    for (let y = 0; y <= h; y += 30) {
-      const wave = Math.sin(y * 0.012 + i * 0.25) * 4.5 + Math.cos(y * 0.005 + i * 0.1) * 3;
-      ctx.lineTo(x + wave, y);
-    }
-    ctx.stroke();
-  }
-
-  // Subtle wood knots & cathedral grain arches
-  ctx.save();
-  ctx.strokeStyle = 'rgba(125, 72, 28, 0.06)';
-  ctx.lineWidth = 1.4;
-  for (let r = 18; r < 140; r += 14) {
-    ctx.beginPath();
-    ctx.ellipse(w * 0.28, h * 0.42, r * 0.35, r * 1.4, 0.08, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(w * 0.76, h * 0.62, r * 0.3, r * 1.2, -0.06, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Varnished board border lines & diagonal foul arrows with U-turn arcs
-  const ink = 'rgba(94, 50, 20, 0.88)';
-  ctx.strokeStyle = ink;
-  ctx.fillStyle = ink;
-  ctx.lineWidth = 2;
-
-  function drawArrowHead(x, y, angle) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(-11, -5);
-    ctx.lineTo(-8, 0);
-    ctx.lineTo(-11, 5);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // 4 Diagonal Foul Lines + Curved Return Arcs
-  const corners = [
-    { x1: 192, y1: 192, x2: 80, y2: 80, ang: -Math.PI * 0.75, cx: 145, cy: 145, sa: -0.15 * Math.PI, ea: 0.65 * Math.PI },
-    { x1: 408, y1: 192, x2: 520, y2: 80, ang: -Math.PI * 0.25, cx: 455, cy: 145, sa: 0.35 * Math.PI, ea: 1.15 * Math.PI },
-    { x1: 192, y1: 408, x2: 80, y2: 520, ang: Math.PI * 0.75, cx: 145, cy: 455, sa: -0.65 * Math.PI, ea: 0.15 * Math.PI },
-    { x1: 408, y1: 408, x2: 520, y2: 520, ang: Math.PI * 0.25, cx: 455, cy: 455, sa: 0.85 * Math.PI, ea: 1.65 * Math.PI }
-  ];
-
-  corners.forEach(c => {
-    ctx.beginPath();
-    ctx.moveTo(c.x1, c.y1);
-    ctx.lineTo(c.x2, c.y2);
-    ctx.stroke();
-    drawArrowHead(c.x2, c.y2, c.ang);
-
-    // Curved U-turn arc
-    ctx.beginPath();
-    ctx.arc(c.cx, c.cy, 42, c.sa, c.ea);
-    ctx.stroke();
-  });
-
-  // Classic Carrom Pool Center Mandala (Inlaid Wood & Gold-Crimson Rosette)
-  ctx.save();
-  ctx.translate(w / 2, h / 2);
-
-  // Outer double carved rings
-  ctx.beginPath();
-  ctx.arc(0, 0, 102, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(255, 245, 222, 0.22)';
-  ctx.fill();
-  ctx.lineWidth = 2.6;
-  ctx.strokeStyle = ink;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(0, 0, 96, 0, Math.PI * 2);
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(0, 0, 84, 0, Math.PI * 2);
-  ctx.lineWidth = 2.2;
-  ctx.stroke();
-
-  // Ornamental beads along outer ring
-  for (let i = 0; i < 36; i++) {
-    const a = (i * Math.PI) / 18;
-    ctx.beginPath();
-    ctx.arc(Math.cos(a) * 90, Math.sin(a) * 90, 2.1, 0, Math.PI * 2);
-    ctx.fillStyle = ink;
-    ctx.fill();
-  }
-
-  // 16-Point Faceted Compass Star (Natural Rosewood & Amber-Gold Inlay)
-  for (let s = 0; s < 2; s++) {
-    const points = 8;
-    const outerR = s === 0 ? 74 : 81;
-    const innerR = 25;
-    const offset = s === 0 ? Math.PI / 8 : 0;
-
-    for (let i = 0; i < points; i++) {
-      const ang = (i * Math.PI * 2) / points + offset;
-      ctx.save();
-      ctx.rotate(ang);
-
-      // Right facet
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -outerR);
-      ctx.lineTo(10, -innerR);
-      ctx.closePath();
-      ctx.fillStyle = s === 0 ? '#c98224' : '#7a2b13';
-      ctx.fill();
-      ctx.stroke();
-
-      // Left facet
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -outerR);
-      ctx.lineTo(-10, -innerR);
-      ctx.closePath();
-      ctx.fillStyle = s === 0 ? '#f0be59' : '#d67422';
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.restore();
-    }
-  }
-
-  // Inner Queen Medallion
-  ctx.beginPath();
-  ctx.arc(0, 0, 29, 0, Math.PI * 2);
-  ctx.fillStyle = '#edd0a6';
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(0, 0, 18, 0, Math.PI * 2);
-  ctx.fillStyle = '#b71c1c';
-  ctx.fill();
-  ctx.lineWidth = 1.8;
-  ctx.strokeStyle = '#f2c15a';
-  ctx.stroke();
-
-  ctx.restore();
+const ASSETS={
+ black:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png",
+ white:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-white.png",
+ red:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-queen-red.png",
+ striker:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png"
+};
+function drawNaturalWoodBoard(){
+ const canvas=document.getElementById('woodCanvas');if(!canvas||!canvas.getContext)return;
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const g=ctx.createRadialGradient(300,300,20,300,300,432);g.addColorStop(0,'#f0d5b0');g.addColorStop(.65,'#dfb37e');g.addColorStop(1,'#c48d54');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<240;i++){const x=i/240*w;ctx.beginPath();ctx.strokeStyle=i%3===0?'rgba(130,78,34,.055)':'rgba(255,244,224,.08)';ctx.lineWidth=1+(i%4)*.6;ctx.moveTo(x,0);for(let y=0;y<=h;y+=30){const wave=Math.sin(y*.012+i*.25)*4.5+Math.cos(y*.005+i*.1)*3;ctx.lineTo(x+wave,y)}ctx.stroke()}
+ ctx.save();ctx.strokeStyle='rgba(125,72,28,.06)';ctx.lineWidth=1.4;for(let r=18;r<140;r+=14){ctx.beginPath();ctx.ellipse(168,252,r*.35,r*1.4,.08,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(456,372,r*.3,r*1.2,-.06,0,Math.PI*2);ctx.stroke()}ctx.restore();
+ const ink='rgba(94,50,20,.88)';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=2;
+ const corners=[{x1:192,y1:192,x2:80,y2:80,ang:-Math.PI*.75,cx:145,cy:145,sa:-.15*Math.PI,ea:.65*Math.PI},{x1:408,y1:192,x2:520,y2:80,ang:-Math.PI*.25,cx:455,cy:145,sa:.35*Math.PI,ea:1.15*Math.PI},{x1:192,y1:408,x2:80,y2:520,ang:Math.PI*.75,cx:145,cy:455,sa:-.65*Math.PI,ea:.15*Math.PI},{x1:408,y1:408,x2:520,y2:520,ang:Math.PI*.25,cx:455,cy:455,sa:.85*Math.PI,ea:1.65*Math.PI}];
+ function head(x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-11,-5);ctx.lineTo(-8,0);ctx.lineTo(-11,5);ctx.closePath();ctx.fill();ctx.restore()}
+ corners.forEach(c=>{ctx.beginPath();ctx.moveTo(c.x1,c.y1);ctx.lineTo(c.x2,c.y2);ctx.stroke();head(c.x2,c.y2,c.ang);ctx.beginPath();ctx.arc(c.cx,c.cy,42,c.sa,c.ea);ctx.stroke()});
+ ctx.save();ctx.translate(300,300);
+ [102,96,84].forEach((r,i)=>{ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);if(i===0){ctx.fillStyle='rgba(255,245,222,.22)';ctx.fill()}ctx.lineWidth=i===1?1.2:2.2;ctx.strokeStyle=ink;ctx.stroke()});
+ for(let i=0;i<36;i++){const a=i*Math.PI/18;ctx.beginPath();ctx.arc(Math.cos(a)*90,Math.sin(a)*90,2.1,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill()}
+ for(let s=0;s<2;s++){const outer=s===0?74:81,offset=s===0?Math.PI/8:0;for(let i=0;i<8;i++){const a=i*Math.PI/4+offset;ctx.save();ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-outer);ctx.lineTo(10,-25);ctx.closePath();ctx.fillStyle=s===0?'#c98224':'#7a2b13';ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-outer);ctx.lineTo(-10,-25);ctx.closePath();ctx.fillStyle=s===0?'#f0be59':'#d67422';ctx.fill();ctx.stroke();ctx.restore()}}
+ ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fillStyle='#edd0a6';ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,18,0,Math.PI*2);ctx.fillStyle='#b71c1c';ctx.fill();ctx.lineWidth=1.8;ctx.strokeStyle='#f2c15a';ctx.stroke();ctx.restore();
 }
-
-// 2. Game Physics & Striker Controls
-const surface = document.getElementById('surface');
-const turn = document.getElementById('turn');
-const strikerSlider = document.getElementById('strikerSlider');
-const aimCircle = document.getElementById('aimCircle');
-const aimArrow = document.getElementById('aimArrow');
-
-let pieces = [], striker, drag = null, paused = false, score = 0;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-function makePiece(x, y, type, r = 2.9) {
-  return { x, y, vx: 0, vy: 0, type, r, el: null, alive: true };
-}
-
-function addPiece(p) {
-  const el = document.createElement('div');
-  el.className = 'coin ' + p.type;
-  surface.appendChild(el);
-  p.el = el;
-  pieces.push(p);
-  place(p);
-}
-
-function place(p) {
-  if (!p.el) return;
-  p.el.style.left = (p.x - p.r) + '%';
-  p.el.style.top = (p.y - p.r) + '%';
-}
-
-function createStriker() {
-  if (striker && striker.el) striker.el.remove();
-  striker = makePiece(50, 84.3, 'striker', 3.7);
-  striker.el = document.createElement('div');
-  striker.el.className = 'striker';
-  surface.appendChild(striker.el);
-  strikerSlider.value = 50;
-  place(striker);
-  striker.el.addEventListener('pointerdown', startDrag);
-}
-
-strikerSlider.addEventListener('input', function(e) {
-  if (paused || moving() || !striker) return;
-  striker.x = parseFloat(e.target.value);
-  striker.y = 84.3;
-  place(striker);
-});
-
-function resetBoard() {
-  pieces.forEach(p => p.el.remove());
-  pieces = [];
-  const layout = [
-    [50, 50, 'red'],
-    [50, 44, 'white'], [50, 56, 'black'], [44, 50, 'black'], [56, 50, 'white'],
-    [45.8, 45.8, 'black'], [54.2, 45.8, 'white'], [45.8, 54.2, 'white'], [54.2, 54.2, 'black'],
-    [50, 38, 'black'], [50, 62, 'white'], [38, 50, 'white'], [62, 50, 'black'],
-    [42.2, 42.2, 'white'], [57.8, 42.2, 'black'], [42.2, 57.8, 'black'], [57.8, 57.8, 'white']
-  ];
-  layout.forEach(([x, y, t]) => addPiece(makePiece(x, y, t)));
-  createStriker();
-  score = 0;
-  document.getElementById('score1').textContent = '0';
-  turn.textContent = 'YOUR TURN';
-}
-
-function startDrag(e) {
-  if (paused || moving()) return;
-  e.preventDefault();
-  striker.el.setPointerCapture(e.pointerId);
-  drag = true;
-  aimCircle.style.left = striker.x + '%';
-  aimCircle.style.top = striker.y + '%';
-  aimCircle.style.display = 'block';
-  striker.el.onpointermove = moveDrag;
-  striker.el.onpointerup = endDrag;
-  striker.el.onpointercancel = endDrag;
-}
-
-function moveDrag(e) {
-  if (!drag) return;
-  const r = surface.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * 100;
-  const y = (e.clientY - r.top) / r.height * 100;
-  const dx = striker.x - x;
-  const dy = striker.y - y;
-  const dist = Math.hypot(dx, dy);
-  if (dist > 2) {
-    const angle = Math.atan2(dy, dx) * (180 / Math.PI);
-    const len = clamp(dist * 1.1, 6, 26);
-    aimArrow.style.left = striker.x + '%';
-    aimArrow.style.top = striker.y + '%';
-    aimArrow.style.width = len + '%';
-    aimArrow.style.transform = 'translateY(-50%) rotate(' + angle + 'deg)';
-    aimArrow.style.display = 'block';
-  } else {
-    aimArrow.style.display = 'none';
-  }
-}
-
-function endDrag(e) {
-  if (!drag) return;
-  aimCircle.style.display = 'none';
-  aimArrow.style.display = 'none';
-  const r = surface.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * 100;
-  const y = (e.clientY - r.top) / r.height * 100;
-  const dx = striker.x - x;
-  const dy = striker.y - y;
-  if (Math.hypot(dx, dy) > 2.5) {
-    striker.vx = clamp(dx * 0.095, -2.5, 2.5);
-    striker.vy = clamp(dy * 0.095, -2.8, 2.8);
-    turn.textContent = 'SHOT IN MOTION';
-  }
-  drag = null;
-  striker.el.onpointermove = null;
-  striker.el.onpointerup = null;
-}
-
-function moving() {
-  return [striker, ...pieces].some(p => p && (Math.abs(p.vx) + Math.abs(p.vy) > 0.025));
-}
-
-function step() {
-  if (!paused) {
-    const all = [striker, ...pieces.filter(p => p.alive)];
-    for (const p of all) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.985;
-      p.vy *= 0.985;
-      if (p.x < p.r + 2) { p.x = p.r + 2; p.vx = Math.abs(p.vx) * 0.75; }
-      if (p.x > 98 - p.r) { p.x = 98 - p.r; p.vx = -Math.abs(p.vx) * 0.75; }
-      if (p.y < p.r + 2) { p.y = p.r + 2; p.vy = Math.abs(p.vy) * 0.75; }
-      if (p.y > 98 - p.r) { p.y = 98 - p.r; p.vy = -Math.abs(p.vy) * 0.75; }
-    }
-    for (let i = 0; i < all.length; i++) {
-      for (let j = i + 1; j < all.length; j++) {
-        const a = all[i], b = all[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy), min = a.r + b.r;
-        if (d > 0 && d < min) {
-          const nx = dx / d, ny = dy / d, over = min - d;
-          a.x -= nx * over / 2; a.y -= ny * over / 2;
-          b.x += nx * over / 2; b.y += ny * over / 2;
-          const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-          if (rel < 0) {
-            a.vx += rel * nx; a.vy += rel * ny;
-            b.vx -= rel * nx; b.vy -= rel * ny;
-          }
-        }
-      }
-    }
-    const pockets = [[6.5, 6.5], [93.5, 6.5], [6.5, 93.5], [93.5, 93.5]];
-    all.forEach(p => {
-      const near = pockets.some(([px, py]) => Math.hypot(p.x - px, p.y - py) < 5.6);
-      if (near && p !== striker) {
-        p.alive = false;
-        p.el.remove();
-        score += (p.type === 'red' ? 3 : 1);
-        document.getElementById('score1').textContent = score;
-      } else {
-        place(p);
-      }
-      if (Math.abs(p.vx) < 0.025) p.vx = 0;
-      if (Math.abs(p.vy) < 0.025) p.vy = 0;
-    });
-    if (!moving() && turn.textContent === 'SHOT IN MOTION') {
-      striker.x = parseFloat(strikerSlider.value);
-      striker.y = 84.3;
-      place(striker);
-      turn.textContent = 'YOUR TURN';
-    }
-  }
-  requestAnimationFrame(step);
-}
-
-function pauseGame() {
-  paused = !paused;
-  turn.textContent = paused ? 'PAUSED' : 'YOUR TURN';
-}
-
-drawNaturalWoodBoard();
-resetBoard();
-requestAnimationFrame(step);
+const surface=document.getElementById('surface'),turn=document.getElementById('turn'),strikerSlider=document.getElementById('strikerSlider'),aimCircle=document.getElementById('aimCircle'),aimArrow=document.getElementById('aimArrow');
+let pieces=[],striker,drag=false,paused=false,score=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function makePiece(x,y,type,r=2.9){return{x,y,vx:0,vy:0,type,r,el:null,alive:true}}
+function addPiece(p){const el=document.createElement('div');el.className='coin '+p.type;const img=document.createElement('img');img.src=ASSETS[p.type];img.alt='';img.draggable=false;img.onerror=()=>{el.style.background=p.type==='black'?'radial-gradient(circle at 35% 30%,#666,#080808)':p.type==='white'?'radial-gradient(circle at 35% 30%,#fff,#c7a97e)':'radial-gradient(circle at 35% 30%,#ff8a80,#7f0000)'};el.appendChild(img);surface.appendChild(el);p.el=el;pieces.push(p);place(p)}
+function place(p){if(p.el){p.el.style.left=(p.x-p.r)+'%';p.el.style.top=(p.y-p.r)+'%'}}
+function createStriker(){if(striker?.el)striker.el.remove();striker=makePiece(50,84.3,'striker',3.7);striker.el=document.createElement('div');striker.el.className='striker';const img=document.createElement('img');img.src=ASSETS.striker;img.alt='Blue Phoenix Striker';img.draggable=false;img.onerror=()=>{striker.el.style.background='radial-gradient(circle at 35% 30%,#5ca8ff,#08245b)'};striker.el.appendChild(img);surface.appendChild(striker.el);strikerSlider.value=50;place(striker);striker.el.addEventListener('pointerdown',startDrag)}
+strikerSlider.addEventListener('input',e=>{if(paused||moving()||!striker)return;striker.x=+e.target.value;striker.y=84.3;place(striker)});
+function resetBoard(){pieces.forEach(p=>p.el?.remove());pieces=[];const layout=[[50,50,'red'],[50,44,'white'],[50,56,'black'],[44,50,'black'],[56,50,'white'],[45.8,45.8,'black'],[54.2,45.8,'white'],[45.8,54.2,'white'],[54.2,54.2,'black'],[50,38,'black'],[50,62,'white'],[38,50,'white'],[62,50,'black'],[42.2,42.2,'white'],[57.8,42.2,'black'],[42.2,57.8,'black'],[57.8,57.8,'white']];layout.forEach(([x,y,t])=>addPiece(makePiece(x,y,t)));createStriker();score=0;document.getElementById('score1').textContent='0';turn.textContent='YOUR TURN'}
+function startDrag(e){if(paused||moving())return;e.preventDefault();striker.el.setPointerCapture(e.pointerId);drag=true;aimCircle.style.left=striker.x+'%';aimCircle.style.top=striker.y+'%';aimCircle.style.display='block';striker.el.onpointermove=moveDrag;striker.el.onpointerup=endDrag;striker.el.onpointercancel=endDrag}
+function moveDrag(e){if(!drag)return;const r=surface.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,dx=striker.x-x,dy=striker.y-y,dist=Math.hypot(dx,dy);if(dist>2){const angle=Math.atan2(dy,dx)*180/Math.PI,len=clamp(dist*1.1,6,26);aimArrow.style.left=striker.x+'%';aimArrow.style.top=striker.y+'%';aimArrow.style.width=len+'%';aimArrow.style.transform='translateY(-50%) rotate('+angle+'deg)';aimArrow.style.display='block'}else aimArrow.style.display='none'}
+function endDrag(e){if(!drag)return;aimCircle.style.display='none';aimArrow.style.display='none';const r=surface.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,dx=striker.x-x,dy=striker.y-y;if(Math.hypot(dx,dy)>2.5){striker.vx=clamp(dx*.095,-2.5,2.5);striker.vy=clamp(dy*.095,-2.8,2.8);turn.textContent='SHOT IN MOTION'}drag=false;striker.el.onpointermove=null;striker.el.onpointerup=null}
+function moving(){return[striker,...pieces].some(p=>p&&(Math.abs(p.vx)+Math.abs(p.vy)>.025))}
+function step(){if(!paused){const all=[striker,...pieces.filter(p=>p.alive)];for(const p of all){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;if(p.x<p.r+2){p.x=p.r+2;p.vx=Math.abs(p.vx)*.75}if(p.x>98-p.r){p.x=98-p.r;p.vx=-Math.abs(p.vx)*.75}if(p.y<p.r+2){p.y=p.r+2;p.vy=Math.abs(p.vy)*.75}if(p.y>98-p.r){p.y=98-p.r;p.vy=-Math.abs(p.vy)*.75}}
+ for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;if(d>0&&d<min){const nx=dx/d,ny=dy/d,over=min-d;a.x-=nx*over/2;a.y-=ny*over/2;b.x+=nx*over/2;b.y+=ny*over/2;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){a.vx+=rel*nx;a.vy+=rel*ny;b.vx-=rel*nx;b.vy-=rel*ny}}}
+ const pockets=[[6.5,6.5],[93.5,6.5],[6.5,93.5],[93.5,93.5]];all.forEach(p=>{const near=pockets.some(([px,py])=>Math.hypot(p.x-px,p.y-py)<5.6);if(near&&p!==striker){p.alive=false;p.el.remove();score+=p.type==='red'?3:1;document.getElementById('score1').textContent=score}else place(p);if(Math.abs(p.vx)<.025)p.vx=0;if(Math.abs(p.vy)<.025)p.vy=0});if(!moving()&&turn.textContent==='SHOT IN MOTION'){striker.x=+strikerSlider.value;striker.y=84.3;place(striker);turn.textContent='YOUR TURN'}}requestAnimationFrame(step)}
+function pauseGame(){paused=!paused;turn.textContent=paused?'PAUSED':'YOUR TURN'}
+drawNaturalWoodBoard();resetBoard();requestAnimationFrame(step);
 </script>
 </body>
 </html>
