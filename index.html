@@ -5,13 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="theme-color" content="#320b06">
-<title>PRIDE CARROM ROYAL</title>
+<title>PRIDE CARROM</title>
 <style>
-:root{
-  --gold-light:#ffe699;
-  --gold-mid:#e0a23b;
-  --gold-dark:#8c5610;
-}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
 html,body{
   margin:0;
@@ -34,19 +29,17 @@ body{
   max-width:500px;
   margin-bottom:10px;
   display:grid;
-  grid-template-columns:102px 1fr 102px;
+  grid-template-columns:100px 1fr 100px;
   gap:8px;
   align-items:start;
 }
-
 .p-card{
   background:linear-gradient(180deg, rgba(84,48,30,0.92), rgba(44,20,12,0.96));
   border:1.5px solid #96633c;
   border-radius:14px;
   padding:6px 6px 8px;
   text-align:center;
-  box-shadow:0 6px 14px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.22);
-  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  box-shadow:0 6px 14px rgba(0,0,0,0.65);
 }
 .p-card.right{
   background:linear-gradient(180deg, rgba(66,46,44,0.92), rgba(34,20,20,0.96));
@@ -54,36 +47,31 @@ body{
 }
 .p-card.active-turn{
   border-color:#2ee66b;
-  box-shadow:0 0 16px rgba(46, 230, 107, 0.5), 0 6px 14px rgba(0,0,0,0.65);
-  transform:translateY(-2px);
+  box-shadow:0 0 15px rgba(46, 230, 107, 0.5), 0 6px 14px rgba(0,0,0,0.65);
 }
-
 .avatar-frame{
-  width:60px;
-  height:60px;
+  width:58px;
+  height:58px;
   margin:0 auto 4px;
   border-radius:11px;
   background:linear-gradient(180deg, #64b5f6 0%, #1565c0 100%);
   border:2.5px solid #546e7a;
-  box-shadow:inset 0 2px 5px rgba(255,255,255,0.45);
   display:grid;
   place-items:end center;
   overflow:hidden;
 }
 .p-card.active-turn .avatar-frame{
   border-color:#2ee66b;
-  box-shadow:0 0 12px rgba(46, 230, 107, 0.8), inset 0 2px 5px rgba(255,255,255,0.45);
+  box-shadow:0 0 10px rgba(46, 230, 107, 0.75);
 }
 .p-card.right .avatar-frame{
   background:linear-gradient(180deg, #cfd8dc 0%, #607d8b 100%);
 }
 .avatar-frame svg{width:84%;height:84%}
-
 .p-name{
   display:block;
   font-size:10.5px;
   font-weight:800;
-  letter-spacing:.4px;
   color:#fff;
   margin-bottom:2px;
 }
@@ -97,33 +85,28 @@ body{
   color:#ffd97d;
 }
 .p-card.right .p-score-box{color:#fff}
-
 .badge-coin{
-  width:19px;
-  height:19px;
+  width:18px;
+  height:18px;
   border-radius:50%;
   display:inline-block;
 }
 .badge-coin.black{
-  background:radial-gradient(circle at 35% 30%, #666 0%, #222 50%, #0a0a0a 100%);
+  background:radial-gradient(circle at 35% 30%, #666, #111 75%);
   border:1.5px solid #4a4a4a;
-  box-shadow:inset 0 0 0 2px #1a1a1a, inset 0 0 0 3.5px #444, 0 2px 4px #0009;
 }
 .badge-coin.white{
-  background:radial-gradient(circle at 35% 30%, #fff 0%, #e6d7be 55%, #b8a07e 100%);
+  background:radial-gradient(circle at 35% 30%, #fff, #cbb592 75%);
   border:1.5px solid #9e8462;
-  box-shadow:inset 0 0 0 2px #f5ebd9, inset 0 0 0 3.5px #bfa784, 0 2px 4px #0009;
 }
 
-/* Center Crown Emblem & Room Pot */
 .center-header{text-align:center;padding-top:1px}
-.emblem-wrap{display:inline-block;filter:drop-shadow(0 5px 10px rgba(0,0,0,0.8))}
 .pot-row{
   display:flex;
   align-items:center;
   justify-content:center;
   gap:5px;
-  margin-top:1px;
+  margin-top:2px;
   font-size:20px;
   font-weight:900;
   color:#ffd97d;
@@ -136,14 +119,14 @@ body{
   color:#e8c49a;
 }
 
-/* Canvas Board Container */
+/* Board Container */
 .arena{
-  width:min(95vw, 495px);
+  width:min(95vw, 490px);
   aspect-ratio:1;
   position:relative;
   border-radius:5.8%;
-  box-shadow:0 22px 48px rgba(0,0,0,0.92), 0 0 0 2px #2c1306;
-  background:#4a2511;
+  box-shadow:0 20px 45px rgba(0,0,0,0.9), 0 0 0 2px #2c1306;
+  background:#5c3317;
 }
 canvas#gameCanvas{
   width:100%;
@@ -155,10 +138,10 @@ canvas#gameCanvas{
 }
 canvas#gameCanvas:active{cursor:grabbing}
 
-/* Recessed Bottom Slider */
+/* Bottom Slider */
 .slider-wrap{
   width:min(82vw, 360px);
-  margin:16px auto 0;
+  margin:15px auto 0;
   height:26px;
   background:linear-gradient(180deg, #38100a, #591c12);
   border:1.5px solid #823628;
@@ -166,7 +149,7 @@ canvas#gameCanvas:active{cursor:grabbing}
   padding:0 6px;
   display:flex;
   align-items:center;
-  box-shadow:inset 0 3px 8px rgba(0,0,0,0.85), 0 1px 1px rgba(255,255,255,0.12);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,0.85);
 }
 .slider-wrap input[type=range]{
   width:100%;
@@ -181,15 +164,15 @@ canvas#gameCanvas:active{cursor:grabbing}
   border-radius:9px;
   background:linear-gradient(180deg, #b5533e, #6e291d);
   border:1.5px solid #d47560;
-  box-shadow:0 3px 7px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.4);
+  box-shadow:0 3px 7px rgba(0,0,0,0.9);
   cursor:pointer;
 }
 
 /* Footer Controls */
 .footer-bar{
   width:100%;
-  max-width:495px;
-  margin:16px auto 0;
+  max-width:490px;
+  margin:15px auto 0;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -206,15 +189,9 @@ canvas#gameCanvas:active{cursor:grabbing}
   font-size:21px;
   display:grid;
   place-items:center;
-  box-shadow:
-    0 0 0 4px rgba(224, 161, 56, 0.2),
-    0 0 16px rgba(255, 213, 79, 0.5),
-    0 5px 10px rgba(0,0,0,0.85);
+  box-shadow:0 0 14px rgba(255, 213, 79, 0.45), 0 5px 10px rgba(0,0,0,0.85);
   cursor:pointer;
-  transition:transform .12s ease;
 }
-.gold-circle-btn:active{transform:scale(0.92)}
-
 .turn-pill{
   background:linear-gradient(180deg, #522414, #2b0f07);
   border:2px solid #e0a844;
@@ -224,7 +201,6 @@ canvas#gameCanvas:active{cursor:grabbing}
   font-weight:900;
   color:#ffdf85;
   letter-spacing:1px;
-  text-shadow:0 2px 4px #000;
   box-shadow:0 0 14px rgba(224, 168, 68, 0.35), 0 5px 12px rgba(0,0,0,0.8);
   text-align:center;
   min-width:175px;
@@ -246,20 +222,203 @@ canvas#gameCanvas:active{cursor:grabbing}
   </div>
 
   <div class="center-header">
-    <div class="emblem-wrap">
-      <svg width="162" height="66" viewBox="0 0 180 74" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="goldPlaque" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#8c541c"/>
-            <stop offset="50%" stop-color="#59310c"/>
-            <stop offset="100%" stop-color="#381d05"/>
-          </linearGradient>
-          <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fff0a8"/>
-            <stop offset="50%" stop-color="#e3a63b"/>
-            <stop offset="100%" stop-color="#9c6414"/>
-          </linearGradient>
-        </defs>
-        <path d="M72 19 L76 7 L85 14 L90 4 L95 14 L104 7 L108 19 Z" fill="url(#goldRim)" stroke="#4a2805" stroke-width="1.2"/>
-        <path d="M24 26 Q24 19 34 19 L146 19 Q156 19 156 26 L166 32 Q170 44 166 56 L154 63 Q90 69 26 63 L14 56 Q10 44 14 32 Z" fill="url(#goldPlaque)" stroke="url(#goldRim)" stroke-width="3.2"/>
-        <path d="M28 24 L152 24 L160 34 Q163 44 160 53 L150 58 Q90 63 30 58 L20 53 Q17 44 20 34 Z" fill="none" stroke="#ffd97d" stroke-width="1"
+    <svg width="162" height="66" viewBox="0 0 180 74" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldPlaque" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8c541c"/>
+          <stop offset="50%" stop-color="#59310c"/>
+          <stop offset="100%" stop-color="#381d05"/>
+        </linearGradient>
+        <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff0a8"/>
+          <stop offset="50%" stop-color="#e3a63b"/>
+          <stop offset="100%" stop-color="#9c6414"/>
+        </linearGradient>
+      </defs>
+      <path d="M72 19 L76 7 L85 14 L90 4 L95 14 L104 7 L108 19 Z" fill="url(#goldRim)" stroke="#4a2805" stroke-width="1.2"/>
+      <path d="M24 26 Q24 19 34 19 L146 19 Q156 19 156 26 L166 32 Q170 44 166 56 L154 63 Q90 69 26 63 L14 56 Q10 44 14 32 Z" fill="url(#goldPlaque)" stroke="url(#goldRim)" stroke-width="3.2"/>
+      <text x="90" y="39" text-anchor="middle" fill="#ffe699" font-size="16" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">PRIDE</text>
+      <text x="90" y="55" text-anchor="middle" fill="#ffd269" font-size="16" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">CARROM</text>
+    </svg>
+    <div class="pot-row">🪙 <span>5,000</span></div>
+    <div class="pot-label">ROOM POT</div>
+  </div>
+
+  <div class="p-card right" id="cardP2">
+    <div class="avatar-frame">
+      <svg viewBox="0 0 64 64" fill="#455a64">
+        <circle cx="32" cy="22" r="12"/>
+        <path d="M12 58 C12 42, 52 42, 52 58 Z"/>
+      </svg>
+    </div>
+    <span class="p-name">PLAYER 2</span>
+    <div class="p-score-box"><span id="score2">0</span> <span class="badge-coin white"></span></div>
+  </div>
+</header>
+
+<main class="arena">
+  <canvas id="gameCanvas" width="1000" height="1000"></canvas>
+</main>
+
+<div class="slider-wrap">
+  <input type="range" id="strikerSlider" min="225" max="775" value="500" step="2" aria-label="Position Striker">
+</div>
+
+<div class="footer-bar">
+  <button class="gold-circle-btn" onclick="resetMatch()" title="New Match">↻</button>
+  <div class="turn-pill" id="turnBanner">YOUR TURN</div>
+  <button class="gold-circle-btn" id="soundBtn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const slider = document.getElementById('strikerSlider');
+const turnBanner = document.getElementById('turnBanner');
+const cardP1 = document.getElementById('cardP1');
+const cardP2 = document.getElementById('cardP2');
+const score1El = document.getElementById('score1');
+const score2El = document.getElementById('score2');
+
+const FRAME = 52;
+const PLAY_MIN = FRAME;
+const PLAY_MAX = 1000 - FRAME;
+const POCKET_R = 37;
+const POCKETS = [
+  { x: FRAME + 31, y: FRAME + 31 },
+  { x: 1000 - FRAME - 31, y: FRAME + 31 },
+  { x: FRAME + 31, y: 1000 - FRAME - 31 },
+  { x: 1000 - FRAME - 31, y: 1000 - FRAME - 31 }
+];
+
+// Sound Engine (Safe fallback if blocked by browser)
+let audioCtx = null, soundEnabled = true;
+function playClack(intensity = 0.5) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(660 + Math.random() * 240, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(135, audioCtx.currentTime + 0.055);
+    gain.gain.setValueAtTime(Math.min(0.4, intensity * 0.4), audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.065);
+  } catch (e) {}
+}
+function playPocketSound() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(280, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.38, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y);
+  c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r);
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r);
+  c.quadraticCurveTo(x, y, x + r, y);
+  c.closePath();
+}
+
+// Direct Safe Board Drawing (No offscreen canvas or clip traps)
+function drawBoard() {
+  // 1. Luxury Rosewood Outer Frame
+  const frameGrad = ctx.createLinearGradient(0, 0, 1000, 1000);
+  frameGrad.addColorStop(0, '#9c5b2d');
+  frameGrad.addColorStop(0.5, '#693716');
+  frameGrad.addColorStop(1, '#3d1d08');
+  roundRect(ctx, 0, 0, 1000, 1000, 56);
+  ctx.fillStyle = frameGrad;
+  ctx.fill();
+
+  // Outer Highlight & Gold Trim Inlay on Frame
+  roundRect(ctx, 3, 3, 994, 994, 53);
+  ctx.strokeStyle = 'rgba(255, 224, 170, 0.5)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  roundRect(ctx, 22, 22, 956, 956, 42);
+  ctx.strokeStyle = 'rgba(247, 200, 115, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // 2. Smooth Light Birch/Maple Playing Surface
+  const surfGrad = ctx.createRadialGradient(500, 480, 60, 500, 500, 660);
+  surfGrad.addColorStop(0, '#f5dbb8');
+  surfGrad.addColorStop(0.65, '#e6c192');
+  surfGrad.addColorStop(1, '#cfa169');
+  roundRect(ctx, FRAME, FRAME, 1000 - FRAME * 2, 1000 - FRAME * 2, 34);
+  ctx.fillStyle = surfGrad;
+  ctx.fill();
+
+  // Subtle Plywood Grain Lines
+  ctx.strokeStyle = 'rgba(166, 114, 62, 0.06)';
+  ctx.lineWidth = 2;
+  for (let x = FRAME + 16; x < 1000 - FRAME - 16; x += 14) {
+    ctx.beginPath();
+    ctx.moveTo(x, FRAME + 8);
+    ctx.lineTo(x, 1000 - FRAME - 8);
+    ctx.stroke();
+  }
+
+  // Dark Inner Ebony Rim
+  roundRect(ctx, FRAME, FRAME, 1000 - FRAME * 2, 1000 - FRAME * 2, 34);
+  ctx.strokeStyle = '#2e1406';
+  ctx.lineWidth = 4.5;
+  ctx.stroke();
+
+  // 3. Glossy Orange L-Shaped Corner Bumpers with Brass Rivets
+  drawLuxuryCornerCap(0, 0, 1, 1);
+  drawLuxuryCornerCap(1000, 0, -1, 1);
+  drawLuxuryCornerCap(0, 1000, 1, -1);
+  drawLuxuryCornerCap(1000, 1000, -1, -1);
+
+  // 4. Baselines & Orange End Circles
+  const lineBrown = '#693c1b';
+  ctx.strokeStyle = lineBrown;
+  ctx.lineWidth = 2.6;
+
+  roundRect(ctx, 200, 147, 600, 36, 18); ctx.stroke();
+  roundRect(ctx, 200, 817, 600, 36, 18); ctx.stroke();
+  roundRect(ctx, 147, 200, 36, 600, 18); ctx.stroke();
+  roundRect(ctx, 817, 200, 36, 600, 18); ctx.stroke();
+
+  const ends = [
+    [218, 165], [782, 165], [218, 835], [782, 835],
+    [165, 218], [165, 782], [835, 218], [835, 782]
+  ];
+  ends.forEach(([ex, ey]) => {
+    const cg = ctx.createRadialGradient(ex - 4, ey - 4, 2, ex, ey, 17);
+    cg.addColorStop(0, '#ffb74d');
+    cg.addColorStop(1, '#d65800');
+    ctx.beginPath(); ctx.arc(ex, ey, 16.5, 0, Math.PI * 2);
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#5c3314'; ctx.stroke();
+  });
+
+  // 5. Diagonal Foul Arrows & Curved Hooks
+  drawFoulArrow(336, 336
