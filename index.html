@@ -3,188 +3,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#3a0d08">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#3c110b">
 <title>PRIDE CARROM</title>
 <style>
 :root{
-  --gold:#efc36c;
-  --line-color:#683d1e;
+  --gold-light:#ffe38f;
+  --gold-mid:#d99b38;
+  --gold-dark:#8c5811;
+  --line-brown:#6b3e1d;
 }
 *{box-sizing:border-box}
 html,body{
   margin:0;
   min-height:100%;
-  background:radial-gradient(circle at 50% 38%, #851d12 0%, #470d07 52%, #1d0402 100%);
+  background:radial-gradient(circle at 50% 42%, #681c14 0%, #430f0a 55%, #260704 100%);
   color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:'Segoe UI',Roboto,Arial,Helvetica,sans-serif;
 }
-body{padding:10px 10px 20px;overflow-x:hidden}
+body{padding:12px 10px 22px;overflow-x:hidden}
 
-/* Top Header & Players */
+/* Top Section: Player Cards + Golden Crown Logo */
 .top{
-  max-width:560px;
-  margin:0 auto 10px;
+  max-width:520px;
+  margin:0 auto 12px;
   display:grid;
-  grid-template-columns:1fr auto 1fr;
+  grid-template-columns:104px 1fr 104px;
   gap:8px;
-  align-items:center;
-}
-.player-card{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.player-card.right{
-  justify-content:flex-end;
-  text-align:right;
-}
-.avatar-box{
-  width:46px;
-  height:46px;
-  flex-shrink:0;
-  border-radius:9px;
-  background:linear-gradient(180deg, #1e88e5, #0d47a1);
-  border:2px solid #78909c;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  font-weight:900;
-  color:#fff;
-  box-shadow:0 4px 10px #0008;
-}
-.avatar-box.active{
-  border:2.5px solid #2ecc71;
-  box-shadow:0 0 12px #2ecc71aa;
-}
-.p-info b{
-  display:block;
-  font-size:11px;
-  color:#f5e6d3;
-  letter-spacing:.4px;
-  white-space:nowrap;
-}
-.p-score-row{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  margin-top:3px;
-  font-size:21px;
-  font-weight:900;
-}
-.player-card.right .p-score-row{
-  justify-content:flex-end;
-}
-.mini-coin{
-  width:19px;
-  height:19px;
-  border-radius:50%;
-  display:inline-block;
-  box-shadow:0 2px 4px #0008;
-}
-.mini-coin.black{
-  background:radial-gradient(circle at 35% 30%, #777, #111 70%);
-  border:1.5px solid #444;
-}
-.mini-coin.white{
-  background:radial-gradient(circle at 35% 30%, #fff, #d7c3a3 75%);
-  border:1.5px solid #a88d67;
+  align-items:start;
 }
 
-.center-pot{
+.p-card{
+  background:linear-gradient(180deg, rgba(84,48,30,0.85), rgba(48,22,14,0.92));
+  border:1.5px solid #8a5a36;
+  border-radius:14px;
+  padding:7px 7px 8px;
   text-align:center;
+  box-shadow:0 6px 14px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.18);
 }
-.brand-badge{
-  background:linear-gradient(180deg, #5e1914, #2b0806);
-  border:1.5px solid #e5b557;
-  border-radius:10px;
-  padding:4px 10px;
-  font-weight:900;
-  font-size:13px;
-  color:#ffd573;
-  text-shadow:0 2px 4px #000;
-  box-shadow:0 4px 10px #0009;
-  letter-spacing:.6px;
-  white-space:nowrap;
-}
-.pot-val{
-  margin-top:3px;
-  font-size:18px;
-  font-weight:900;
-  color:#fff;
-  text-shadow:0 2px 4px #000;
-}
-.pot-val small{
-  display:block;
-  font-size:8px;
-  color:#f3c66f;
-  letter-spacing:1.2px;
+.p-card.right{
+  background:linear-gradient(180deg, rgba(66,46,44,0.85), rgba(38,24,23,0.92));
+  border-color:#6e5452;
 }
 
-/* Carrom Board Container */
-.arena{
-  width:min(95vw, 540px);
-  margin:4px auto 0;
+.avatar-frame{
+  width:64px;
+  height:64px;
+  margin:0 auto 5px;
+  border-radius:11px;
+  background:linear-gradient(180deg, #64b5f6 0%, #1976d2 100%);
+  border:2.5px solid #2ee66b;
+  box-shadow:0 0 14px rgba(46, 230, 107, 0.75), inset 0 2px 4px rgba(255,255,255,0.4);
+  display:grid;
+  place-items:end center;
+  overflow:hidden;
   position:relative;
 }
-.board{
+.p-card.right .avatar-frame{
+  background:linear-gradient(180deg, #cfd8dc 0%, #78909c 100%);
+  border-color:#90a4ae;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,0.4);
+}
+.avatar-frame svg{
+  width:84%;
+  height:84%;
+}
+
+.p-name{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.4px;
+  color:#fff;
+  margin-bottom:3px;
+}
+.p-score-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-size:20px;
+  font-weight:900;
+  color:#ffd97d;
+}
+.p-card.right .p-score-box{color:#fff}
+
+.badge-coin{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  display:inline-block;
+  box-shadow:0 2px 4px #0009;
+}
+.badge-coin.black{
+  background:radial-gradient(circle at 35% 30%, #666 0%, #222 50%, #0a0a0a 100%);
+  border:1.5px solid #4a4a4a;
+  box-shadow:inset 0 0 0 2px #1a1a1a, inset 0 0 0 3.5px #444, 0 2px 4px #0009;
+}
+.badge-coin.white{
+  background:radial-gradient(circle at 35% 30%, #fff 0%, #e6d7be 55%, #b8a07e 100%);
+  border:1.5px solid #9e8462;
+  box-shadow:inset 0 0 0 2px #f5ebd9, inset 0 0 0 3.5px #bfa784, 0 2px 4px #0009;
+}
+
+/* Center Crown Logo & Room Pot */
+.center-header{
+  text-align:center;
+  padding-top:2px;
+}
+.emblem-wrap{
+  display:inline-block;
+  position:relative;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,0.75));
+}
+.pot-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin-top:2px;
+  font-size:21px;
+  font-weight:900;
+  color:#ffd97d;
+  text-shadow:0 2px 4px #000;
+}
+.pot-label{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  color:#e8c49a;
+  margin-top:1px;
+}
+
+/* Main Carrom Board matching reference 1001402683.png */
+.arena{
+  width:min(95vw, 510px);
+  margin:2px auto 0;
+  position:relative;
+}
+.board-outer{
   width:100%;
   aspect-ratio:1;
   position:relative;
-  padding:2.4%;
+  padding:4.6%;
   border-radius:5.2%;
-  background:linear-gradient(180deg, #1b0d06 0%, #3d2010 50%, #140904 100%);
-  box-shadow:0 18px 40px rgba(0,0,0,0.85), inset 0 1px 2px rgba(255,255,255,0.25);
-  overflow:hidden;
+  /* Rich Wood Outer Frame */
+  background:
+    repeating-linear-gradient(90deg, rgba(40,18,6,0.12) 0px, rgba(40,18,6,0.12) 2px, transparent 2px, transparent 9px),
+    linear-gradient(145deg, #9c6134 0%, #6e3f1d 50%, #4e2a11 100%);
+  box-shadow:
+    0 18px 38px rgba(0,0,0,0.85),
+    inset 0 2px 3px rgba(255,220,175,0.45),
+    inset 0 -3px 6px rgba(25,10,2,0.85),
+    0 0 0 2px #3b1e0b;
 }
 
-/* Slim Corner Orange Bumpers matching reference image */
-.corner-bumper{
+/* Glossy Orange L-Shaped Corner Caps */
+.l-cap{
   position:absolute;
   width:13.5%;
   height:13.5%;
-  background:linear-gradient(135deg, #ff9800, #e65100);
-  z-index:1;
+  z-index:3;
+  pointer-events:none;
 }
-.cb-tl{top:0;left:0;border-bottom-right-radius:35%}
-.cb-tr{top:0;right:0;border-bottom-left-radius:35%}
-.cb-bl{bottom:0;left:0;border-top-right-radius:35%}
-.cb-br{bottom:0;right:0;border-top-left-radius:35%}
+.l-cap::before, .l-cap::after{
+  content:"";
+  position:absolute;
+  background:linear-gradient(180deg, #ffab2e, #e06300);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,0.65), 0 2px 4px rgba(0,0,0,0.6);
+}
+/* Top-Left Cap */
+.lc-tl{top:-1px;left:-1px}
+.lc-tl::before{top:0;left:0;width:100%;height:34%;border-top-left-radius:18px;border-top-right-radius:6px;border-bottom-right-radius:6px}
+.lc-tl::after{top:0;left:0;width:34%;height:100%;border-top-left-radius:18px;border-bottom-left-radius:6px;border-bottom-right-radius:6px}
 
+/* Top-Right Cap */
+.lc-tr{top:-1px;right:-1px}
+.lc-tr::before{top:0;right:0;width:100%;height:34%;border-top-right-radius:18px;border-top-left-radius:6px;border-bottom-left-radius:6px}
+.lc-tr::after{top:0;right:0;width:34%;height:100%;border-top-right-radius:18px;border-bottom-right-radius:6px;border-bottom-left-radius:6px}
+
+/* Bottom-Left Cap */
+.lc-bl{bottom:-1px;left:-1px}
+.lc-bl::before{bottom:0;left:0;width:100%;height:34%;border-bottom-left-radius:18px;border-top-right-radius:6px;border-bottom-right-radius:6px}
+.lc-bl::after{bottom:0;left:0;width:34%;height:100%;border-bottom-left-radius:18px;border-top-left-radius:6px;border-top-right-radius:6px}
+
+/* Bottom-Right Cap */
+.lc-br{bottom:-1px;right:-1px}
+.lc-br::before{bottom:0;right:0;width:100%;height:34%;border-bottom-right-radius:18px;border-top-left-radius:6px;border-bottom-left-radius:6px}
+.lc-br::after{bottom:0;right:0;width:34%;height:100%;border-bottom-right-radius:18px;border-top-right-radius:6px;border-top-left-radius:6px}
+
+/* Playing Surface (Light Birch/Maple Plywood) */
 .surface{
   width:100%;
   height:100%;
   position:relative;
   z-index:2;
-  border-radius:4%;
+  border-radius:3.5%;
   overflow:hidden;
-  /* Smooth Realistic Plywood Texture */
   background:
-    linear-gradient(90deg, rgba(110,65,28,0.05) 0%, rgba(255,235,210,0.08) 50%, rgba(110,65,28,0.05) 100%),
-    repeating-linear-gradient(0deg, rgba(130,82,40,0.035) 0px, rgba(130,82,40,0.035) 1px, transparent 1px, transparent 6px),
-    radial-gradient(circle at 50% 48%, #e4b686 0%, #d39f6b 62%, #b67d47 100%);
+    repeating-linear-gradient(90deg, rgba(168,118,68,0.06) 0px, rgba(168,118,68,0.06) 2px, transparent 2px, transparent 11px),
+    repeating-linear-gradient(0deg, rgba(255,244,226,0.14) 0px, rgba(255,244,226,0.14) 3px, transparent 3px, transparent 15px),
+    radial-gradient(circle at 50% 48%, #f1d4ad 0%, #e4be8e 66%, #cfa16b 100%);
   box-shadow:
-    inset 0 0 18px rgba(45, 22, 8, 0.72),
-    inset 0 3px 6px rgba(0,0,0,0.45),
-    0 0 0 2px #2c160a;
+    inset 0 0 18px rgba(62, 32, 11, 0.72),
+    inset 0 3px 7px rgba(0,0,0,0.48),
+    0 0 0 2.5px #3d1f0d;
 }
 
-/* Compact Realistic Corner Pockets */
+/* Realistic Corner Pockets */
 .pocket{
   position:absolute;
-  width:8.4%;
+  width:7.8%;
   aspect-ratio:1;
   border-radius:50%;
   z-index:5;
-  background:radial-gradient(circle at 45% 45%, #020202 0%, #0d0d0d 72%, #242424 100%);
-  box-shadow:inset 0 3px 7px #000, 0 0 0 1.5px rgba(55, 30, 14, 0.65);
+  background:radial-gradient(circle at 42% 42%, #050505 0%, #141414 68%, #2e2e2e 100%);
+  box-shadow:inset 0 3px 6px #000, 0 0 0 1.5px rgba(70, 38, 16, 0.65);
 }
-.p1{left:1.8%;top:1.8%}
-.p2{right:1.8%;top:1.8%}
-.p3{left:1.8%;bottom:1.8%}
-.p4{right:1.8%;bottom:1.8%}
+.p1{left:1.5%;top:1.5%}
+.p2{right:1.5%;top:1.5%}
+.p3{left:1.5%;bottom:1.5%}
+.p4{right:1.5%;bottom:1.5%}
 
-/* Full SVG Board Markings + Detailed Rainbow Phoenix */
-.board-markings{
+.board-svg{
   position:absolute;
   inset:0;
   width:100%;
@@ -193,13 +234,13 @@ body{padding:10px 10px 20px;overflow-x:hidden}
   pointer-events:none;
 }
 
-/* Aim Guide & Dotted Trajectory */
+/* Aim Visuals */
 .aim-circle{
   position:absolute;
-  width:32%;
+  width:34%;
   aspect-ratio:1;
   border-radius:50%;
-  border:1.5px dotted rgba(35, 16, 5, 0.65);
+  border:1.5px dashed rgba(95, 58, 28, 0.55);
   transform:translate(-50%, -50%);
   pointer-events:none;
   display:none;
@@ -209,7 +250,7 @@ body{padding:10px 10px 20px;overflow-x:hidden}
   position:absolute;
   height:5px;
   transform-origin:left center;
-  background:repeating-linear-gradient(90deg, #ffffff 0 4px, transparent 4px 11px);
+  background:repeating-linear-gradient(90deg, #ffffff 0 4px, transparent 4px 10px);
   pointer-events:none;
   display:none;
   z-index:7;
@@ -217,26 +258,26 @@ body{padding:10px 10px 20px;overflow-x:hidden}
 }
 .aim-arrow{
   position:absolute;
-  height:4.5px;
-  background:linear-gradient(90deg, #ff3d00, #ffab00);
+  height:5px;
+  background:linear-gradient(90deg, #ff5722, #ffca28);
   border-radius:3px;
   transform-origin:left center;
   pointer-events:none;
   display:none;
   z-index:8;
-  box-shadow:0 0 5px rgba(255,111,0,0.8);
+  box-shadow:0 0 6px rgba(255,152,0,0.85);
 }
 .aim-arrow::after{
   content:"";
   position:absolute;
-  right:-7px;
-  top:-4px;
-  border-left:10px solid #ff9100;
-  border-top:6.2px solid transparent;
-  border-bottom:6.2px solid transparent;
+  right:-8px;
+  top:-4.5px;
+  border-left:11px solid #ffa000;
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
 }
 
-/* Coins & Striker */
+/* Grooved Realistic Carrom Coins & Striker */
 .coin,.striker{
   position:absolute;
   width:5.4%;
@@ -247,479 +288,280 @@ body{padding:10px 10px 20px;overflow-x:hidden}
   user-select:none;
 }
 .coin{
-  box-shadow:0 2.5px 4px rgba(0,0,0,0.55), inset 0 1px 1.5px rgba(255,255,255,0.55);
+  box-shadow:0 3px 5px rgba(0,0,0,0.55);
 }
 .white{
-  background:radial-gradient(circle at 35% 30%, #ffffff, #ead7b7 60%, #b09166 100%);
-  border:1.5px solid #8f7047;
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #efe1c8 58%, #bda47e 100%);
+  border:1.5px solid #9e825c;
+  box-shadow:inset 0 0 0 2.5px #f7eedc, inset 0 0 0 4px #cbb38e, 0 3px 5px rgba(0,0,0,0.5);
 }
 .black{
-  background:radial-gradient(circle at 35% 30%, #666666, #1b1b1b 60%, #050505 100%);
-  border:1.5px solid #383838;
+  background:radial-gradient(circle at 35% 30%, #6e6e6e 0%, #242424 55%, #080808 100%);
+  border:1.5px solid #444;
+  box-shadow:inset 0 0 0 2.5px #1c1c1c, inset 0 0 0 4px #4d4d4d, 0 3px 5px rgba(0,0,0,0.6);
 }
 .red{
-  background:radial-gradient(circle at 35% 30%, #ff8a80, #d50000 60%, #7f0000 100%);
-  border:1.5px solid #8e0000;
+  background:radial-gradient(circle at 35% 30%, #ff8a80 0%, #d32f2f 55%, #7f0000 100%);
+  border:1.5px solid #9a1b1b;
+  box-shadow:inset 0 0 0 2.5px #b71c1c, inset 0 0 0 4px #ef5350, 0 3px 5px rgba(0,0,0,0.55);
 }
 .striker{
   width:6.8%;
-  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fff2cf 45%, #d4af6e 80%, #997235 100%);
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fff6dc 48%, #dec084 82%, #a88240 100%);
   border:2px solid #f7d98c;
-  box-shadow:0 0 12px rgba(255, 223, 128, 0.9), 0 3px 6px rgba(0,0,0,0.6);
+  box-shadow:
+    inset 0 0 0 3px #fff9e6,
+    inset 0 0 0 4.5px #d4b06a,
+    0 0 14px rgba(255, 224, 130, 0.95),
+    0 4px 7px rgba(0,0,0,0.6);
   z-index:9;
   cursor:grab;
 }
 .striker:active{cursor:grabbing}
 
-/* Bottom Striker Position Slider */
+/* Recessed Bottom Slider Track matching reference image */
 .slider-wrap{
-  max-width:420px;
-  margin:14px auto 0;
-  background:linear-gradient(180deg, #3b120c, #5c1e14);
-  border:2px solid #7d3224;
+  max-width:360px;
+  margin:18px auto 0;
+  height:24px;
+  background:linear-gradient(180deg, #3b110b, #571b12);
+  border:1.5px solid #7d3427;
   border-radius:999px;
-  padding:4px 10px;
-  box-shadow:inset 0 3px 8px rgba(0,0,0,0.75);
+  padding:0 6px;
+  display:flex;
+  align-items:center;
+  box-shadow:inset 0 3px 7px rgba(0,0,0,0.8), 0 1px 1px rgba(255,255,255,0.1);
 }
 .slider-wrap input[type=range]{
   width:100%;
   appearance:none;
   background:transparent;
   margin:0;
-  display:block;
 }
 .slider-wrap input[type=range]::-webkit-slider-thumb{
   appearance:none;
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #fff, #e3c188 70%, #9c743b 100%);
-  border:2px solid #f5d38e;
-  box-shadow:0 2px 6px #000;
+  width:24px;
+  height:36px;
+  border-radius:8px;
+  background:linear-gradient(180deg, #a64b38, #6e291d);
+  border:1.5px solid #c96c57;
+  box-shadow:0 3px 6px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.35);
   cursor:pointer;
 }
 
-/* Footer Controls */
+/* Bottom Golden Controls matching reference image */
 .footer-bar{
-  max-width:540px;
-  margin:14px auto 0;
+  max-width:510px;
+  margin:18px auto 0;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
 }
-.circle-btn{
-  width:44px;
-  height:44px;
+.gold-circle-btn{
+  width:52px;
+  height:52px;
   border-radius:50%;
-  border:2px solid #f2c15a;
-  background:radial-gradient(circle at 35% 30%, #ffdf7e, #c98624);
-  color:#381804;
+  border:2.5px solid #ffe082;
+  background:radial-gradient(circle at 35% 30%, #ffe58f 0%, #e0a138 65%, #9e6514 100%);
+  color:#4f2804;
   font-weight:900;
-  font-size:18px;
-  box-shadow:0 0 12px rgba(242,193,90,0.45), 0 4px 8px #000;
+  font-size:22px;
+  display:grid;
+  place-items:center;
+  box-shadow:
+    0 0 0 4px rgba(224, 161, 56, 0.22),
+    0 0 16px rgba(255, 213, 79, 0.55),
+    0 5px 10px rgba(0,0,0,0.8);
   cursor:pointer;
 }
-.status-pill{
-  background:rgba(0,0,0,0.45);
-  border:1px solid #c98624;
-  padding:8px 18px;
+.turn-pill{
+  background:linear-gradient(180deg, #4f2314, #2c1008);
+  border:2px solid #e0a844;
+  padding:11px 32px;
   border-radius:999px;
-  font-size:12px;
+  font-size:16px;
   font-weight:900;
-  color:#ffe094;
+  color:#ffdf85;
   letter-spacing:1px;
+  text-shadow:0 2px 4px #000;
+  box-shadow:0 0 14px rgba(224, 168, 68, 0.35), 0 5px 12px rgba(0,0,0,0.75);
 }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="player-card">
-    <div class="avatar-box active">?</div>
-    <div class="p-info">
-      <b>PLAYER 1</b>
-      <div class="p-score-row"><span id="score1">0</span> <span class="mini-coin black"></span></div>
+  <!-- Left Player Card -->
+  <div class="p-card">
+    <div class="avatar-frame">
+      <svg viewBox="0 0 64 64" fill="#1565c0">
+        <circle cx="32" cy="22" r="12"/>
+        <path d="M12 58 C12 42, 52 42, 52 58 Z"/>
+      </svg>
     </div>
+    <span class="p-name">PLAYER 1</span>
+    <div class="p-score-box"><span id="score1">0</span> <span class="badge-coin black"></span></div>
   </div>
 
-  <div class="center-pot">
-    <div class="brand-badge">👑 PRIDE CARROM</div>
-    <div class="pot-val">🪙 5,000<small>ROOM POT</small></div>
+  <!-- Center Crown Plaque & Room Pot -->
+  <div class="center-header">
+    <div class="emblem-wrap">
+      <svg width="166" height="68" viewBox="0 0 180 74" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldPlaque" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8c541c"/>
+            <stop offset="50%" stop-color="#59310c"/>
+            <stop offset="100%" stop-color="#381d05"/>
+          </linearGradient>
+          <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0a8"/>
+            <stop offset="50%" stop-color="#e3a63b"/>
+            <stop offset="100%" stop-color="#9c6414"/>
+          </linearGradient>
+        </defs>
+        <!-- Crown -->
+        <path d="M72 19 L76 7 L85 14 L90 4 L95 14 L104 7 L108 19 Z" fill="url(#goldRim)" stroke="#4a2805" stroke-width="1.2"/>
+        <!-- Ornate Shield Plaque -->
+        <path d="M24 26 Q24 19 34 19 L146 19 Q156 19 156 26 L166 32 Q170 44 166 56 L154 63 Q90 69 26 63 L14 56 Q10 44 14 32 Z" fill="url(#goldPlaque)" stroke="url(#goldRim)" stroke-width="3.2"/>
+        <path d="M28 24 L152 24 L160 34 Q163 44 160 53 L150 58 Q90 63 30 58 L20 53 Q17 44 20 34 Z" fill="none" stroke="#ffd97d" stroke-width="1" opacity="0.7"/>
+        <text x="90" y="39" text-anchor="middle" fill="#ffe699" font-size="16" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">PRIDE</text>
+        <text x="90" y="55" text-anchor="middle" fill="#ffd269" font-size="16" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">CARROM</text>
+      </svg>
+    </div>
+    <div class="pot-row">🪙 <span id="potVal">5,000</span></div>
+    <div class="pot-label">ROOM POT</div>
   </div>
 
-  <div class="player-card right">
-    <div class="p-info">
-      <b>PLAYER 2</b>
-      <div class="p-score-row"><span class="mini-coin white"></span> <span id="score2">0</span></div>
+  <!-- Right Player Card -->
+  <div class="p-card right">
+    <div class="avatar-frame">
+      <svg viewBox="0 0 64 64" fill="#607d8b">
+        <circle cx="32" cy="22" r="12"/>
+        <path d="M12 58 C12 42, 52 42, 52 58 Z"/>
+      </svg>
     </div>
-    <div class="avatar-box">?</div>
+    <span class="p-name">PLAYER 2</span>
+    <div class="p-score-box"><span id="score2">0</span> <span class="badge-coin white"></span></div>
   </div>
 </header>
 
 <main class="arena">
-  <div class="board">
-    <!-- Slim Corner Bumpers -->
-    <div class="corner-bumper cb-tl"></div>
-    <div class="corner-bumper cb-tr"></div>
-    <div class="corner-bumper cb-bl"></div>
-    <div class="corner-bumper cb-br"></div>
+  <div class="board-outer">
+    <!-- 4 Orange L-Shaped Corner Caps -->
+    <div class="l-cap lc-tl"></div>
+    <div class="l-cap lc-tr"></div>
+    <div class="l-cap lc-bl"></div>
+    <div class="l-cap lc-br"></div>
 
     <div class="surface" id="surface">
-      <!-- Precision SVG Carrom Markings + Detailed Rainbow Phoenix -->
-      <svg class="board-markings" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- Precision Board Markings & Ornate Center Rainbow Phoenix -->
+      <svg class="board-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="orangeCircle" cx="35%" cy="35%" r="65%">
+          <radialGradient id="endOrange" cx="35%" cy="35%" r="65%">
             <stop offset="0%" stop-color="#ffa726"/>
             <stop offset="100%" stop-color="#d85b00"/>
           </radialGradient>
-          <linearGradient id="phoenixGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff1744"/>
-            <stop offset="20%" stop-color="#ff9100"/>
-            <stop offset="40%" stop-color="#ffd600"/>
-            <stop offset="60%" stop-color="#00e676"/>
-            <stop offset="80%" stop-color="#2979ff"/>
-            <stop offset="100%" stop-color="#aa00ff"/>
-          </linearGradient>
-          <linearGradient id="phoenixGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id="phxRainbow1" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#ff1744"/>
             <stop offset="22%" stop-color="#ff9100"/>
-            <stop offset="45%" stop-color="#ffee58"/>
-            <stop offset="68%" stop-color="#00e676"/>
-            <stop offset="85%" stop-color="#00b0ff"/>
+            <stop offset="44%" stop-color="#ffd600"/>
+            <stop offset="66%" stop-color="#00e676"/>
+            <stop offset="84%" stop-color="#2979ff"/>
+            <stop offset="100%" stop-color="#aa00ff"/>
+          </linearGradient>
+          <linearGradient id="phxRainbow2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff1744"/>
+            <stop offset="22%" stop-color="#ff9100"/>
+            <stop offset="44%" stop-color="#ffee58"/>
+            <stop offset="66%" stop-color="#00e676"/>
+            <stop offset="84%" stop-color="#00b0ff"/>
             <stop offset="100%" stop-color="#d500f9"/>
           </linearGradient>
-          <linearGradient id="phoenixCore" x1="0%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id="phxBody" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#fff176"/>
             <stop offset="45%" stop-color="#ff6d00"/>
             <stop offset="100%" stop-color="#c62828"/>
           </linearGradient>
         </defs>
 
-        <!-- 4 Baselines (Double lines with rounded ends) -->
-        <g stroke="#683d1e" stroke-width="1.6" fill="none">
-          <!-- Top Baseline -->
-          <rect x="102" y="68" width="296" height="21" rx="10.5"/>
-          <!-- Bottom Baseline -->
-          <rect x="102" y="411" width="296" height="21" rx="10.5"/>
-          <!-- Left Baseline -->
-          <rect x="68" y="102" width="21" height="296" rx="10.5"/>
-          <!-- Right Baseline -->
-          <rect x="411" y="102" width="21" height="296" rx="10.5"/>
+        <!-- 4 Double-Line Baselines with Rounded End Loops -->
+        <g stroke="#704220" stroke-width="1.5" fill="none">
+          <rect x="98" y="64" width="304" height="20" rx="10"/>
+          <rect x="98" y="416" width="304" height="20" rx="10"/>
+          <rect x="64" y="98" width="20" height="304" rx="10"/>
+          <rect x="416" y="98" width="20" height="304" rx="10"/>
         </g>
 
         <!-- 8 Orange End Circles -->
-        <g fill="url(#orangeCircle)" stroke="#5c3314" stroke-width="1.3">
-          <circle cx="112.5" cy="78.5" r="9.5"/>
-          <circle cx="387.5" cy="78.5" r="9.5"/>
-          <circle cx="112.5" cy="421.5" r="9.5"/>
-          <circle cx="387.5" cy="421.5" r="9.5"/>
-          <circle cx="78.5" cy="112.5" r="9.5"/>
-          <circle cx="78.5" cy="387.5" r="9.5"/>
-          <circle cx="421.5" cy="112.5" r="9.5"/>
-          <circle cx="421.5" cy="387.5" r="9.5"/>
+        <g fill="url(#endOrange)" stroke="#5c3314" stroke-width="1.2">
+          <circle cx="108" cy="74" r="8.8"/>
+          <circle cx="392" cy="74" r="8.8"/>
+          <circle cx="108" cy="426" r="8.8"/>
+          <circle cx="392" cy="426" r="8.8"/>
+          <circle cx="74" cy="108" r="8.8"/>
+          <circle cx="74" cy="392" r="8.8"/>
+          <circle cx="426" cy="108" r="8.8"/>
+          <circle cx="426" cy="392" r="8.8"/>
         </g>
 
         <!-- 4 Corner Foul Diagonal Arrows & Curved Hooks -->
-        <g stroke="#683d1e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Top-Left Arrow -->
-          <line x1="168" y1="168" x2="68" y2="68"/>
-          <polyline points="68,78 68,68 78,68"/>
-          <path d="M135 162 A 22 22 0 1 0 162 135"/>
-          <polyline points="131,158 135,163 140,159"/>
-          <polyline points="158,131 163,135 159,140"/>
+        <g stroke="#704220" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Top-Left -->
+          <line x1="164" y1="164" x2="62" y2="62"/>
+          <polyline points="62,73 62,62 73,62"/>
+          <path d="M132 158 A 23 23 0 1 0 158 132"/>
+          <polyline points="128,154 132,159 137,155"/>
+          <polyline points="154,128 159,132 155,137"/>
 
-          <!-- Top-Right Arrow -->
-          <line x1="332" y1="168" x2="432" y2="68"/>
-          <polyline points="422,68 432,68 432,78"/>
-          <path d="M338 135 A 22 22 0 1 0 365 162"/>
-          <polyline points="341,140 337,135 342,131"/>
-          <polyline points="360,159 365,163 369,158"/>
+          <!-- Top-Right -->
+          <line x1="336" y1="164" x2="438" y2="62"/>
+          <polyline points="427,62 438,62 438,73"/>
+          <path d="M342 132 A 23 23 0 1 0 368 158"/>
+          <polyline points="345,137 341,132 346,128"/>
+          <polyline points="363,155 368,159 372,154"/>
 
-          <!-- Bottom-Left Arrow -->
-          <line x1="168" y1="332" x2="68" y2="432"/>
-          <polyline points="68,422 68,432 78,432"/>
-          <path d="M162 365 A 22 22 0 1 0 135 338"/>
-          <polyline points="159,360 163,365 158,369"/>
-          <polyline points="140,342 135,337 131,341"/>
+          <!-- Bottom-Left -->
+          <line x1="164" y1="336" x2="62" y2="438"/>
+          <polyline points="62,427 62,438 73,438"/>
+          <path d="M158 368 A 23 23 0 1 0 132 342"/>
+          <polyline points="155,363 159,368 154,372"/>
+          <polyline points="137,346 132,341 128,345"/>
 
-          <!-- Bottom-Right Arrow -->
-          <line x1="332" y1="332" x2="432" y2="432"/>
-          <polyline points="422,432 432,432 432,422"/>
-          <path d="M365 338 A 22 22 0 1 0 338 365"/>
-          <polyline points="369,341 365,337 360,342"/>
-          <polyline points="342,369 337,365 341,360"/>
+          <!-- Bottom-Right -->
+          <line x1="336" y1="336" x2="438" y2="438"/>
+          <polyline points="427,438 438,438 438,427"/>
+          <path d="M368 342 A 23 23 0 1 0 342 368"/>
+          <polyline points="372,345 368,341 363,346"/>
+          <polyline points="346,372 341,368 345,363"/>
         </g>
 
-        <!-- Center Double Circle -->
-        <circle cx="250" cy="250" r="82" fill="none" stroke="#683d1e" stroke-width="1.8"/>
-        <circle cx="250" cy="250" r="76" fill="none" stroke="#683d1e" stroke-width="1.1"/>
+        <!-- Ornate Center Double Border Ring matching reference image -->
+        <circle cx="250" cy="250" r="88" fill="none" stroke="#704220" stroke-width="2"/>
+        <circle cx="250" cy="250" r="83" fill="none" stroke="#8c542b" stroke-width="5" stroke-dasharray="3 6" opacity="0.55"/>
+        <circle cx="250" cy="250" r="78" fill="none" stroke="#704220" stroke-width="1.6"/>
 
-        <!-- Intricate Rainbow Phoenix Emblem -->
+        <!-- Detailed Rainbow Phoenix Emblem -->
         <g transform="translate(250, 250)">
-          <!-- Left Wing Feathers (Layered) -->
-          <path d="M-8 -4 C-32 -34, -56 -52, -66 -46 C-52 -32, -36 -22, -20 -14 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M-10 0 C-38 -22, -62 -30, -70 -22 C-54 -14, -36 -8, -18 -5 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M-10 5 C-36 -8, -60 -10, -66 0 C-50 2, -32 4, -16 4 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M-9 10 C-32 6, -52 10, -56 18 C-42 17, -26 15, -13 12 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M-8 14 C-26 18, -42 26, -44 33 C-32 29, -20 23, -10 17 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
+          <!-- Left Wing Layered Plumes -->
+          <path d="M-7 -5 C-35 -38, -59 -56, -70 -48 C-55 -33, -39 -23, -20 -14 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M-9 0 C-42 -23, -66 -31, -74 -21 C-57 -14, -39 -7, -18 -4 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M-9 5 C-39 -7, -64 -8, -70 2 C-53 3, -35 5, -16 5 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M-8 10 C-34 7, -56 12, -60 20 C-45 18, -29 15, -13 12 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M-7 14 C-27 19, -44 28, -46 35 C-34 30, -21 24, -10 17 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
 
-          <!-- Right Wing Feathers (Layered) -->
-          <path d="M8 -4 C32 -34, 56 -52, 66 -46 C52 -32, 36 -22, 20 -14 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M10 0 C38 -22, 62 -30, 70 -22 C54 -14, 36 -8, 18 -5 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M10 5 C36 -8, 60 -10, 66 0 C50 2, 32 4, 16 4 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M9 10 C32 6, 52 10, 56 18 C42 17, 26 15, 13 12 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M8 14 C26 18, 42 26, 44 33 C32 29, 20 23, 10 17 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
+          <!-- Right Wing Layered Plumes -->
+          <path d="M7 -5 C35 -38, 59 -56, 70 -48 C55 -33, 39 -23, 20 -14 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M9 0 C42 -23, 66 -31, 74 -21 C57 -14, 39 -7, 18 -4 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M9 5 C39 -7, 64 -8, 70 2 C53 3, 35 5, 16 5 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M8 10 C34 7, 56 12, 60 20 C45 18, 29 15, 13 12 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M7 14 C27 19, 44 28, 46 35 C34 30, 21 24, 10 17 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
 
-          <!-- Flowing Rainbow Tail Plumes -->
-          <path d="M-3 18 C-14 38, -32 52, -40 62 C-24 56, -12 44, -2 28 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M0 20 C-4 42, -12 58, -14 70 C-4 58, 2 44, 3 26 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M3 18 C12 40, 24 56, 32 66 C24 50, 14 36, 5 22 Z" fill="url(#phoenixGrad1)" stroke="#4a2511" stroke-width="0.9"/>
-          <path d="M5 16 C20 34, 36 44, 46 50 C34 38, 20 28, 7 18 Z" fill="url(#phoenixGrad2)" stroke="#4a2511" stroke-width="0.9"/>
+          <!-- Flowing Rainbow Tail Feathers -->
+          <path d="M-3 18 C-16 40, -35 56, -44 66 C-26 58, -13 46, -2 28 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M0 20 C-4 44, -12 62, -14 74 C-4 61, 2 45, 3 26 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M3 18 C14 42, 26 60, 35 70 C26 53, 15 37, 5 22 Z" fill="url(#phxRainbow1)" stroke="#4a2511" stroke-width="0.9"/>
+          <path d="M5 16 C22 36, 39 47, 49 54 C36 40, 22 29, 7 18 Z" fill="url(#phxRainbow2)" stroke="#4a2511" stroke-width="0.9"/>
 
           <!-- Phoenix Torso, Neck & Head -->
-          <path d="M0 -34 C-6 -34, -9 -28, -6 -22 C-4 -17, -6 -8, -8 2 C-10 12, -5 21, 0 24 C5 21, 10 12, 8 2 C6 -8, 4 -17, 6 -22 C9 -28, 6 -34, 0 -34 Z" fill="url(#phoenixCore)" stroke="#4a2511" stroke-width="1.1"/>
-          <!-- Crown Plumes -->
-          <path d="M-2 -34 L-8 -46 L0 -38 L4 -47 L3 -34 Z" fill="#ffea00" stroke="#4a2511" stroke-width="0.8"/>
-          <!-- Beak -->
-          <path d="M-6 -28 L-14 -25 L-6 -23 Z" fill="#ff9100" stroke="#4a2511" stroke-width="0.8"/>
-          <!-- Eye -->
-          <circle cx="-3" cy="-27" r="1.2" fill="#2b0806"/>
-        </g>
-      </svg>
-
-      <!-- Aim Visuals -->
-      <div class="aim-circle" id="aimCircle"></div>
-      <div class="aim-dots" id="aimDots"></div>
-      <div class="aim-arrow" id="aimArrow"></div>
-
-      <!-- 4 Corner Pockets -->
-      <div class="pocket p1"></div>
-      <div class="pocket p2"></div>
-      <div class="pocket p3"></div>
-      <div class="pocket p4"></div>
-    </div>
-  </div>
-
-  <!-- Striker Position Slider -->
-  <div class="slider-wrap">
-    <input type="range" id="strikerSlider" min="22.5" max="77.5" value="50" step="0.5" aria-label="Position Striker">
-  </div>
-
-  <!-- Footer Controls -->
-  <div class="footer-bar">
-    <button class="circle-btn" onclick="resetBoard()" title="New Match">↻</button>
-    <div class="status-pill" id="turn">YOUR TURN</div>
-    <button class="circle-btn" onclick="pauseGame()" title="Pause / Resume">☰</button>
-  </div>
-</main>
-
-<script>
-const surface = document.getElementById('surface');
-const turn = document.getElementById('turn');
-const strikerSlider = document.getElementById('strikerSlider');
-const aimCircle = document.getElementById('aimCircle');
-const aimDots = document.getElementById('aimDots');
-const aimArrow = document.getElementById('aimArrow');
-
-let pieces = [], striker, drag = null, paused = false, score = 0;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-function makePiece(x, y, type, r = 2.7) {
-  return { x, y, vx: 0, vy: 0, type, r, el: null, alive: true };
-}
-
-function addPiece(p) {
-  const el = document.createElement('div');
-  el.className = 'coin ' + p.type;
-  surface.appendChild(el);
-  p.el = el;
-  pieces.push(p);
-  place(p);
-}
-
-function place(p) {
-  if (!p.el) return;
-  p.el.style.left = `${p.x - p.r}%`;
-  p.el.style.top = `${p.y - p.r}%`;
-}
-
-function createStriker() {
-  if (striker?.el) striker.el.remove();
-  striker = makePiece(50, 84.3, 'striker', 3.4);
-  striker.el = document.createElement('div');
-  striker.el.className = 'striker';
-  surface.appendChild(striker.el);
-  strikerSlider.value = 50;
-  place(striker);
-  striker.el.addEventListener('pointerdown', startDrag);
-}
-
-strikerSlider.addEventListener('input', (e) => {
-  if (paused || moving() || !striker) return;
-  striker.x = parseFloat(e.target.value);
-  striker.y = 84.3;
-  place(striker);
-});
-
-function resetBoard() {
-  pieces.forEach(p => p.el.remove());
-  pieces = [];
-  const layout = [
-    [50, 50, 'red'],
-    [50, 44.4, 'white'], [50, 55.6, 'black'], [44.4, 50, 'black'], [55.6, 50, 'white'],
-    [46, 46, 'black'], [54, 46, 'white'], [46, 54, 'white'], [54, 54, 'black'],
-    [50, 38.8, 'black'], [50, 61.2, 'white'], [38.8, 50, 'white'], [61.2, 50, 'black'],
-    [42.6, 42.6, 'white'], [57.4, 42.6, 'black'], [42.6, 57.4, 'black'], [57.4, 57.4, 'white']
-  ];
-  layout.forEach(([x, y, t]) => addPiece(makePiece(x, y, t)));
-  createStriker();
-  score = 0;
-  document.getElementById('score1').textContent = '0';
-  turn.textContent = 'YOUR TURN';
-}
-
-function startDrag(e) {
-  if (paused || moving()) return;
-  e.preventDefault();
-  striker.el.setPointerCapture(e.pointerId);
-  const rect = surface.getBoundingClientRect();
-  drag = {
-    startX: (e.clientX - rect.left) / rect.width * 100,
-    startY: (e.clientY - rect.top) / rect.height * 100
-  };
-  aimCircle.style.left = `${striker.x}%`;
-  aimCircle.style.top = `${striker.y}%`;
-  aimCircle.style.display = 'block';
-
-  striker.el.onpointermove = moveDrag;
-  striker.el.onpointerup = endDrag;
-  striker.el.onpointercancel = endDrag;
-}
-
-function moveDrag(e) {
-  if (!drag) return;
-  const r = surface.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * 100;
-  const y = (e.clientY - r.top) / r.height * 100;
-  const dx = striker.x - x;
-  const dy = striker.y - y;
-  const dist = Math.hypot(dx, dy);
-
-  if (dist > 2) {
-    const angle = Math.atan2(dy, dx) * (180 / Math.PI);
-    const arrowLen = clamp(dist * 0.95, 6, 22);
-    const dotsLen = clamp(dist * 2.2, 18, 48);
-
-    aimDots.style.left = `${striker.x}%`;
-    aimDots.style.top = `${striker.y}%`;
-    aimDots.style.width = `${dotsLen}%`;
-    aimDots.style.transform = `translateY(-50%) rotate(${angle}deg)`;
-    aimDots.style.display = 'block';
-
-    aimArrow.style.left = `${striker.x}%`;
-    aimArrow.style.top = `${striker.y}%`;
-    aimArrow.style.width = `${arrowLen}%`;
-    aimArrow.style.transform = `translateY(-50%) rotate(${angle}deg)`;
-    aimArrow.style.display = 'block';
-  } else {
-    aimArrow.style.display = 'none';
-    aimDots.style.display = 'none';
-  }
-}
-
-function endDrag(e) {
-  if (!drag) return;
-  aimCircle.style.display = 'none';
-  aimArrow.style.display = 'none';
-  aimDots.style.display = 'none';
-
-  const r = surface.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * 100;
-  const y = (e.clientY - r.top) / r.height * 100;
-  const dx = striker.x - x;
-  const dy = striker.y - y;
-
-  if (Math.hypot(dx, dy) > 2.5) {
-    striker.vx = clamp(dx * 0.095, -2.5, 2.5);
-    striker.vy = clamp(dy * 0.095, -2.8, 2.8);
-    turn.textContent = 'SHOT IN MOTION';
-  }
-
-  drag = null;
-  striker.el.onpointermove = null;
-  striker.el.onpointerup = null;
-}
-
-function moving() {
-  return [striker, ...pieces].some(p => p && (Math.abs(p.vx) + Math.abs(p.vy) > 0.025));
-}
-
-function step() {
-  if (!paused) {
-    const all = [striker, ...pieces.filter(p => p.alive)];
-    for (const p of all) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.985;
-      p.vy *= 0.985;
-
-      if (p.x < p.r + 2.2) { p.x = p.r + 2.2; p.vx = Math.abs(p.vx) * 0.75; }
-      if (p.x > 97.8 - p.r) { p.x = 97.8 - p.r; p.vx = -Math.abs(p.vx) * 0.75; }
-      if (p.y < p.r + 2.2) { p.y = p.r + 2.2; p.vy = Math.abs(p.vy) * 0.75; }
-      if (p.y > 97.8 - p.r) { p.y = 97.8 - p.r; p.vy = -Math.abs(p.vy) * 0.75; }
-    }
-
-    for (let i = 0; i < all.length; i++) {
-      for (let j = i + 1; j < all.length; j++) {
-        const a = all[i], b = all[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy), min = a.r + b.r;
-        if (d > 0 && d < min) {
-          const nx = dx / d, ny = dy / d, over = min - d;
-          a.x -= nx * over / 2; a.y -= ny * over / 2;
-          b.x += nx * over / 2; b.y += ny * over / 2;
-          const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-          if (rel < 0) {
-            a.vx += rel * nx; a.vy += rel * ny;
-            b.vx -= rel * nx; b.vy -= rel * ny;
-          }
-        }
-      }
-    }
-
-    const pockets = [[6, 6], [94, 6], [6, 94], [94, 94]];
-    all.forEach(p => {
-      const near = pockets.some(([px, py]) => Math.hypot(p.x - px, p.y - py) < 4.8);
-      if (near && p !== striker) {
-        p.alive = false;
-        p.el.remove();
-        score += (p.type === 'red' ? 3 : 1);
-        document.getElementById('score1').textContent = score;
-      } else {
-        place(p);
-      }
-      if (Math.abs(p.vx) < 0.025) p.vx = 0;
-      if (Math.abs(p.vy) < 0.025) p.vy = 0;
-    });
-
-    if (!moving() && turn.textContent === 'SHOT IN MOTION') {
-      striker.x = parseFloat(strikerSlider.value);
-      striker.y = 84.3;
-      place(striker);
-      turn.textContent = 'YOUR TURN';
-    }
-  }
-  requestAnimationFrame(step);
-}
-
-function pauseGame() {
-  paused = !paused;
-  turn.textContent = paused ? 'PAUSED' : 'YOUR TURN';
-}
-
-resetBoard();
-requestAnimationFrame(step);
-</script>
-</body>
-</html>
+          <path d="M0 -36 C-6 -36, -9 -30, -6 -2
