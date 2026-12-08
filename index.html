@@ -143,6 +143,7 @@ body{
   position:relative;
   border-radius:5.8%;
   box-shadow:0 22px 48px rgba(0,0,0,0.92), 0 0 0 2px #2c1306;
+  background:#4a2511;
 }
 canvas#gameCanvas{
   width:100%;
@@ -233,7 +234,6 @@ canvas#gameCanvas:active{cursor:grabbing}
 <body>
 
 <header class="top">
-  <!-- Player 1 -->
   <div class="p-card active-turn" id="cardP1">
     <div class="avatar-frame">
       <svg viewBox="0 0 64 64" fill="#0d47a1">
@@ -245,7 +245,6 @@ canvas#gameCanvas:active{cursor:grabbing}
     <div class="p-score-box"><span id="score1">0</span> <span class="badge-coin black"></span></div>
   </div>
 
-  <!-- Center Crown Plaque -->
   <div class="center-header">
     <div class="emblem-wrap">
       <svg width="162" height="66" viewBox="0 0 180 74" xmlns="http://www.w3.org/2000/svg">
@@ -262,4 +261,5 @@ canvas#gameCanvas:active{cursor:grabbing}
           </linearGradient>
         </defs>
         <path d="M72 19 L76 7 L85 14 L90 4 L95 14 L104 7 L108 19 Z" fill="url(#goldRim)" stroke="#4a2805" stroke-width="1.2"/>
-        <path d="M24 26 Q24 19 34 19 L146 19 Q
+        <path d="M24 26 Q24 19 34 19 L146 19 Q156 19 156 26 L166 32 Q170 44 166 56 L154 63 Q90 69 26 63 L14 56 Q10 44 14 32 Z" fill="url(#goldPlaque)" stroke="url(#goldRim)" stroke-width="3.2"/>
+        <path d="M28 24 L152 24 L160 34 Q163 44 160 53 L150 58 Q90 63 30 58 L20 53 Q17 44 20 34 Z" fill="none" stroke="#ffd97d" stroke-width="1"
