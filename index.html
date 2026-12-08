@@ -22,17 +22,17 @@ body{min-height:100vh;background:radial-gradient(circle at 50% 35%,rgba(145,36,2
 .pot{font-size:18px;font-weight:900;color:#ffd573;margin-top:4px;text-shadow:0 2px 4px #000}
 .pot span{display:block;font-size:9px;color:#e0b070;letter-spacing:1.2px}
 .board-wrap{width:94vw;max-width:520px;margin:0 auto;position:relative}
-.board{width:100%;padding-bottom:100%;position:relative;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 11px),linear-gradient(145deg,#693818,#3d1d0a 50%,#240f04);border-radius:26px;box-shadow:0 22px 45px #000e,inset 0 2px 3px #ffe1b959,inset 0 -3px 6px #000d,0 0 0 2.5px #1f0c03;overflow:hidden}
-.board:before,.board:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(45deg,transparent 49.6%,#140802bf 50%,transparent 50.4%),linear-gradient(-45deg,transparent 49.6%,#140802bf 50%,transparent 50.4%)}
-.bumper{position:absolute;width:15.2%;height:15.2%;background:radial-gradient(circle at 40% 40%,#ff9e22,#e65c00 70%,#9e3800);box-shadow:inset 0 2px 4px #ffffff73,inset 0 -2px 5px #0008,0 2px 6px #000b;z-index:2}
+.board{width:100%;padding-bottom:100%;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;border-radius:0;box-shadow:0 22px 45px #000e;overflow:hidden}
+.board:before,.board:after{display:none}
+.bumper{display:none}
 .b1{top:0;left:0;border-bottom-right-radius:38%}.b2{top:0;right:0;border-bottom-left-radius:38%}.b3{bottom:0;left:0;border-top-right-radius:38%}.b4{bottom:0;right:0;border-top-left-radius:38%}
-.surface{position:absolute;top:3.5%;left:3.5%;right:3.5%;bottom:3.5%;background:#e3be91;border-radius:16px;box-shadow:inset 0 0 24px #301606cc,inset 0 0 4px #1e0c02e6,0 0 0 2.5px #2e1507;z-index:3;overflow:hidden}
-#woodCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
-.pocket{position:absolute;width:10.6%;height:10.6%;border-radius:50%;background:radial-gradient(circle at 45% 45%,#030303,#121212 68%,#2e2e2e);box-shadow:inset 0 5px 10px #000,0 0 0 2px #4d2912,0 1px 2px #ffffff4d;z-index:5}
+.surface{position:absolute;top:3.5%;left:3.5%;right:3.5%;bottom:3.5%;background:transparent;border-radius:0;box-shadow:none;z-index:3;overflow:hidden}
+#woodCanvas{display:none}
+.pocket{display:none}
 .pk1{top:1.5%;left:1.5%}.pk2{top:1.5%;right:1.5%}.pk3{bottom:1.5%;left:1.5%}.pk4{bottom:1.5%;right:1.5%}
-.line{position:absolute;border:1.6px solid #623618e0;border-radius:99px;z-index:3;pointer-events:none}
+.line{display:none}
 .lt{top:13.5%;left:21%;width:58%;height:4.4%}.lb{bottom:13.5%;left:21%;width:58%;height:4.4%}.ll{left:13.5%;top:21%;width:4.4%;height:58%}.lr{right:13.5%;top:21%;width:4.4%;height:58%}
-.end-dot{position:absolute;width:4.2%;height:4.2%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9e2c,#c95200);border:1.5px solid #593012;box-shadow:inset 0 1px 1px #ffffff66;z-index:4;pointer-events:none}
+.end-dot{display:none}
 .ed1{top:13.6%;left:21.1%}.ed2{top:13.6%;right:21.1%}.ed3{bottom:13.6%;left:21.1%}.ed4{bottom:13.6%;right:21.1%}.ed5{left:13.6%;top:21.1%}.ed6{left:13.6%;bottom:21.1%}.ed7{right:13.6%;top:21.1%}.ed8{right:13.6%;bottom:21.1%}
 .aim-ring{position:absolute;width:32%;height:32%;border-radius:50%;border:1.5px dashed #371908a6;transform:translate(-50%,-50%);display:none;z-index:7;pointer-events:none}
 .aim-line{position:absolute;height:5px;background:linear-gradient(90deg,#ff3d00,#ffea00);border-radius:3px;transform-origin:left center;display:none;z-index:8;pointer-events:none;box-shadow:0 0 6px #ff9100cc}
@@ -59,7 +59,7 @@ body{min-height:100vh;background:radial-gradient(circle at 50% 35%,rgba(145,36,2
 </div>
 <div class="board-wrap"><div class="board">
  <div class="bumper b1"></div><div class="bumper b2"></div><div class="bumper b3"></div><div class="bumper b4"></div>
- <div class="surface" id="surface">
+ <div class="surface" id="surface" aria-label="PRIDE Carrom playing surface">
   <canvas id="woodCanvas" width="600" height="600"></canvas>
   <div class="line lt"></div><div class="line lb"></div><div class="line ll"></div><div class="line lr"></div>
   <div class="end-dot ed1"></div><div class="end-dot ed2"></div><div class="end-dot ed3"></div><div class="end-dot ed4"></div><div class="end-dot ed5"></div><div class="end-dot ed6"></div><div class="end-dot ed7"></div><div class="end-dot ed8"></div>
@@ -107,9 +107,9 @@ function endDrag(e){if(!drag)return;aimCircle.style.display='none';aimArrow.styl
 function moving(){return[striker,...pieces].some(p=>p&&(Math.abs(p.vx)+Math.abs(p.vy)>.025))}
 function step(){if(!paused){const all=[striker,...pieces.filter(p=>p.alive)];for(const p of all){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;if(p.x<p.r+2){p.x=p.r+2;p.vx=Math.abs(p.vx)*.75}if(p.x>98-p.r){p.x=98-p.r;p.vx=-Math.abs(p.vx)*.75}if(p.y<p.r+2){p.y=p.r+2;p.vy=Math.abs(p.vy)*.75}if(p.y>98-p.r){p.y=98-p.r;p.vy=-Math.abs(p.vy)*.75}}
  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;if(d>0&&d<min){const nx=dx/d,ny=dy/d,over=min-d;a.x-=nx*over/2;a.y-=ny*over/2;b.x+=nx*over/2;b.y+=ny*over/2;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){a.vx+=rel*nx;a.vy+=rel*ny;b.vx-=rel*nx;b.vy-=rel*ny}}}
- const pockets=[[6.5,6.5],[93.5,6.5],[6.5,93.5],[93.5,93.5]];all.forEach(p=>{const near=pockets.some(([px,py])=>Math.hypot(p.x-px,p.y-py)<5.6);if(near&&p!==striker){p.alive=false;p.el.remove();score+=p.type==='red'?3:1;document.getElementById('score1').textContent=score}else place(p);if(Math.abs(p.vx)<.025)p.vx=0;if(Math.abs(p.vy)<.025)p.vy=0});if(!moving()&&turn.textContent==='SHOT IN MOTION'){striker.x=+strikerSlider.value;striker.y=84.3;place(striker);turn.textContent='YOUR TURN'}}requestAnimationFrame(step)}
+ const pockets=[[5.4,5.4],[94.6,5.4],[5.4,94.6],[94.6,94.6]];all.forEach(p=>{const near=pockets.some(([px,py])=>Math.hypot(p.x-px,p.y-py)<5.6);if(near&&p!==striker){p.alive=false;p.el.remove();score+=p.type==='red'?3:1;document.getElementById('score1').textContent=score}else place(p);if(Math.abs(p.vx)<.025)p.vx=0;if(Math.abs(p.vy)<.025)p.vy=0});if(!moving()&&turn.textContent==='SHOT IN MOTION'){striker.x=+strikerSlider.value;striker.y=84.3;place(striker);turn.textContent='YOUR TURN'}}requestAnimationFrame(step)}
 function pauseGame(){paused=!paused;turn.textContent=paused?'PAUSED':'YOUR TURN'}
-drawNaturalWoodBoard();resetBoard();requestAnimationFrame(step);
+resetBoard();requestAnimationFrame(step);
 </script>
 </body>
 </html>
