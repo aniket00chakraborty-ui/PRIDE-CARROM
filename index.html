@@ -1,34 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#2b0905">
-<title>PRIDE CARROM — Empty Board</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Step 2</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;}
-body{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);
-  padding:12px;
-}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:12px;overflow-x:hidden}
 .board-wrap{width:min(94vw,520px);}
-.board{
-  width:100%;
-  aspect-ratio:1/1;
-  position:relative;
-  background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;
-  box-shadow:0 22px 45px #000e;
-}
-</style>
-</head>
+.board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none}
+#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:82.4%;transform:translate(-50%,-50%);border-radius:50%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 2px #000b);will-change:left;}
+#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;}
+.slider-wrap{width:min(88vw,460px);padding:10px 14px 14px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009}
+.slider-wrap label{display:block;color:#ffdf9c;font:700 12px Arial,sans-serif;letter-spacing:.7px;text-align:center;margin-bottom:10px}
+#position{display:block;width:100%;accent-color:#f6ad32;cursor:pointer;touch-action:pan-y}
+.note{color:#f4d9b6;font:12px Arial,sans-serif;text-align:center;opacity:.8}
+</style></head>
 <body>
-  <main class="board-wrap" aria-label="Empty PRIDE CARROM board">
-    <div class="board" role="img" aria-label="Empty carrom board, no coins or striker"></div>
-  </main>
-</body>
-</html>
+<main class="board-wrap"><div class="board" id="board" aria-label="PRIDE CARROM empty board with striker">
+ <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
+</div></main>
+<div class="slider-wrap"><label for="position">STRIKER POSITION — BOTTOM BASELINE</label><input id="position" type="range" min="22" max="78" step="0.05" value="50"></div>
+<div class="note" id="status">Striker follows the slider smoothly along the baseline.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+<script>
+(()=>{
+ const board=document.getElementById('board'), strikerEl=document.getElementById('striker'), slider=document.getElementById('position'), status=document.getElementById('status');
+ const BASE_Y=82.4, R=3.1; // percent of board width/height
+ let engine=null, strikerBody=null, raf=0, targetX=50;
+ function render(x){strikerEl.style.left=x+'%';}
+ function initPhysics(){
+  if(!window.Matter){status.textContent='Physics library could not load. Check internet and reload.';return;}
+  const {Engine,Bodies,Body,Composite}=Matter;
+  engine=Engine.create({enableSleeping:false}); engine.gravity.x=0;engine.gravity.y=0;
+  const w=1000, scale=10, t=18;
+  // Four side collision bands. The adjoining diagonal corner pieces overlap so there is no open seam.
+  const rails=[
+   Bodies.rectangle(500,48,w-250,t,{isStatic:true,restitution:.72,friction:.18}),
+   Bodies.rectangle(500,952,w-250,t,{isStatic:true,restitution:.72,friction:.18}),
+   Bodies.rectangle(48,500,t,w-250,{isStatic:true,restitution:.72,friction:.18}),
+   Bodies.rectangle(952,500,t,w-250,{isStatic:true,restitution:.72,friction:.18})
+  ];
+  const cornerSegments=[
+   [[122,48],[48,122]],[[878,48],[952,122]],[[122,952],[48,878]],[[878,952],[952,878]]
+  ];
+  for(const [[x1,y1],[x2,y2]] of cornerSegments){
+   const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+   rails.push(Bodies.rectangle((x1+x2)/2,(y1+y2)/2,len+26,t,{isStatic:true,angle,restitution:.72,friction:.18}));
+  }
+  strikerBody=Bodies.circle(targetX*10,BASE_Y*10,R*10,{label:'striker',restitution:.48,friction:.12,frictionAir:.035,density:.004});
+  Composite.add(engine.world,[...rails,strikerBody]);
+  const tick=()=>{if(!engine)return;Matter.Engine.update(engine,1000/120);const p=strikerBody.position;render(p.x/10);raf=requestAnimationFrame(tick);};
+  tick();
+ }
+ function moveTo(value){targetX=Math.max(22,Math.min(78,Number(value))); if(strikerBody&&window.Matter){Matter.Body.setVelocity(strikerBody,{x:0,y:0});Matter.Body.setPosition(strikerBody,{x:targetX*10,y:BASE_Y*10});}render(targetX);}
+ slider.addEventListener('input',e=>moveTo(e.target.value),{passive:true});
+ window.addEventListener('resize',()=>render(targetX));
+ render(targetX);initPhysics();
+})();
+</script></body></html>
