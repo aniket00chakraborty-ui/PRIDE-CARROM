@@ -8,53 +8,55 @@
 html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:12px;overflow-x:hidden}
 .board-wrap{width:min(94vw,520px);}
 .board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none}
-#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:82.4%;transform:translate(-50%,-50%);border-radius:50%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 2px #000b);will-change:left;}
-#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;}
+#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%);border-radius:50%;z-index:5;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 2px #000b);will-change:left,top;}
+#striker:active{cursor:grabbing}
+#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none;}
 .slider-wrap{width:min(88vw,460px);padding:10px 14px 14px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009}
 .slider-wrap label{display:block;color:#ffdf9c;font:700 12px Arial,sans-serif;letter-spacing:.7px;text-align:center;margin-bottom:10px}
-#position{display:block;width:100%;accent-color:#f6ad32;cursor:pointer;touch-action:pan-y}
+#position{display:block;width:100%;height:30px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;outline:none}
+#position::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55;box-shadow:inset 0 1px 3px #260900}
+#position::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55}
+#position::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
+#position::-moz-range-thumb{width:28px;height:28px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
 .note{color:#f4d9b6;font:12px Arial,sans-serif;text-align:center;opacity:.8}
 </style></head>
 <body>
 <main class="board-wrap"><div class="board" id="board" aria-label="PRIDE CARROM empty board with striker">
  <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
 </div></main>
-<div class="slider-wrap"><label for="position">STRIKER POSITION — BOTTOM BASELINE</label><input id="position" type="range" min="22" max="78" step="0.05" value="50"></div>
-<div class="note" id="status">Striker follows the slider smoothly along the baseline.</div>
+<div class="slider-wrap"><label for="position">STRIKER POSITION — BASELINE CENTER</label><input id="position" type="range" min="22" max="78" step="0.05" value="50"></div>
+<div class="note" id="status">Striker টেনে পিছনে ছেড়ে দাও — release করলেই shot হবে।</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 (()=>{
  const board=document.getElementById('board'), strikerEl=document.getElementById('striker'), slider=document.getElementById('position'), status=document.getElementById('status');
- const BASE_Y=82.4, R=3.1; // percent of board width/height
- let engine=null, strikerBody=null, raf=0, targetX=50;
- function render(x){strikerEl.style.left=x+'%';}
+ // Centre of the two parallel baseline markings; the same board-relative coordinate is used at every size.
+ const BASE_Y=80.5, R=31, WORLD=1000;
+ let engine=null, strikerBody=null, raf=0, targetX=50, aiming=false, aimStart=null, shotActive=false;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function render(){ if(!strikerBody)return; const p=strikerBody.position; strikerEl.style.left=(p.x/WORLD*100)+'%'; strikerEl.style.top=(p.y/WORLD*100)+'%'; }
  function initPhysics(){
   if(!window.Matter){status.textContent='Physics library could not load. Check internet and reload.';return;}
-  const {Engine,Bodies,Body,Composite}=Matter;
+  const {Engine,Bodies,Composite}=Matter;
   engine=Engine.create({enableSleeping:false}); engine.gravity.x=0;engine.gravity.y=0;
-  const w=1000, scale=10, t=18;
-  // Four side collision bands. The adjoining diagonal corner pieces overlap so there is no open seam.
+  const t=18, railOpt={isStatic:true,restitution:.68,friction:.22,frictionStatic:.35};
   const rails=[
-   Bodies.rectangle(500,48,w-250,t,{isStatic:true,restitution:.72,friction:.18}),
-   Bodies.rectangle(500,952,w-250,t,{isStatic:true,restitution:.72,friction:.18}),
-   Bodies.rectangle(48,500,t,w-250,{isStatic:true,restitution:.72,friction:.18}),
-   Bodies.rectangle(952,500,t,w-250,{isStatic:true,restitution:.72,friction:.18})
+   Bodies.rectangle(500,48,750,t,railOpt), Bodies.rectangle(500,952,750,t,railOpt),
+   Bodies.rectangle(48,500,t,750,railOpt), Bodies.rectangle(952,500,t,750,railOpt)
   ];
-  const cornerSegments=[
-   [[122,48],[48,122]],[[878,48],[952,122]],[[122,952],[48,878]],[[878,952],[952,878]]
-  ];
-  for(const [[x1,y1],[x2,y2]] of cornerSegments){
-   const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
-   rails.push(Bodies.rectangle((x1+x2)/2,(y1+y2)/2,len+26,t,{isStatic:true,angle,restitution:.72,friction:.18}));
-  }
-  strikerBody=Bodies.circle(targetX*10,BASE_Y*10,R*10,{label:'striker',restitution:.48,friction:.12,frictionAir:.035,density:.004});
+  const corners=[[[122,48],[48,122]],[[878,48],[952,122]],[[122,952],[48,878]],[[878,952],[952,878]]];
+  for(const [[x1,y1],[x2,y2]] of corners){const dx=x2-x1,dy=y2-y1;rails.push(Bodies.rectangle((x1+x2)/2,(y1+y2)/2,Math.hypot(dx,dy)+28,t,{...railOpt,angle:Math.atan2(dy,dx)}));}
+  strikerBody=Bodies.circle(targetX*10,BASE_Y*10,R,{label:'striker',restitution:.52,friction:.16,frictionAir:.018,density:.004});
   Composite.add(engine.world,[...rails,strikerBody]);
-  const tick=()=>{if(!engine)return;Matter.Engine.update(engine,1000/120);const p=strikerBody.position;render(p.x/10);raf=requestAnimationFrame(tick);};
-  tick();
+  const tick=()=>{if(!engine)return;Matter.Engine.update(engine,1000/120);render(); if(shotActive && Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)<0.12){Matter.Body.setVelocity(strikerBody,{x:0,y:0});shotActive=false;status.textContent='Shot complete — slider দিয়ে আবার position ঠিক করো।';} raf=requestAnimationFrame(tick);}; tick();
  }
- function moveTo(value){targetX=Math.max(22,Math.min(78,Number(value))); if(strikerBody&&window.Matter){Matter.Body.setVelocity(strikerBody,{x:0,y:0});Matter.Body.setPosition(strikerBody,{x:targetX*10,y:BASE_Y*10});}render(targetX);}
+ function moveTo(value){if(shotActive||aiming)return;targetX=clamp(Number(value),22,78);if(strikerBody){Matter.Body.setVelocity(strikerBody,{x:0,y:0});Matter.Body.setPosition(strikerBody,{x:targetX*10,y:BASE_Y*10});}render();}
  slider.addEventListener('input',e=>moveTo(e.target.value),{passive:true});
- window.addEventListener('resize',()=>render(targetX));
- render(targetX);initPhysics();
+ function point(e){const r=board.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};}
+ strikerEl.addEventListener('pointerdown',e=>{if(!strikerBody||shotActive)return;e.preventDefault();aiming=true;aimStart=point(e);strikerEl.setPointerCapture(e.pointerId);status.textContent='পিছনের দিকে টেনে ছেড়ে দাও — striker ছুটে যাবে।';});
+ strikerEl.addEventListener('pointerup',e=>{if(!aiming||!strikerBody)return;const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y;aiming=false;const len=Math.hypot(dx,dy);if(len>7){const power=clamp(len*0.00095,0,17);Matter.Body.setVelocity(strikerBody,{x:dx/len*power,y:dy/len*power});shotActive=true;status.textContent='SHOT IN MOTION';}else status.textContent='Shot করতে striker-টা একটু টেনে ছাড়ো।';});
+ strikerEl.addEventListener('pointercancel',()=>{aiming=false;});
+ window.addEventListener('resize',render);
+ render();initPhysics();
 })();
 </script></body></html>
