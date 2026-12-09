@@ -144,7 +144,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
  window.onerror=(msg)=>{if(status)status.textContent='Error: '+msg;};
 
- let soundOn=true, audioCtx=null, noiseBuffer=null, lastHitTime=0;
+ // --- DRY HARDWOOD & ACRYLIC CARROM AUDIO (Zero musical tones, pure crisp wood knock) ---
+ let soundOn=true, audioCtx=null, clickBuf=null, slideBuf=null, lastHitTime=0, lastSlideTime=0;
  function ensureAudio(){
   if(!soundOn)return null;
   try{
@@ -152,98 +153,136 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(Ctx){
      audioCtx=new Ctx();
-     const len=Math.floor(audioCtx.sampleRate*0.045);
-     noiseBuffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
-     const data=noiseBuffer.getChannelData(0);
-     for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(audioCtx.sampleRate*0.007));
+     const sr=audioCtx.sampleRate;
+     // Ultra-short 14ms dry wood/acrylic transient impulse
+     const len1=Math.floor(sr*0.014);
+     clickBuf=audioCtx.createBuffer(1,len1,sr);
+     const d1=clickBuf.getChannelData(0);
+     for(let i=0;i<len1;i++){
+      d1[i]=(Math.random()*2-1)*Math.exp(-i/(sr*0.0022));
+     }
+     // Short 40ms subtle wood powder brush for sliding
+     const len2=Math.floor(sr*0.04);
+     slideBuf=audioCtx.createBuffer(1,len2,sr);
+     const d2=slideBuf.getChannelData(0);
+     for(let i=0;i<len2;i++){
+      d2[i]=(Math.random()*2-1)*Math.sin((i/len2)*Math.PI);
+     }
     }
    }
    if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
    return audioCtx;
   }catch(e){return null;}
  }
+
+ // Dry crisp "THAK!" / "KOT!" sound of two carrom pieces colliding (no oscillator ring)
  function playCarromClack(intensity=0.6){
   const ctx=ensureAudio();
-  if(!ctx||!noiseBuffer)return;
+  if(!ctx||!clickBuf)return;
   const now=ctx.currentTime;
-  if(now-lastHitTime<0.015)return;
+  if(now-lastHitTime<0.014)return;
   lastHitTime=now;
-  const vol=Math.min(0.95,Math.max(0.08,intensity*0.88));
-  const pitch=0.93+Math.random()*0.15;
-  const src=ctx.createBufferSource();
-  src.buffer=noiseBuffer;
-  const bp=ctx.createBiquadFilter();
-  bp.type='bandpass';bp.frequency.setValueAtTime(1950*pitch,now);bp.Q.setValueAtTime(3.2,now);
-  const nGain=ctx.createGain();
-  nGain.gain.setValueAtTime(vol*1.4,now);nGain.gain.exponentialRampToValueAtTime(0.001,now+0.032);
-  src.connect(bp);bp.connect(nGain);nGain.connect(ctx.destination);
-  src.start(now);
-  const bodyOsc=ctx.createOscillator(), bodyGain=ctx.createGain();
-  bodyOsc.type='triangle';
-  bodyOsc.frequency.setValueAtTime(760*pitch,now);bodyOsc.frequency.exponentialRampToValueAtTime(240*pitch,now+0.038);
-  bodyGain.gain.setValueAtTime(vol*0.65,now);bodyGain.gain.exponentialRampToValueAtTime(0.001,now+0.042);
-  bodyOsc.connect(bodyGain);bodyGain.connect(ctx.destination);
-  bodyOsc.start(now);bodyOsc.stop(now+0.045);
- }
- function playRailThud(intensity=0.5){
-  const ctx=ensureAudio();
-  if(!ctx||!noiseBuffer)return;
-  const now=ctx.currentTime, vol=Math.min(0.85,Math.max(0.06,intensity*0.75));
-  const src=ctx.createBufferSource();
-  src.buffer=noiseBuffer;
-  const lp=ctx.createBiquadFilter();
-  lp.type='lowpass';lp.frequency.setValueAtTime(620,now);
-  const nGain=ctx.createGain();
-  nGain.gain.setValueAtTime(vol*0.9,now);nGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
-  src.connect(lp);lp.connect(nGain);nGain.connect(ctx.destination);
-  src.start(now);
-  const osc=ctx.createOscillator(), gain=ctx.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(235,now);osc.frequency.exponentialRampToValueAtTime(88,now+0.065);
-  gain.gain.setValueAtTime(vol*0.75,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.07);
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start(now);osc.stop(now+0.075);
- }
- function playFlick(power=0.5){
-  const ctx=ensureAudio();
-  if(!ctx||!noiseBuffer)return;
-  const now=ctx.currentTime, src=ctx.createBufferSource();
-  src.buffer=noiseBuffer;
-  const bp=ctx.createBiquadFilter();
-  bp.type='bandpass';bp.frequency.setValueAtTime(1100+power*600,now);bp.Q.setValueAtTime(2.0,now);
-  const gain=ctx.createGain();
-  gain.gain.setValueAtTime(0.25+power*0.35,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.035);
-  src.connect(bp);bp.connect(gain);gain.connect(ctx.destination);
-  src.start(now);
- }
- function playPocketDrop(isFoul=false){
-  const ctx=ensureAudio();
-  if(!ctx)return;
-  const now=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
-  osc.type='triangle';
-  if(isFoul){osc.frequency.setValueAtTime(240,now);osc.frequency.exponentialRampToValueAtTime(85,now+0.25);}
-  else{osc.frequency.setValueAtTime(340,now);osc.frequency.exponentialRampToValueAtTime(145,now+0.13);}
-  gain.gain.setValueAtTime(0.32,now);gain.gain.exponentialRampToValueAtTime(0.001,now+(isFoul?0.26:0.14));
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start(now);osc.stop(now+(isFoul?0.27:0.15));
- }
- function playChime(notes=[523.25,659.25,783.99]){
-  const ctx=ensureAudio();
-  if(!ctx)return;
-  notes.forEach((freq,i)=>{
-   const t=ctx.currentTime+i*0.09, osc=ctx.createOscillator(), gain=ctx.createGain();
-   osc.type='triangle';osc.frequency.setValueAtTime(freq,t);
-   gain.gain.setValueAtTime(0.2,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.26);
-   osc.connect(gain);gain.connect(ctx.destination);
-   osc.start(t);osc.stop(t+0.28);
-  });
+
+  const vol=Math.min(1.0,Math.max(0.1,intensity));
+  const jitter=0.92+Math.random()*0.16;
+
+  // High-mid acrylic snap (1650 Hz)
+  const src1=ctx.createBufferSource();
+  src1.buffer=clickBuf;
+  const bp1=ctx.createBiquadFilter();
+  bp1.type='bandpass';bp1.frequency.setValueAtTime(1650*jitter,now);bp1.Q.setValueAtTime(4.5,now);
+  const g1=ctx.createGain();
+  g1.gain.setValueAtTime(vol*1.8,now);
+  src1.connect(bp1);bp1.connect(g1);g1.connect(ctx.destination);
+  src1.start(now);
+
+  // Low-mid hardwood body knock (520 Hz)
+  const src2=ctx.createBufferSource();
+  src2.buffer=clickBuf;
+  const bp2=ctx.createBiquadFilter();
+  bp2.type='bandpass';bp2.frequency.setValueAtTime(520*jitter,now);bp2.Q.setValueAtTime(3.0,now);
+  const g2=ctx.createGain();
+  g2.gain.setValueAtTime(vol*2.2,now);
+  src2.connect(bp2);bp2.connect(g2);g2.connect(ctx.destination);
+  src2.start(now);
  }
 
- // Approved Baselines & Limits (Unchanged)
+ // Deeper wooden frame border knock
+ function playRailThud(intensity=0.5){
+  const ctx=ensureAudio();
+  if(!ctx||!clickBuf)return;
+  const now=ctx.currentTime;
+  const vol=Math.min(0.95,Math.max(0.08,intensity*0.9));
+
+  const src=ctx.createBufferSource();
+  src.buffer=clickBuf;
+  const bp=ctx.createBiquadFilter();
+  bp.type='bandpass';bp.frequency.setValueAtTime(290,now);bp.Q.setValueAtTime(2.6,now);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(vol*2.4,now);
+  src.connect(bp);bp.connect(g);g.connect(ctx.destination);
+  src.start(now);
+ }
+
+ // Subtle dry wood powder friction sound when pieces glide fast
+ function playWoodSlide(speed){
+  const ctx=ensureAudio();
+  if(!ctx||!slideBuf)return;
+  const now=ctx.currentTime;
+  if(now-lastSlideTime<0.045)return;
+  lastSlideTime=now;
+  const vol=clamp((speed-4)/42,0,1)*0.11;
+  if(vol<=0.01)return;
+
+  const src=ctx.createBufferSource();
+  src.buffer=slideBuf;
+  const bp=ctx.createBiquadFilter();
+  bp.type='bandpass';bp.frequency.setValueAtTime(950,now);bp.Q.setValueAtTime(1.4,now);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(vol,now);
+  src.connect(bp);bp.connect(g);g.connect(ctx.destination);
+  src.start(now);
+ }
+
+ // Finger flick release on striker
+ function playFlick(power=0.5){
+  const ctx=ensureAudio();
+  if(!ctx||!clickBuf)return;
+  const now=ctx.currentTime;
+  const src=ctx.createBufferSource();
+  src.buffer=clickBuf;
+  const bp=ctx.createBiquadFilter();
+  bp.type='bandpass';bp.frequency.setValueAtTime(1250+power*450,now);bp.Q.setValueAtTime(3.5,now);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0.45+power*0.65,now);
+  src.connect(bp);bp.connect(g);g.connect(ctx.destination);
+  src.start(now);
+ }
+
+ // Dry wood/net drop sound when coin falls in pocket
+ function playPocketDrop(isFoul=false){
+  const ctx=ensureAudio();
+  if(!ctx||!slideBuf)return;
+  const now=ctx.currentTime;
+  const src=ctx.createBufferSource();
+  src.buffer=slideBuf;
+  const lp=ctx.createBiquadFilter();
+  lp.type='lowpass';lp.frequency.setValueAtTime(isFoul?220:360,now);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(isFoul?0.55:0.4,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.05);
+  src.connect(lp);lp.connect(g);g.connect(ctx.destination);
+  src.start(now);
+ }
+
+ // Approved Baselines & Limits (Bottom 80.5% untouched)
  const BASE=80.5;
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
- const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:916},{x:916,y:916}];
- const COIN_DROP_RADIUS=22, STRIKER_DROP_RADIUS=20;
+
+ // Bottom pockets raised slightly (y: 906) so coins drop cleanly before touching bottom border
+ const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:906},{x:916,y:906}];
+ const COIN_DROP_RADIUS=24, STRIKER_DROP_RADIUS=21;
  const WORLD=1000, STRIKER_R=31, COIN_R=22.5;
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
  const MODES=['VS BOT','2P','4P'];
@@ -556,8 +595,10 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
  }
  function applyWoodFriction(){
+  let maxSpd=0;
   const dampBody=(b)=>{
    const speed=Math.hypot(b.velocity.x,b.velocity.y);
+   if(speed>maxSpd)maxSpd=speed;
    if(speed>0&&speed<4.5){
     const factor=speed<0.45?0.80:0.962;
     Matter.Body.setVelocity(b,{x:b.velocity.x*factor,y:b.velocity.y*factor});
@@ -565,6 +606,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   };
   if(strikerBody&&!strikerPocketed&&shotActive)dampBody(strikerBody);
   for(const c of coins)if(!c.pocketed)dampBody(c.body);
+  if(shotActive&&maxSpd>5)playWoodSlide(maxSpd);
  }
  function allStopped(){
   if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.14)return false;
@@ -576,7 +618,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  function checkWinner(){
   if(score.white>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
-   playChime([523.25,659.25,783.99,1046.5]);
    winTitle.textContent=mode==='VS BOT'?'YOU WIN!':'WHITE WINS!';
    winSub.textContent=mode==='VS BOT'?'দারুণ খেলেছো! তুমি বটকে হারিয়ে দিয়েছো।':'সাদা পক্ষ সব গুটি এবং রানি কভার সম্পন্ন করেছে!';
    winOverlay.classList.add('show');
@@ -584,7 +625,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
   if(score.black>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
-   playChime([392,349.23,329.63,261.63]);
    winTitle.textContent=mode==='VS BOT'?'AI BOT WINS!':'BLACK WINS!';
    winSub.textContent=mode==='VS BOT'?'বট সব গুটি শেষ করে জিতে গেছে — আবার চেষ্টা করো!':'কালো পক্ষ সব গুটি এবং রানি কভার সম্পন্ন করেছে!';
    winOverlay.classList.add('show');
@@ -611,7 +651,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }else{
    if(queenState==='pending_'+team){
     if(myCount>0){
-     queenState='covered_'+team;keepTurn=true;playChime([587.33,739.99,880]);
+     queenState='covered_'+team;keepTurn=true;
      msg='দারুণ! '+actor+' রানি (QUEEN) কভার করেছে! আবার চাল।';
     }else{
      queenState='board';returnCoinToCenter('queen');keepTurn=false;
@@ -619,10 +659,10 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     }
    }else if(shotEvents.queen){
     if(myCount>0){
-     queenState='covered_'+team;keepTurn=true;playChime([587.33,739.99,880]);
+     queenState='covered_'+team;keepTurn=true;
      msg='অসাধারণ! '+actor+' রানি ও নিজের গুটি একসাথে ফেলে রানি কভার করেছে!';
     }else{
-     queenState='pending_'+team;keepTurn=true;playChime([523.25,659.25]);
+     queenState='pending_'+team;keepTurn=true;
      msg=actor+' রানি পকেটে ফেলেছে! কভার করার জন্য পরের শটে নিজের গুটি ফেলতে হবে।';
     }
    }else if(myCount>0){
@@ -658,7 +698,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const {Engine,Bodies,Composite,Events}=Matter;
   engine=Engine.create({enableSleeping:false,positionIterations:10,velocityIterations:8});
   engine.gravity.x=0;engine.gravity.y=0;
-  const t=10, bottomWall=48, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
+
+  // Bottom rail nudged slightly up (bottomWall=55) so coins glide into bottom pockets without getting trapped
+  const t=10, bottomWall=55, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
   const railOpt={isStatic:true,label:'rail',restitution:.78,friction:.10,frictionStatic:.15};
   const rails=[
    Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),
@@ -731,7 +773,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  soundBtn.addEventListener('click',()=>{
   soundOn=!soundOn;
   soundBtn.textContent='SOUND: '+(soundOn?'ON':'OFF');
-  if(soundOn){ensureAudio();playCarromClack(0.75);}
+  if(soundOn){ensureAudio();playCarromClack(0.85);}
  });
  resetBtn.addEventListener('click',()=>{ensureAudio();startNewGame();});
  playAgainBtn.addEventListener('click',()=>{ensureAudio();startNewGame();});
