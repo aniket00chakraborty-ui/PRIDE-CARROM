@@ -23,6 +23,10 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
 #position::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55}
 #position::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
 #position::-moz-range-thumb{width:28px;height:28px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
+.side-test{width:min(88vw,460px);display:flex;flex-direction:column;align-items:center;gap:9px}
+.side-label{color:#ffe0a6;font:700 12px Arial,sans-serif;letter-spacing:1px}
+#testSide{border:1.5px solid #e0ad62;border-radius:10px;padding:12px 24px;background:linear-gradient(180deg,#8c3d1e,#4a160b);color:#fff0cf;font:700 13px Arial,sans-serif;letter-spacing:.7px;box-shadow:0 5px 14px #0008;cursor:pointer}
+#testSide:active{transform:translateY(1px);filter:brightness(1.15)}
 .note{color:#f4d9b6;font:12px Arial,sans-serif;text-align:center;opacity:.8}
 </style></head>
 <body>
@@ -30,54 +34,130 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  <div id="powerRing" aria-hidden="true"></div><div id="aimArrow" aria-hidden="true"></div>\n <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
 </div></main>
 <div class="slider-wrap"><label for="position">STRIKER POSITION — BASELINE CENTER</label><input id="position" type="range" min="22" max="78" step="0.05" value="50"></div>
-<div class="note" id="status">Striker টেনে পিছনে ছেড়ে দাও — release করলেই shot হবে।</div>
+<div class="side-test">
+ <div class="side-label" id="sideLabel">PLAYER SIDE: BOTTOM</div>
+ <button id="testSide" type="button">TEST NEXT SIDE ↻</button>
+</div>
+<div class="note" id="status">স্ট্রাইকার টেনে পিছনে ছেড়ে দাও — ছাড়লেই শট হবে।</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 (()=>{
- const board=document.getElementById('board'), strikerEl=document.getElementById('striker'), slider=document.getElementById('position'), status=document.getElementById('status');
- // Centre of the two parallel baseline markings; the same board-relative coordinate is used at every size.
- const BASE_Y=80.5, R=31, WORLD=1000; // adjusted upward to align the striker with the lower shooting baseline
- let engine=null, strikerBody=null, raf=0, targetX=50, aiming=false, aimStart=null, shotActive=false, aimVector={x:0,y:0}, pullLength=0;
+ const board=document.getElementById('board');
+ const strikerEl=document.getElementById('striker');
+ const slider=document.getElementById('position');
+ const status=document.getElementById('status');
+ const sideLabel=document.getElementById('sideLabel');
+ const testSide=document.getElementById('testSide');
+ const ring=document.getElementById('powerRing');
+ const arrow=document.getElementById('aimArrow');
+ const BASE=80.5, R=31, WORLD=1000;
+ const SIDE_ORDER=['bottom','left','top','right'];
+ const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
+ let side='bottom', strikerBody=null, aiming=false, aimStart=null, shotActive=false;
+ let targetAlong=50, aimVector={x:0,y:-1}, pullLength=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- function render(){ if(!strikerBody)return; const p=strikerBody.position; strikerEl.style.left=(p.x/WORLD*100)+'%'; strikerEl.style.top=(p.y/WORLD*100)+'%'; }
- function initPhysics(){
-  if(!window.Matter){status.textContent='Physics library could not load. Check internet and reload.';return;}
-  const {Engine,Bodies,Composite}=Matter;
-  engine=Engine.create({enableSleeping:false}); engine.gravity.x=0;engine.gravity.y=0;
-  const t=18, railOpt={isStatic:true,restitution:.68,friction:.22,frictionStatic:.35};
-  const rails=[
-   Bodies.rectangle(500,48,750,t,railOpt), Bodies.rectangle(500,952,750,t,railOpt),
-   Bodies.rectangle(48,500,t,750,railOpt), Bodies.rectangle(952,500,t,750,railOpt)
-  ];
-  const corners=[[[122,48],[48,122]],[[878,48],[952,122]],[[122,952],[48,878]],[[878,952],[952,878]]];
-  for(const [[x1,y1],[x2,y2]] of corners){const dx=x2-x1,dy=y2-y1;rails.push(Bodies.rectangle((x1+x2)/2,(y1+y2)/2,Math.hypot(dx,dy)+28,t,{...railOpt,angle:Math.atan2(dy,dx)}));}
-  strikerBody=Bodies.circle(targetX*10,BASE_Y*10,R,{label:'striker',restitution:.52,friction:.16,frictionAir:.018,density:.004});
-  Composite.add(engine.world,[...rails,strikerBody]);
-  const tick=()=>{if(!engine)return;Matter.Engine.update(engine,1000/120);render(); if(shotActive && Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)<0.12){Matter.Body.setVelocity(strikerBody,{x:0,y:0});shotActive=false;status.textContent='Shot complete — slider দিয়ে আবার position ঠিক করো।';} raf=requestAnimationFrame(tick);}; tick();
+
+ function strikerPosition(along){
+  const v=clamp(Number(along),22,78)*10, b=BASE*10, opposite=(100-BASE)*10;
+  if(side==='bottom')return{x:v,y:b};
+  if(side==='top')return{x:v,y:opposite};
+  if(side==='left')return{x:opposite,y:v};
+  return{x:b,y:v};
  }
- function moveTo(value){if(shotActive||aiming)return;targetX=clamp(Number(value),22,78);if(strikerBody){Matter.Body.setVelocity(strikerBody,{x:0,y:0});Matter.Body.setPosition(strikerBody,{x:targetX*10,y:BASE_Y*10});}render();}
- slider.addEventListener('input',e=>moveTo(e.target.value),{passive:true});
- function point(e){const r=board.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};}
- const ring=document.getElementById('powerRing'), arrow=document.getElementById('aimArrow');
+ function render(){
+  if(!strikerBody)return;
+  const p=strikerBody.position, x=p.x/WORLD*100, y=p.y/WORLD*100;
+  strikerEl.style.left=x+'%'; strikerEl.style.top=y+'%';
+  ring.style.left=x+'%'; ring.style.top=y+'%';
+  arrow.style.left=x+'%'; arrow.style.top=y+'%';
+ }
+ function placeStriker(){
+  if(!strikerBody||shotActive||aiming)return;
+  Matter.Body.setVelocity(strikerBody,{x:0,y:0});
+  Matter.Body.setAngularVelocity(strikerBody,0);
+  Matter.Body.setPosition(strikerBody,strikerPosition(targetAlong));
+  render();
+ }
+ function initPhysics(){
+  if(!window.Matter){status.textContent='Physics library load হয়নি — internet connection check করে reload করো।';return;}
+  const {Engine,Bodies,Composite}=Matter;
+  const engine=Engine.create({enableSleeping:false});
+  engine.gravity.x=0;engine.gravity.y=0;
+  // Straight cushion rails; corner openings remain clear for the pockets.
+  // Removing the old diagonal corner blockers prevents premature rebounds.
+  const t=10, wall=48, gapA=112, gapB=888;
+  const railOpt={isStatic:true,restitution:.78,friction:.12,frictionStatic:.18};
+  const rails=[
+   Bodies.rectangle(500,wall,gapB-gapA,t,railOpt),
+   Bodies.rectangle(500,1000-wall,gapB-gapA,t,railOpt),
+   Bodies.rectangle(wall,500,t,gapB-gapA,railOpt),
+   Bodies.rectangle(1000-wall,500,t,gapB-gapA,railOpt)
+  ];
+  strikerBody=Bodies.circle(500,BASE*10,R,{
+   label:'striker',restitution:.52,friction:.16,frictionAir:.018,density:.004
+  });
+  Composite.add(engine.world,[...rails,strikerBody]);
+  const tick=()=>{
+   Engine.update(engine,1000/120);render();
+   if(shotActive&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)<.12){
+    Matter.Body.setVelocity(strikerBody,{x:0,y:0});shotActive=false;
+    status.textContent='Shot complete — slider দিয়ে আবার position ঠিক করো।';
+   }
+   requestAnimationFrame(tick);
+  };
+  tick();placeStriker();
+ }
+ function setSide(next){
+  if(shotActive||aiming){status.textContent='শট থামার পর side বদলানো যাবে।';return;}
+  side=next;sideLabel.textContent='PLAYER SIDE: '+SIDE_NAMES[side];
+  placeStriker();
+  status.textContent=SIDE_NAMES[side]+' side selected — slider দিয়ে baseline বরাবর striker সরাও।';
+ }
+ slider.addEventListener('input',e=>{
+  if(shotActive||aiming)return;
+  targetAlong=clamp(Number(e.target.value),22,78);placeStriker();
+ });
+ testSide.addEventListener('click',()=>{
+  const i=SIDE_ORDER.indexOf(side);
+  setSide(SIDE_ORDER[(i+1)%SIDE_ORDER.length]);
+ });
+ function point(e){
+  const r=board.getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
+ }
  function updateAim(){
-  const p=strikerBody.position, sx=p.x/WORLD*100, sy=p.y/WORLD*100;
-  const len=pullLength, power=clamp(len/230,0,1);
-  ring.style.left=sx+'%'; ring.style.top=sy+'%';
-  ring.style.width=(6.2+power*15)+'%'; ring.style.height=(6.2+power*15)+'%';
-  ring.style.opacity=String(0.25+power*0.65);
-  const angle=Math.atan2(aimVector.y,aimVector.x);
-  arrow.style.left=sx+'%'; arrow.style.top=sy+'%';
-  arrow.style.width=(8+power*24)+'%';
-  arrow.style.transform='rotate('+angle+'rad)';
-  arrow.style.opacity='1';
+  const power=clamp(pullLength/230,0,1),angle=Math.atan2(aimVector.y,aimVector.x);
+  ring.style.width=(6.2+power*15)+'%';ring.style.height=(6.2+power*15)+'%';
+  ring.style.opacity=String(.25+power*.65);
+  arrow.style.width=(8+power*24)+'%';arrow.style.transform='rotate('+angle+'rad)';arrow.style.opacity='1';
  }
  function clearAim(){ring.style.opacity='0';arrow.style.opacity='0';}
- strikerEl.addEventListener('pointerdown',e=>{if(!strikerBody||shotActive)return;e.preventDefault();aiming=true;aimStart=point(e);pullLength=0;aimVector={x:0,y:-1};strikerEl.setPointerCapture(e.pointerId);status.textContent='পিছনের দিকে টানো — অ্যারো শটের দিক দেখাবে, বড় রিং বেশি পাওয়ার দেখাবে।';});
- strikerEl.addEventListener('pointermove',e=>{if(!aiming||!strikerBody)return;const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y;pullLength=Math.min(Math.hypot(dx,dy),230);const len=Math.hypot(dx,dy)||1;aimVector={x:dx/len,y:dy/len};updateAim();status.textContent='POWER '+Math.round(clamp(pullLength/230,0,1)*100)+'%';});
- function releaseShot(e){if(!aiming||!strikerBody)return;const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);aiming=false;clearAim();if(len>7){const strength=clamp(len/230,0,1);const speed=1.2+Math.pow(strength,1.35)*34;Matter.Body.setVelocity(strikerBody,{x:dx/(len||1)*speed,y:dy/(len||1)*speed});shotActive=true;status.textContent='SHOT IN MOTION — POWER '+Math.round(strength*100)+'%';}else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';}
+ strikerEl.addEventListener('pointerdown',e=>{
+  if(!strikerBody||shotActive)return;
+  e.preventDefault();aiming=true;aimStart=point(e);pullLength=0;
+  aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
+  strikerEl.setPointerCapture(e.pointerId);
+  status.textContent='পিছনের দিকে টানো — অ্যারো শটের দিক দেখাবে, বড় রিং বেশি পাওয়ার দেখাবে।';
+ });
+ strikerEl.addEventListener('pointermove',e=>{
+  if(!aiming)return;
+  const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
+  pullLength=Math.min(len,230);aimVector={x:dx/(len||1),y:dy/(len||1)};
+  updateAim();status.textContent='POWER '+Math.round(clamp(pullLength/230,0,1)*100)+'%';
+ });
+ function releaseShot(e){
+  if(!aiming||!strikerBody)return;
+  const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
+  aiming=false;clearAim();
+  if(len>7){
+   const power=clamp(len/230,0,1),speed=1.2+Math.pow(power,1.35)*34;
+   Matter.Body.setVelocity(strikerBody,{x:dx/(len||1)*speed,y:dy/(len||1)*speed});
+   shotActive=true;status.textContent='SHOT IN MOTION — POWER '+Math.round(power*100)+'%';
+  }else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';
+ }
  strikerEl.addEventListener('pointerup',releaseShot);
  strikerEl.addEventListener('pointercancel',()=>{aiming=false;clearAim();});
  window.addEventListener('resize',render);
- render();initPhysics();
+ initPhysics();
 })();
 </script></body></html>
