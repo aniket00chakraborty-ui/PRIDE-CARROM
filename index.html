@@ -2,77 +2,172 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Step 3 (Four-Side Alignment Fixed)</title>
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Full Carrom Game</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:12px;overflow-x:hidden}
-.board-wrap{width:min(94vw,520px);}
-.board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none}
-#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%);border-radius:50%;z-index:5;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 2px #000b);will-change:left,top;}
+html,body{min-height:100%;}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:10px;overflow-x:hidden;font-family:Arial,sans-serif}
+
+/* Top HUD & Scoreboard */
+.hud{width:min(94vw,520px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:12px;box-shadow:0 6px 16px #0008;color:#fff0cf}
+.score-box{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid transparent;transition:all .2s ease}
+.score-box.active{background:rgba(255,204,102,.16);border-color:#f0b85d;box-shadow:0 0 10px rgba(255,190,85,.25)}
+.coin-dot{width:16px;height:16px;border-radius:50%;display:inline-block;background-size:contain;background-position:center;background-repeat:no-repeat;box-shadow:0 1px 3px #000a}
+.dot-white{background-image:url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-white.png')}
+.dot-black{background-image:url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png')}
+.queen-badge{width:18px;height:18px;border-radius:50%;background:url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-queen-red.png') center/contain no-repeat;opacity:.22;transition:opacity .25s,transform .25s}
+.queen-badge.owned{opacity:1;transform:scale(1.1);filter:drop-shadow(0 0 4px #ff5e5e)}
+.queen-badge.pending{opacity:.85;animation:pulseQ .8s infinite alternate}
+@keyframes pulseQ{from{transform:scale(.9)}to{transform:scale(1.2)}}
+
+.hud-controls{display:flex;gap:6px}
+.btn-mini{border:1px solid #d9a054;border-radius:7px;padding:5px 8px;background:linear-gradient(180deg,#7c3318,#421208);color:#ffdf9c;font:700 11px Arial,sans-serif;cursor:pointer}
+.btn-mini:active{transform:translateY(1px)}
+
+/* Board & Pieces */
+.board-wrap{width:min(94vw,520px);position:relative}
+.board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none;border-radius:4px}
+.coins-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.coin{position:absolute;width:4.6%;height:4.6%;transform:translate(-50%,-50%) scale(1);border-radius:50%;filter:drop-shadow(0 2px 2px #0009);transition:transform .2s ease,opacity .2s ease;will-change:left,top,transform,opacity}
+.coin img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%}
+.coin.pocketed{transform:translate(-50%,-50%) scale(.1);opacity:0}
+
+#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;z-index:5;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 3px #000c);transition:transform .22s ease,opacity .22s ease;will-change:left,top,transform,opacity}
+#striker.pocketed{transform:translate(-50%,-50%) scale(.15);opacity:0;pointer-events:none}
 #striker:active{cursor:grabbing}
+#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none}
+
 #powerRing{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border:2px solid rgba(255,218,132,.9);border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;box-shadow:0 0 8px rgba(255,191,72,.45);will-change:width,height,opacity}
 #aimArrow{position:absolute;left:50%;top:80.5%;width:0;height:0;z-index:7;pointer-events:none;opacity:0;will-change:transform,width}
 #aimArrow:before{content:"";position:absolute;left:0;top:-2px;width:100%;height:4px;border-radius:5px;background:linear-gradient(90deg,#fff3c4,#ff9e32);box-shadow:0 0 5px #ffcf73}
 #aimArrow:after{content:"";position:absolute;right:-2px;top:-7px;border-left:13px solid #ffd078;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 3px #ffb13b)}
 
-#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none;}
-.slider-wrap{width:min(88vw,460px);padding:10px 14px 14px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009}
-.slider-wrap label{display:block;color:#ffdf9c;font:700 12px Arial,sans-serif;letter-spacing:.7px;text-align:center;margin-bottom:10px}
-#position{display:block;width:100%;height:30px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;outline:none}
+/* Slider & Turn Info */
+.slider-wrap{width:min(88vw,460px);padding:9px 14px 12px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#ffdf9c;font:700 11.5px Arial,sans-serif;letter-spacing:.6px}
+#position{display:block;width:100%;height:28px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;outline:none}
 #position::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55;box-shadow:inset 0 1px 3px #260900}
 #position::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55}
-#position::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
-#position::-moz-range-thumb{width:28px;height:28px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
-.side-test{width:min(88vw,460px);display:flex;flex-direction:column;align-items:center;gap:9px}
-.side-label{color:#ffe0a6;font:700 12px Arial,sans-serif;letter-spacing:1px}
-#testSide{border:1.5px solid #e0ad62;border-radius:10px;padding:12px 24px;background:linear-gradient(180deg,#8c3d1e,#4a160b);color:#fff0cf;font:700 13px Arial,sans-serif;letter-spacing:.7px;box-shadow:0 5px 14px #0008;cursor:pointer}
-#testSide:active{transform:translateY(1px);filter:brightness(1.15)}
-.note{color:#f4d9b6;font:12px Arial,sans-serif;text-align:center;opacity:.8}
+#position::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
+#position::-moz-range-thumb{width:26px;height:26px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
+
+.note{width:min(90vw,480px);color:#f4d9b6;font:12.5px Arial,sans-serif;text-align:center;line-height:1.4;min-height:20px}
+
+/* Winner Overlay */
+.overlay{position:absolute;inset:0;background:rgba(20,4,1,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;color:#ffe4ae;text-align:center;padding:20px}
+.overlay.show{display:flex}
+.overlay h2{font-size:24px;letter-spacing:1px;color:#ffd277;text-shadow:0 2px 10px #000}
+.overlay p{font-size:14px;color:#f7dec0}
+.btn-big{border:1.5px solid #e0ad62;border-radius:10px;padding:12px 24px;background:linear-gradient(180deg,#8c3d1e,#4a160b);color:#fff0cf;font:700 13px Arial,sans-serif;letter-spacing:.7px;box-shadow:0 5px 14px #0008;cursor:pointer}
 </style></head>
 <body>
-<main class="board-wrap"><div class="board" id="board" aria-label="PRIDE CARROM empty board with striker">
- <div id="powerRing" aria-hidden="true"></div><div id="aimArrow" aria-hidden="true"></div>
- <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
-</div></main>
-<div class="slider-wrap"><label for="position">STRIKER POSITION — BASELINE CENTER</label><input id="position" type="range" min="22" max="78" step="0.05" value="50"></div>
-<div class="side-test">
- <div class="side-label" id="sideLabel">PLAYER SIDE: BOTTOM</div>
- <button id="testSide" type="button">TEST NEXT SIDE ↻</button>
+
+<div class="hud">
+ <div class="score-box active" id="whiteBox">
+  <span class="coin-dot dot-white"></span>
+  <span>WHITE: <strong id="whiteScore">0</strong>/9</span>
+  <span class="queen-badge" id="whiteQueen" title="Queen Status"></span>
+ </div>
+ <div class="hud-controls">
+  <button class="btn-mini" id="modeBtn" type="button">MODE: 2P</button>
+  <button class="btn-mini" id="resetBtn" type="button">NEW GAME</button>
+ </div>
+ <div class="score-box" id="blackBox">
+  <span class="coin-dot dot-black"></span>
+  <span>BLACK: <strong id="blackScore">0</strong>/9</span>
+  <span class="queen-badge" id="blackQueen" title="Queen Status"></span>
+ </div>
 </div>
-<div class="note" id="status">স্ট্রাইকার টেনে পিছনে ছেড়ে দাও — ছাড়লেই শট হবে।</div>
+
+<main class="board-wrap">
+ <div class="board" id="board" aria-label="PRIDE CARROM full game board">
+  <div class="coins-layer" id="coinsLayer"></div>
+  <div id="powerRing" aria-hidden="true"></div>
+  <div id="aimArrow" aria-hidden="true"></div>
+  <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
+  <div class="overlay" id="winOverlay">
+   <h2 id="winTitle">WHITE WINS!</h2>
+   <p id="winSub">অভিনন্দন! সব গুটি ও রানি কভার সম্পন্ন হয়েছে।</p>
+   <button class="btn-big" id="playAgainBtn" type="button">PLAY AGAIN ↻</button>
+  </div>
+ </div>
+</main>
+
+<div class="slider-wrap">
+ <div class="slider-header">
+  <span id="turnLabel">TURN: BOTTOM (WHITE)</span>
+  <span id="ruleHint">TARGET: WHITE / QUEEN</span>
+ </div>
+ <input id="position" type="range" min="22" max="78" step="0.05" value="50">
+</div>
+
+<div class="note" id="status">স্লাইডার দিয়ে স্ট্রাইকার বসাও, তারপর পিছনে টেনে শট মারো!</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 (()=>{
+ const ASSETS={
+  white:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-white.png',
+  black:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png',
+  queen:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-queen-red.png'
+ };
+
  const board=document.getElementById('board');
+ const coinsLayer=document.getElementById('coinsLayer');
  const strikerEl=document.getElementById('striker');
  const slider=document.getElementById('position');
  const status=document.getElementById('status');
- const sideLabel=document.getElementById('sideLabel');
- const testSide=document.getElementById('testSide');
+ const turnLabel=document.getElementById('turnLabel');
+ const ruleHint=document.getElementById('ruleHint');
  const ring=document.getElementById('powerRing');
  const arrow=document.getElementById('aimArrow');
+ const modeBtn=document.getElementById('modeBtn');
+ const resetBtn=document.getElementById('resetBtn');
+ const whiteBox=document.getElementById('whiteBox');
+ const blackBox=document.getElementById('blackBox');
+ const whiteScoreEl=document.getElementById('whiteScore');
+ const blackScoreEl=document.getElementById('blackScore');
+ const whiteQueenEl=document.getElementById('whiteQueen');
+ const blackQueenEl=document.getElementById('blackQueen');
+ const winOverlay=document.getElementById('winOverlay');
+ const winTitle=document.getElementById('winTitle');
+ const winSub=document.getElementById('winSub');
+ const playAgainBtn=document.getElementById('playAgainBtn');
 
- // Approved Bottom Baseline (Unchanged) & Fine-tuned Baselines for Top, Left, Right
+ // Approved Baselines & Limits (Unchanged)
  const BASE=80.5;
- const SIDE_BASE={
-  bottom:80.5,
-  top:16.3,
-  left:16.9,
-  right:83.1
- };
- const SIDE_LIMITS={
-  bottom:[22,78],
-  top:[22.5,77.5],
-  left:[22.5,77.5],
-  right:[22.5,77.5]
- };
+ const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
+ const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
 
- const R=31, WORLD=1000;
- const SIDE_ORDER=['bottom','left','top','right'];
+ // Approved Corner Pockets
+ const POCKETS=[
+  {x:86,y:86,name:'TOP-LEFT'},
+  {x:914,y:86,name:'TOP-RIGHT'},
+  {x:86,y:914,name:'BOTTOM-LEFT'},
+  {x:914,y:914,name:'BOTTOM-RIGHT'}
+ ];
+ const POCKET_RADIUS=36;
+
+ const WORLD=1000, STRIKER_R=31, COIN_R=23;
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
- let side='bottom', strikerBody=null, aiming=false, aimStart=null, shotActive=false;
- let targetAlong=50, aimVector={x:0,y:-1}, pullLength=0;
+ // In 2P: bottom (white) vs top (black). In 4P: bottom & top (white) vs left & right (black)
+ let mode='2P';
+ let turnOrder=['bottom','top'];
+ let turnIdx=0;
+ let side='bottom';
+
+ let engine=null, strikerBody=null, coins=[];
+ let aiming=false, aimStart=null, shotActive=false, strikerPocketed=false;
+ let targetAlong=50, aimVector={x:0,y:-1}, pullLength=0, turnTimer=null;
+
+ // Game State
+ let score={white:0,black:0};
+ let queenState='board'; // 'board' | 'pending_white' | 'pending_black' | 'covered_white' | 'covered_black'
+ let shotEvents={white:0,black:0,queen:false,foul:false};
+ let gameOver=false;
+
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const currentTeam=()=>(mode==='2P'?(side==='bottom'?'white':'black'):(side==='bottom'||side==='top'?'white':'black'));
 
  function strikerPosition(along){
   if(side==='bottom'){
@@ -86,69 +181,345 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
   if(side==='left')return{x:b,y:v};
   return{x:b,y:v};
  }
- function render(){
-  if(!strikerBody)return;
-  const p=strikerBody.position, x=p.x/WORLD*100, y=p.y/WORLD*100;
-  strikerEl.style.left=x+'%'; strikerEl.style.top=y+'%';
-  ring.style.left=x+'%'; ring.style.top=y+'%';
-  arrow.style.left=x+'%'; arrow.style.top=y+'%';
+
+ function createRack(){
+  // Clear old coins
+  for(const c of coins){
+   if(engine&&c.body)Matter.Composite.remove(engine.world,c.body);
+   if(c.el)c.el.remove();
+  }
+  coins=[];
+  coinsLayer.innerHTML='';
+
+  const cx=500, cy=500, d=COIN_R*2.04;
+  const layout=[{x:cx,y:cy,type:'queen'}];
+
+  // Inner ring of 6 coins (alternating white & black)
+  for(let i=0;i<6;i++){
+   const ang=i*Math.PI/3;
+   layout.push({
+    x:cx+Math.cos(ang)*d,
+    y:cy+Math.sin(ang)*d,
+    type:i%2===0?'white':'black'
+   });
+  }
+  // Outer ring of 12 coins (corners white/black, midpoints alternating)
+  const outerPattern=['white','black','black','white','white','black','black','white','white','black','black','white'];
+  for(let i=0;i<12;i++){
+   const ang=i*Math.PI/6;
+   const dist=(i%2===0)?d*2:d*Math.sqrt(3);
+   layout.push({
+    x:cx+Math.cos(ang)*dist,
+    y:cy+Math.sin(ang)*dist,
+    type:outerPattern[i]
+   });
+  }
+
+  const coinOpt={restitution:.82,friction:.08,frictionAir:.016,density:.0025};
+  layout.forEach((item,idx)=>{
+   const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
+   const el=document.createElement('div');
+   el.className='coin';
+   const img=document.createElement('img');
+   img.src=ASSETS[item.type];
+   img.alt=item.type+' carrom coin';
+   el.appendChild(img);
+   coinsLayer.appendChild(el);
+   Matter.Composite.add(engine.world,body);
+   coins.push({id:idx,type:item.type,body,el,pocketed:false});
+  });
  }
+
+ function returnCoinToCenter(type){
+  // Find a pocketed coin of that type and place it back near center (500,500) without overlap
+  const target=coins.find(c=>c.type===type&&c.pocketed);
+  if(!target)return false;
+
+  let rx=500, ry=500;
+  for(let step=0;step<40;step++){
+   const angle=step*0.8, rad=step*8;
+   const tx=500+Math.cos(angle)*rad, ty=500+Math.sin(angle)*rad;
+   const blocked=coins.some(c=>!c.pocketed&&Math.hypot(c.body.position.x-tx,c.body.position.y-ty)<COIN_R*2.2);
+   if(!blocked){rx=tx;ry=ty;break;}
+  }
+  target.pocketed=false;
+  target.el.classList.remove('pocketed');
+  Matter.Body.setPosition(target.body,{x:rx,y:ry});
+  Matter.Body.setVelocity(target.body,{x:0,y:0});
+  Matter.Body.setAngularVelocity(target.body,0);
+  Matter.Composite.add(engine.world,target.body);
+  return true;
+ }
+
+ function updateHUD(){
+  whiteScoreEl.textContent=String(score.white);
+  blackScoreEl.textContent=String(score.black);
+
+  const team=currentTeam();
+  whiteBox.classList.toggle('active',team==='white');
+  blackBox.classList.toggle('active',team==='black');
+
+  whiteQueenEl.className='queen-badge';
+  blackQueenEl.className='queen-badge';
+  if(queenState==='covered_white')whiteQueenEl.classList.add('owned');
+  else if(queenState==='pending_white')whiteQueenEl.classList.add('pending');
+  else if(queenState==='covered_black')blackQueenEl.classList.add('owned');
+  else if(queenState==='pending_black')blackQueenEl.classList.add('pending');
+
+  turnLabel.textContent=`TURN: ${SIDE_NAMES[side]} (${team.toUpperCase()})`;
+  if(queenState==='pending_'+team){
+   ruleHint.textContent='COVER QUEEN NOW!';
+  }else if(queenState==='board'){
+   ruleHint.textContent=`TARGET: ${team.toUpperCase()} / QUEEN`;
+  }else{
+   ruleHint.textContent=`TARGET: ${team.toUpperCase()}`;
+  }
+ }
+
+ function render(){
+  if(strikerBody){
+   const p=strikerBody.position, x=p.x/WORLD*100, y=p.y/WORLD*100;
+   strikerEl.style.left=x+'%'; strikerEl.style.top=y+'%';
+   ring.style.left=x+'%'; ring.style.top=y+'%';
+   arrow.style.left=x+'%'; arrow.style.top=y+'%';
+  }
+  for(const c of coins){
+   if(c.pocketed)continue;
+   const p=c.body.position;
+   c.el.style.left=(p.x/WORLD*100)+'%';
+   c.el.style.top=(p.y/WORLD*100)+'%';
+  }
+ }
+
  function placeStriker(){
-  if(!strikerBody||shotActive||aiming)return;
+  if(!strikerBody||shotActive||aiming||strikerPocketed||gameOver)return;
+  strikerEl.classList.remove('pocketed');
   Matter.Body.setVelocity(strikerBody,{x:0,y:0});
   Matter.Body.setAngularVelocity(strikerBody,0);
   Matter.Body.setPosition(strikerBody,strikerPosition(targetAlong));
   render();
  }
- function initPhysics(){
-  if(!window.Matter){status.textContent='Physics library load হয়নি — internet connection check করে reload করো।';return;}
-  const {Engine,Bodies,Composite}=Matter;
-  const engine=Engine.create({enableSleeping:false});
-  engine.gravity.x=0;engine.gravity.y=0;
 
-  // Hitboxes verified and kept unchanged
-  const t=10, bottomWall=48, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
-  const railOpt={isStatic:true,restitution:.78,friction:.12,frictionStatic:.18};
-  const rails=[
-   Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),         // TOP rail
-   Bodies.rectangle(500,1000-bottomWall,gapB-gapA,t,railOpt), // BOTTOM rail (unchanged)
-   Bodies.rectangle(leftWall,500,t,gapB-gapA,railOpt),        // LEFT rail
-   Bodies.rectangle(1000-rightWall,500,t,gapB-gapA,railOpt)   // RIGHT rail
-  ];
-  strikerBody=Bodies.circle(500,BASE*10,R,{
-   label:'striker',restitution:.52,friction:.16,frictionAir:.018,density:.004
-  });
-  Composite.add(engine.world,[...rails,strikerBody]);
-  const tick=()=>{
-   Engine.update(engine,1000/120);render();
-   if(shotActive&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)<.12){
-    Matter.Body.setVelocity(strikerBody,{x:0,y:0});shotActive=false;
-    status.textContent='Shot complete — slider দিয়ে আবার position ঠিক করো।';
-   }
-   requestAnimationFrame(tick);
-  };
-  tick();placeStriker();
- }
- function setSide(next){
-  if(shotActive||aiming){status.textContent='শট থামার পর side বদলানো যাবে।';return;}
-  side=next;sideLabel.textContent='PLAYER SIDE: '+SIDE_NAMES[side];
+ function syncSliderForSide(){
   const [minA,maxA]=SIDE_LIMITS[side];
   slider.min=String(minA);
   slider.max=String(maxA);
-  targetAlong=clamp(targetAlong,minA,maxA);
-  slider.value=String(targetAlong);
+  targetAlong=50;
+  slider.value='50';
   placeStriker();
-  status.textContent=SIDE_NAMES[side]+' side selected — slider দিয়ে baseline বরাবর striker সরাও।';
  }
- slider.addEventListener('input',e=>{
+
+ function checkPockets(){
+  if(!shotActive)return;
+
+  // 1. Check coins
+  for(const c of coins){
+   if(c.pocketed)continue;
+   const p=c.body.position;
+   for(const pk of POCKETS){
+    if(Math.hypot(p.x-pk.x,p.y-pk.y)<=POCKET_RADIUS){
+     c.pocketed=true;
+     c.el.style.left=(pk.x/WORLD*100)+'%';
+     c.el.style.top=(pk.y/WORLD*100)+'%';
+     c.el.classList.add('pocketed');
+     Matter.Composite.remove(engine.world,c.body);
+
+     if(c.type==='white'){score.white++;shotEvents.white++;}
+     else if(c.type==='black'){score.black++;shotEvents.black++;}
+     else if(c.type==='queen'){shotEvents.queen=true;}
+     updateHUD();
+     break;
+    }
+   }
+  }
+
+  // 2. Check striker
+  if(!strikerPocketed&&strikerBody){
+   const sp=strikerBody.position;
+   for(const pk of POCKETS){
+    if(Math.hypot(sp.x-pk.x,sp.y-pk.y)<=POCKET_RADIUS){
+     strikerPocketed=true;
+     shotEvents.foul=true;
+     Matter.Body.setVelocity(strikerBody,{x:0,y:0});
+     Matter.Body.setPosition(strikerBody,{x:pk.x,y:pk.y});
+     render();
+     strikerEl.classList.add('pocketed');
+     break;
+    }
+   }
+  }
+ }
+
+ function allStopped(){
+  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.12)return false;
+  for(const c of coins){
+   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.12)return false;
+  }
+  return true;
+ }
+
+ function checkWinner(){
+  if(score.white>=9&&(queenState==='covered_white'||queenState==='covered_black')){
+   gameOver=true;
+   winTitle.textContent='WHITE WINS! 🏆';
+   winSub.textContent='সাদা পক্ষ সব গুটি এবং রানি কভার সম্পন্ন করেছে!';
+   winOverlay.classList.add('show');
+   return true;
+  }
+  if(score.black>=9&&(queenState==='covered_white'||queenState==='covered_black')){
+   gameOver=true;
+   winTitle.textContent='BLACK WINS! 🏆';
+   winSub.textContent='কালো পক্ষ সব গুটি এবং রানি কভার সম্পন্ন করেছে!';
+   winOverlay.classList.add('show');
+   return true;
+  }
+  return false;
+ }
+
+ function resolveShot(){
+  shotActive=false;
+  const team=currentTeam();
+  const myCount=shotEvents[team];
+  let keepTurn=false;
+  let msg='';
+
+  // Handle Foul First
+  if(shotEvents.foul){
+   msg='FOUL! স্ট্রাইকার পকেটে পড়েছে। ';
+   if(queenState==='pending_'+team||shotEvents.queen){
+    queenState='board';
+    returnCoinToCenter('queen');
+    msg+='রানি বোর্ডে ফিরে গেছে। ';
+   }
+   if(score[team]>0){
+    score[team]--;
+    returnCoinToCenter(team);
+    msg+='পেনাল্টি হিসেবে ১টি '+team.toUpperCase()+' গুটি ফেরত এলো।';
+   }
+   keepTurn=false;
+  }else{
+   // Valid shot (no foul)
+   if(queenState==='pending_'+team){
+    if(myCount>0){
+     queenState='covered_'+team;
+     keepTurn=true;
+     msg='দারুণ! রানি (QUEEN) কভার হয়েছে! আবার তোমার চাল।';
+    }else{
+     queenState='board';
+     returnCoinToCenter('queen');
+     keepTurn=false;
+     msg='রানি কভার হয়নি — রানি আবার বোর্ডের মাঝখানে ফিরে গেছে।';
+    }
+   }else if(shotEvents.queen){
+    if(myCount>0){
+     queenState='covered_'+team;
+     keepTurn=true;
+     msg='অসাধারণ! রানি ও নিজের গুটি একসাথে পড়ে রানি কভার হয়ে গেছে! আবার চাল দাও।';
+    }else{
+     queenState='pending_'+team;
+     keepTurn=true;
+     msg='রানি পকেটে পড়েছে! কভার করার জন্য পরের শটে নিজের একটি গুটি ফেলো।';
+    }
+   }else if(myCount>0){
+    keepTurn=true;
+    msg=`চমৎকার শট! ${myCount}টি ${team.toUpperCase()} গুটি পকেটে পড়েছে — আবার তোমার চাল।`;
+   }else{
+    keepTurn=false;
+    msg='কোনো গুটি পড়েনি — পরের প্লেয়ারের চাল।';
+   }
+  }
+
+  updateHUD();
+  if(checkWinner())return;
+
+  status.textContent=msg;
+  clearTimeout(turnTimer);
+  turnTimer=setTimeout(()=>{
+   if(!keepTurn){
+    turnIdx=(turnIdx+1)%turnOrder.length;
+    side=turnOrder[turnIdx];
+   }
+   strikerPocketed=false;
+   updateHUD();
+   syncSliderForSide();
+   if(!keepTurn)status.textContent=`${SIDE_NAMES[side]} (${currentTeam().toUpperCase()}) এর চাল — স্ট্রাইকার বসিয়ে শট নাও।`;
+  },strikerPocketed?1200:450);
+ }
+
+ function initPhysics(){
+  if(!window.Matter){status.textContent='Physics library load হয়নি — internet connection check করো।';return;}
+  const {Engine,Bodies,Composite}=Matter;
+  engine=Engine.create({enableSleeping:false});
+  engine.gravity.x=0;engine.gravity.y=0;
+
+  // Approved Inner Cushion Rails (Unchanged) + Outer Safety Walls
+  const t=10, bottomWall=48, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
+  const railOpt={isStatic:true,restitution:.78,friction:.12,frictionStatic:.18};
+  const rails=[
+   Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),
+   Bodies.rectangle(500,1000-bottomWall,gapB-gapA,t,railOpt),
+   Bodies.rectangle(leftWall,500,t,gapB-gapA,railOpt),
+   Bodies.rectangle(1000-rightWall,500,t,gapB-gapA,railOpt),
+   Bodies.rectangle(500,18,1000,20,railOpt),
+   Bodies.rectangle(500,982,1000,20,railOpt),
+   Bodies.rectangle(18,500,20,1000,railOpt),
+   Bodies.rectangle(982,500,20,1000,railOpt)
+  ];
+  strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
+   label:'striker',restitution:.55,friction:.14,frictionAir:.017,density:.0045
+  });
+  Composite.add(engine.world,[...rails,strikerBody]);
+
+  startNewGame();
+
+  const tick=()=>{
+   Engine.update(engine,1000/120);
+   checkPockets();
+   render();
+   if(shotActive&&allStopped()){
+    Matter.Body.setVelocity(strikerBody,{x:0,y:0});
+    for(const c of coins)if(!c.pocketed)Matter.Body.setVelocity(c.body,{x:0,y:0});
+    resolveShot();
+   }
+   requestAnimationFrame(tick);
+  };
+  tick();
+ }
+
+ function startNewGame(){
+  clearTimeout(turnTimer);
+  gameOver=false;
+  winOverlay.classList.remove('show');
+  shotActive=false;
+  aiming=false;
+  strikerPocketed=false;
+  score={white:0,black:0};
+  queenState='board';
+  turnOrder=mode==='2P'?['bottom','top']:['bottom','left','top','right'];
+  turnIdx=0;
+  side=turnOrder[0];
+  createRack();
+  updateHUD();
+  syncSliderForSide();
+  status.textContent=`নতুন গেম শুরু (${mode}) — BOTTOM (WHITE) ব্রেক শট নাও!`;
+ }
+
+ modeBtn.addEventListener('click',()=>{
   if(shotActive||aiming)return;
+  mode=mode==='2P'?'4P':'2P';
+  modeBtn.textContent='MODE: '+mode;
+  startNewGame();
+ });
+ resetBtn.addEventListener('click',startNewGame);
+ playAgainBtn.addEventListener('click',startNewGame);
+
+ slider.addEventListener('input',e=>{
+  if(shotActive||aiming||strikerPocketed||gameOver)return;
   const [minA,maxA]=SIDE_LIMITS[side];
-  targetAlong=clamp(Number(e.target.value),minA,maxA);placeStriker();
+  targetAlong=clamp(Number(e.target.value),minA,maxA);
+  placeStriker();
  });
- testSide.addEventListener('click',()=>{
-  const i=SIDE_ORDER.indexOf(side);
-  setSide(SIDE_ORDER[(i+1)%SIDE_ORDER.length]);
- });
+
  function point(e){
   const r=board.getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
@@ -160,12 +531,13 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
   arrow.style.width=(8+power*24)+'%';arrow.style.transform='rotate('+angle+'rad)';arrow.style.opacity='1';
  }
  function clearAim(){ring.style.opacity='0';arrow.style.opacity='0';}
+
  strikerEl.addEventListener('pointerdown',e=>{
-  if(!strikerBody||shotActive)return;
+  if(!strikerBody||shotActive||strikerPocketed||gameOver)return;
   e.preventDefault();aiming=true;aimStart=point(e);pullLength=0;
   aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
   strikerEl.setPointerCapture(e.pointerId);
-  status.textContent='পিছনের দিকে টানো — অ্যারো শটের দিক দেখাবে, বড় রিং বেশি পাওয়ার দেখাবে।';
+  status.textContent='পিছনের দিকে টানো — অ্যারো শটের দিক এবং রিং পাওয়ার দেখাবে।';
  });
  strikerEl.addEventListener('pointermove',e=>{
   if(!aiming)return;
@@ -178,14 +550,17 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
   const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
   aiming=false;clearAim();
   if(len>7){
-   const power=clamp(len/230,0,1),speed=1.2+Math.pow(power,1.35)*34;
+   const power=clamp(len/230,0,1),speed=1.2+Math.pow(power,1.35)*36;
+   shotEvents={white:0,black:0,queen:false,foul:false};
    Matter.Body.setVelocity(strikerBody,{x:dx/(len||1)*speed,y:dy/(len||1)*speed});
-   shotActive=true;status.textContent='SHOT IN MOTION — POWER '+Math.round(power*100)+'%';
+   shotActive=true;
+   status.textContent='SHOT IN MOTION — POWER '+Math.round(power*100)+'%';
   }else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';
  }
  strikerEl.addEventListener('pointerup',releaseShot);
  strikerEl.addEventListener('pointercancel',()=>{aiming=false;clearAim();});
  window.addEventListener('resize',render);
+
  initPhysics();
 })();
 </script></body></html>
