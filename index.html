@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Ultra-Smooth Wood Physics</title>
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;}
+html,body{min-height:100%}
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:10px;overflow-x:hidden;font-family:Arial,sans-serif}
 .hud{width:min(94vw,520px);display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 9px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:12px;box-shadow:0 6px 16px #0008;color:#fff0cf}
 .score-box{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 7px;border-radius:8px;border:1px solid transparent;transition:all .2s ease}
@@ -80,7 +80,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  </div>
 </div>
 <main class="board-wrap">
- <div class="board" id="board" aria-label="PRIDE CARROM ultra-smooth wood physics">
+ <div class="board" id="board" aria-label="PRIDE CARROM">
   <div class="coins-layer" id="coinsLayer"></div>
   <div id="powerAura" aria-hidden="true"></div>
   <div id="thunderRing" aria-hidden="true">
@@ -108,7 +108,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 <div class="note" id="status">লোড হচ্ছে...</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
-window.addEventListener('DOMContentLoaded',()=>{
+(()=>{
  const ASSETS={
   white:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-white.png',
   black:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png',
@@ -142,139 +142,97 @@ window.addEventListener('DOMContentLoaded',()=>{
  const winSub=document.getElementById('winSub');
  const playAgainBtn=document.getElementById('playAgainBtn');
 
- // --- AUTHENTIC HARDWOOD & ACRYLIC CARROM AUDIO ENGINE ---
+ window.onerror=(msg)=>{if(status)status.textContent='Error: '+msg;};
+
  let soundOn=true, audioCtx=null, noiseBuffer=null, lastHitTime=0;
  function ensureAudio(){
   if(!soundOn)return null;
-  if(!audioCtx){
-   const Ctx=window.AudioContext||window.webkitAudioContext;
-   if(Ctx){
-    audioCtx=new Ctx();
-    // Create short crisp impulse noise buffer for realistic acrylic-on-wood transient
-    const len=Math.floor(audioCtx.sampleRate*0.045);
-    noiseBuffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
-    const data=noiseBuffer.getChannelData(0);
-    for(let i=0;i<len;i++){
-     data[i]=(Math.random()*2-1)*Math.exp(-i/(audioCtx.sampleRate*0.007));
+  try{
+   if(!audioCtx){
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(Ctx){
+     audioCtx=new Ctx();
+     const len=Math.floor(audioCtx.sampleRate*0.045);
+     noiseBuffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+     const data=noiseBuffer.getChannelData(0);
+     for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(audioCtx.sampleRate*0.007));
     }
    }
-  }
-  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
-  return audioCtx;
+   if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+   return audioCtx;
+  }catch(e){return null;}
  }
-
- // Crisp real Carrom acrylic disc clack ("Kot!" / "Thok!")
  function playCarromClack(intensity=0.6){
   const ctx=ensureAudio();
   if(!ctx||!noiseBuffer)return;
   const now=ctx.currentTime;
   if(now-lastHitTime<0.015)return;
   lastHitTime=now;
-
   const vol=Math.min(0.95,Math.max(0.08,intensity*0.88));
   const pitch=0.93+Math.random()*0.15;
-
-  // 1. Sharp filtered noise transient (acrylic disc impact)
   const src=ctx.createBufferSource();
   src.buffer=noiseBuffer;
   const bp=ctx.createBiquadFilter();
-  bp.type='bandpass';
-  bp.frequency.setValueAtTime(1950*pitch,now);
-  bp.Q.setValueAtTime(3.2,now);
+  bp.type='bandpass';bp.frequency.setValueAtTime(1950*pitch,now);bp.Q.setValueAtTime(3.2,now);
   const nGain=ctx.createGain();
-  nGain.gain.setValueAtTime(vol*1.4,now);
-  nGain.gain.exponentialRampToValueAtTime(0.001,now+0.032);
+  nGain.gain.setValueAtTime(vol*1.4,now);nGain.gain.exponentialRampToValueAtTime(0.001,now+0.032);
   src.connect(bp);bp.connect(nGain);nGain.connect(ctx.destination);
   src.start(now);
-
-  // 2. Hardwood body knock resonance
-  const bodyOsc=ctx.createOscillator();
-  const bodyGain=ctx.createGain();
+  const bodyOsc=ctx.createOscillator(), bodyGain=ctx.createGain();
   bodyOsc.type='triangle';
-  bodyOsc.frequency.setValueAtTime(760*pitch,now);
-  bodyOsc.frequency.exponentialRampToValueAtTime(240*pitch,now+0.038);
-  bodyGain.gain.setValueAtTime(vol*0.65,now);
-  bodyGain.gain.exponentialRampToValueAtTime(0.001,now+0.042);
+  bodyOsc.frequency.setValueAtTime(760*pitch,now);bodyOsc.frequency.exponentialRampToValueAtTime(240*pitch,now+0.038);
+  bodyGain.gain.setValueAtTime(vol*0.65,now);bodyGain.gain.exponentialRampToValueAtTime(0.001,now+0.042);
   bodyOsc.connect(bodyGain);bodyGain.connect(ctx.destination);
   bodyOsc.start(now);bodyOsc.stop(now+0.045);
  }
-
- // Deep plywood frame rebound thud
  function playRailThud(intensity=0.5){
   const ctx=ensureAudio();
   if(!ctx||!noiseBuffer)return;
-  const now=ctx.currentTime;
-  const vol=Math.min(0.85,Math.max(0.06,intensity*0.75));
-
+  const now=ctx.currentTime, vol=Math.min(0.85,Math.max(0.06,intensity*0.75));
   const src=ctx.createBufferSource();
   src.buffer=noiseBuffer;
   const lp=ctx.createBiquadFilter();
-  lp.type='lowpass';
-  lp.frequency.setValueAtTime(620,now);
+  lp.type='lowpass';lp.frequency.setValueAtTime(620,now);
   const nGain=ctx.createGain();
-  nGain.gain.setValueAtTime(vol*0.9,now);
-  nGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+  nGain.gain.setValueAtTime(vol*0.9,now);nGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
   src.connect(lp);lp.connect(nGain);nGain.connect(ctx.destination);
   src.start(now);
-
   const osc=ctx.createOscillator(), gain=ctx.createGain();
-  osc.type='sine';
-  osc.frequency.setValueAtTime(235,now);
-  osc.frequency.exponentialRampToValueAtTime(88,now+0.065);
-  gain.gain.setValueAtTime(vol*0.75,now);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+0.07);
+  osc.type='sine';osc.frequency.setValueAtTime(235,now);osc.frequency.exponentialRampToValueAtTime(88,now+0.065);
+  gain.gain.setValueAtTime(vol*0.75,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.07);
   osc.connect(gain);gain.connect(ctx.destination);
   osc.start(now);osc.stop(now+0.075);
  }
-
- // Finger flick release on striker
  function playFlick(power=0.5){
   const ctx=ensureAudio();
   if(!ctx||!noiseBuffer)return;
-  const now=ctx.currentTime;
-  const src=ctx.createBufferSource();
+  const now=ctx.currentTime, src=ctx.createBufferSource();
   src.buffer=noiseBuffer;
   const bp=ctx.createBiquadFilter();
-  bp.type='bandpass';
-  bp.frequency.setValueAtTime(1100+power*600,now);
-  bp.Q.setValueAtTime(2.0,now);
+  bp.type='bandpass';bp.frequency.setValueAtTime(1100+power*600,now);bp.Q.setValueAtTime(2.0,now);
   const gain=ctx.createGain();
-  gain.gain.setValueAtTime(0.25+power*0.35,now);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+0.035);
+  gain.gain.setValueAtTime(0.25+power*0.35,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.035);
   src.connect(bp);bp.connect(gain);gain.connect(ctx.destination);
   src.start(now);
  }
-
- // Pocket drop into net
  function playPocketDrop(isFoul=false){
   const ctx=ensureAudio();
   if(!ctx)return;
-  const now=ctx.currentTime;
-  const osc=ctx.createOscillator(), gain=ctx.createGain();
+  const now=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
   osc.type='triangle';
-  if(isFoul){
-   osc.frequency.setValueAtTime(240,now);
-   osc.frequency.exponentialRampToValueAtTime(85,now+0.25);
-  }else{
-   osc.frequency.setValueAtTime(340,now);
-   osc.frequency.exponentialRampToValueAtTime(145,now+0.13);
-  }
-  gain.gain.setValueAtTime(0.32,now);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+(isFoul?0.26:0.14));
+  if(isFoul){osc.frequency.setValueAtTime(240,now);osc.frequency.exponentialRampToValueAtTime(85,now+0.25);}
+  else{osc.frequency.setValueAtTime(340,now);osc.frequency.exponentialRampToValueAtTime(145,now+0.13);}
+  gain.gain.setValueAtTime(0.32,now);gain.gain.exponentialRampToValueAtTime(0.001,now+(isFoul?0.26:0.14));
   osc.connect(gain);gain.connect(ctx.destination);
   osc.start(now);osc.stop(now+(isFoul?0.27:0.15));
  }
-
  function playChime(notes=[523.25,659.25,783.99]){
   const ctx=ensureAudio();
   if(!ctx)return;
   notes.forEach((freq,i)=>{
-   const t=ctx.currentTime+i*0.09;
-   const osc=ctx.createOscillator(), gain=ctx.createGain();
-   osc.type='triangle';
-   osc.frequency.setValueAtTime(freq,t);
-   gain.gain.setValueAtTime(0.2,t);
-   gain.gain.exponentialRampToValueAtTime(0.001,t+0.26);
+   const t=ctx.currentTime+i*0.09, osc=ctx.createOscillator(), gain=ctx.createGain();
+   osc.type='triangle';osc.frequency.setValueAtTime(freq,t);
+   gain.gain.setValueAtTime(0.2,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.26);
    osc.connect(gain);gain.connect(ctx.destination);
    osc.start(t);osc.stop(t+0.28);
   });
@@ -305,7 +263,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   while(botIntervals.length)clearInterval(botIntervals.pop());
   botThinking=false;
  }
-
  function rawPosForSide(s,along){
   if(s==='bottom'){
    const v=clamp(Number(along),22,78)*10, b=BASE*10;
@@ -317,8 +274,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   if(s==='left')return{x:b,y:v};
   return{x:b,y:v};
  }
-
- // Check if striker at (pos) overlaps any active coin on board
  function isPositionBlocked(pos,margin=2){
   const minSep=STRIKER_R+COIN_R+margin;
   for(const c of coins){
@@ -327,15 +282,11 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   return false;
  }
-
- // Smart Teleport / Skip: If a coin is in the way along baseline, jump over it to the nearest free spot
  function findClearBaselineAlong(desiredAlong){
   const [minA,maxA]=SIDE_LIMITS[side];
   const clamped=clamp(desiredAlong,minA,maxA);
   if(!isPositionBlocked(rawPosForSide(side,clamped)))return clamped;
-
   const dir=clamped>=targetAlong?1:-1;
-  // First search forward in slide direction, then opposite direction
   for(let pass=0;pass<2;pass++){
    const stepDir=pass===0?dir:-dir;
    for(let delta=0.5;delta<=(maxA-minA);delta+=0.5){
@@ -346,7 +297,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   return targetAlong;
  }
-
  function createRack(){
   for(const c of coins){
    if(engine&&c.body)Matter.Composite.remove(engine.world,c.body);
@@ -364,7 +314,6 @@ window.addEventListener('DOMContentLoaded',()=>{
    const ang=i*Math.PI/6, dist=(i%2===0)?d*2:d*Math.sqrt(3);
    layout.push({x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,type:outerPattern[i]});
   }
-  // Real powdered wood sliding physics (crisp glide, realistic wood deceleration, no air-hockey float)
   const coinOpt={restitution:.85,friction:.04,frictionAir:.048,density:.0028};
   layout.forEach((item,idx)=>{
    const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
@@ -377,7 +326,6 @@ window.addEventListener('DOMContentLoaded',()=>{
    coins.push({id:idx,type:item.type,body,el,pocketed:false});
   });
  }
-
  function returnCoinToCenter(type){
   const target=coins.find(c=>c.type===type&&c.pocketed);
   if(!target)return false;
@@ -395,7 +343,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   Matter.Composite.add(engine.world,target.body);
   return true;
  }
-
  function updateHUD(){
   whiteNameEl.textContent=mode==='VS BOT'?'YOU':'WHITE';
   blackNameEl.textContent=mode==='VS BOT'?'BOT':'BLACK';
@@ -421,7 +368,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   else if(queenState==='board')ruleHint.textContent='TARGET: '+team.toUpperCase()+' / QUEEN';
   else ruleHint.textContent='TARGET: '+team.toUpperCase();
  }
-
  function render(){
   if(strikerBody){
    const p=strikerBody.position, x=p.x/WORLD*100, y=p.y/WORLD*100;
@@ -436,27 +382,23 @@ window.addEventListener('DOMContentLoaded',()=>{
    c.el.style.left=(p.x/WORLD*100)+'%';c.el.style.top=(p.y/WORLD*100)+'%';
   }
  }
-
- // Place striker cleanly without colliding or nudging coins during baseline placement
  function placeStriker(desiredAlong=targetAlong){
   if(!strikerBody||shotActive||aiming||strikerPocketed||gameOver)return;
   const safeAlong=findClearBaselineAlong(desiredAlong);
   targetAlong=safeAlong;
   slider.value=String(safeAlong);
   strikerEl.classList.remove('pocketed');
-  Matter.Body.setStatic(strikerBody,true); // Prevent physics push while positioning
+  strikerBody.collisionFilter.mask=0;
   Matter.Body.setVelocity(strikerBody,{x:0,y:0});
   Matter.Body.setAngularVelocity(strikerBody,0);
   Matter.Body.setPosition(strikerBody,rawPosForSide(side,safeAlong));
   render();
  }
-
  function syncSliderForSide(){
   const [minA,maxA]=SIDE_LIMITS[side];
   slider.min=String(minA);slider.max=String(maxA);
   placeStriker(50);
  }
-
  function distToSegment(px,py,ax,ay,bx,by){
   const vx=bx-ax, vy=by-ay, wx=px-ax, wy=py-ay;
   const len2=vx*vx+vy*vy||1;
@@ -568,19 +510,15 @@ window.addEventListener('DOMContentLoaded',()=>{
   },22);
   botIntervals.push(slideInterval);
  }
-
- // Fire striker cleanly from static placement into dynamic motion
  function fireStriker(dirX,dirY,power){
   const speed=2.2+Math.pow(power,1.3)*46;
   shotEvents={white:0,black:0,queen:false,foul:false};
-  Matter.Body.setStatic(strikerBody,false);
+  strikerBody.collisionFilter.mask=0xFFFFFFFF;
   Matter.Body.setVelocity(strikerBody,{x:dirX*speed,y:dirY*speed});
   playFlick(power);
   shotActive=true;
   status.textContent='';
  }
-
- // Prevent coin overlap when dropping into pockets
  function checkPockets(){
   if(!shotActive)return;
   for(const c of coins){
@@ -589,10 +527,8 @@ window.addEventListener('DOMContentLoaded',()=>{
    for(const pk of POCKETS){
     if(Math.hypot(p.x-pk.x,p.y-pk.y)<=COIN_DROP_RADIUS){
      c.pocketed=true;
-     // Remove physical body immediately so subsequent coins never overlap or bounce off a pocketed coin
      Matter.Composite.remove(engine.world,c.body);
      playPocketDrop(false);
-     // Keep visual drop centered in pocket hole
      c.el.style.left=(pk.x/WORLD*100)+'%';
      c.el.style.top=(pk.y/WORLD*100)+'%';
      c.el.classList.add('pocketed');
@@ -609,7 +545,7 @@ window.addEventListener('DOMContentLoaded',()=>{
    for(const pk of POCKETS){
     if(Math.hypot(sp.x-pk.x,sp.y-pk.y)<=STRIKER_DROP_RADIUS){
      strikerPocketed=true;shotEvents.foul=true;
-     Matter.Body.setStatic(strikerBody,true);
+     strikerBody.collisionFilter.mask=0;
      Matter.Body.setVelocity(strikerBody,{x:0,y:0});
      Matter.Body.setPosition(strikerBody,{x:pk.x,y:pk.y});
      playPocketDrop(true);
@@ -619,29 +555,24 @@ window.addEventListener('DOMContentLoaded',()=>{
    }
   }
  }
-
- // Authentic wood surface braking curve: smooth powder glide at high speed, natural wood grab as it slows
  function applyWoodFriction(){
   const dampBody=(b)=>{
-   if(b.isStatic)return;
    const speed=Math.hypot(b.velocity.x,b.velocity.y);
    if(speed>0&&speed<4.5){
     const factor=speed<0.45?0.80:0.962;
     Matter.Body.setVelocity(b,{x:b.velocity.x*factor,y:b.velocity.y*factor});
    }
   };
-  if(strikerBody&&!strikerPocketed)dampBody(strikerBody);
+  if(strikerBody&&!strikerPocketed&&shotActive)dampBody(strikerBody);
   for(const c of coins)if(!c.pocketed)dampBody(c.body);
  }
-
  function allStopped(){
-  if(!strikerPocketed&&strikerBody&&!strikerBody.isStatic&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.14)return false;
+  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.14)return false;
   for(const c of coins){
    if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.14)return false;
   }
   return true;
  }
-
  function checkWinner(){
   if(score.white>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
@@ -661,9 +592,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   return false;
  }
-
  function resolveShot(){
   shotActive=false;
+  strikerBody.collisionFilter.mask=0;
   const team=currentTeam();
   const actor=isBotTurn()?'AI BOT':(mode==='VS BOT'?'তুমি':SIDE_NAMES[side]);
   const myCount=shotEvents[team];
@@ -719,7 +650,6 @@ window.addEventListener('DOMContentLoaded',()=>{
    }
   },strikerPocketed?1000:450);
  }
-
  function initPhysics(){
   if(!window.Matter){
    status.textContent='Physics library load হয়নি — ইন্টারনেট কানেকশন চেক করে পেজ রিফ্রেশ করো।';
@@ -741,8 +671,9 @@ window.addEventListener('DOMContentLoaded',()=>{
    Bodies.rectangle(982,500,20,1000,railOpt)
   ];
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
-   label:'striker',isStatic:true,restitution:.65,friction:.06,frictionAir:.044,density:.0052
+   label:'striker',restitution:.65,friction:.06,frictionAir:.044,density:.0052
   });
+  strikerBody.collisionFilter.mask=0;
   Composite.add(engine.world,[...rails,strikerBody]);
   Events.on(engine,'collisionStart',e=>{
    if(!shotActive)return;
@@ -757,19 +688,15 @@ window.addEventListener('DOMContentLoaded',()=>{
    }
   });
   startNewGame();
-
-  // Ultra-smooth 240Hz sub-stepped physics loop so fast shots never tunnel or jitter
   const tick=()=>{
-   const subSteps=2;
-   const dt=(1000/120)/subSteps;
-   for(let s=0;s<subSteps;s++){
+   const dt=(1000/120)/2;
+   for(let s=0;s<2;s++){
     Engine.update(engine,dt);
     checkPockets();
    }
    applyWoodFriction();
    render();
    if(shotActive&&allStopped()){
-    Matter.Body.setStatic(strikerBody,true);
     Matter.Body.setVelocity(strikerBody,{x:0,y:0});
     for(const c of coins)if(!c.pocketed)Matter.Body.setVelocity(c.body,{x:0,y:0});
     resolveShot();
@@ -778,7 +705,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   };
   tick();
  }
-
  function startNewGame(){
   clearTimeout(turnTimer);clearBotTimers();clearAim();
   gameOver=false;winOverlay.classList.remove('show');
@@ -790,7 +716,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   createRack();updateHUD();syncSliderForSide();
   status.textContent=mode==='VS BOT'?'সিঙ্গেল প্লেয়ার (VS BOT) — তোমার ব্রেক শট নাও!':'নতুন গেম শুরু ('+mode+') — BOTTOM (WHITE) ব্রেক শট নাও!';
  }
-
  modeBtn.addEventListener('click',()=>{
   ensureAudio();
   const nextIdx=(MODES.indexOf(mode)+1)%MODES.length;
@@ -810,13 +735,11 @@ window.addEventListener('DOMContentLoaded',()=>{
  });
  resetBtn.addEventListener('click',()=>{ensureAudio();startNewGame();});
  playAgainBtn.addEventListener('click',()=>{ensureAudio();startNewGame();});
-
  slider.addEventListener('input',e=>{
   if(shotActive||aiming||strikerPocketed||gameOver||isBotTurn())return;
   ensureAudio();
   placeStriker(Number(e.target.value));
  });
-
  function point(e){
   const r=board.getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
@@ -878,5 +801,5 @@ window.addEventListener('DOMContentLoaded',()=>{
  strikerEl.addEventListener('pointercancel',()=>{aiming=false;clearAim();});
  window.addEventListener('resize',render);
  initPhysics();
-});
+})();
 </script></body></html>
