@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Step 2</title>
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Step 3 (Four-Side Alignment Fixed)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:12px;overflow-x:hidden}
@@ -31,7 +31,8 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
 </style></head>
 <body>
 <main class="board-wrap"><div class="board" id="board" aria-label="PRIDE CARROM empty board with striker">
- <div id="powerRing" aria-hidden="true"></div><div id="aimArrow" aria-hidden="true"></div>\n <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
+ <div id="powerRing" aria-hidden="true"></div><div id="aimArrow" aria-hidden="true"></div>
+ <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
 </div></main>
 <div class="slider-wrap"><label for="position">STRIKER POSITION — BASELINE CENTER</label><input id="position" type="range" min="22" max="78" step="0.05" value="50"></div>
 <div class="side-test">
@@ -50,7 +51,23 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  const testSide=document.getElementById('testSide');
  const ring=document.getElementById('powerRing');
  const arrow=document.getElementById('aimArrow');
- const BASE=80.5, R=31, WORLD=1000;
+
+ // Approved Bottom Baseline (Unchanged) & PNG-measured Baselines for Top, Left, Right
+ const BASE=80.5;
+ const SIDE_BASE={
+  bottom:80.5,
+  top:18.2,
+  left:17.6,
+  right:82.4
+ };
+ const SIDE_LIMITS={
+  bottom:[22,78],
+  top:[21.2,78.8],
+  left:[21.2,78.8],
+  right:[21.2,78.8]
+ };
+
+ const R=31, WORLD=1000;
  const SIDE_ORDER=['bottom','left','top','right'];
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
  let side='bottom', strikerBody=null, aiming=false, aimStart=null, shotActive=false;
@@ -58,10 +75,15 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
  function strikerPosition(along){
-  const v=clamp(Number(along),22,78)*10, b=BASE*10, opposite=(100-BASE)*10;
-  if(side==='bottom')return{x:v,y:b};
-  if(side==='top')return{x:v,y:opposite};
-  if(side==='left')return{x:opposite,y:v};
+  if(side==='bottom'){
+   const v=clamp(Number(along),22,78)*10, b=BASE*10;
+   return{x:v,y:b};
+  }
+  const [minA,maxA]=SIDE_LIMITS[side];
+  const v=clamp(Number(along),minA,maxA)*10;
+  const b=SIDE_BASE[side]*10;
+  if(side==='top')return{x:v,y:b};
+  if(side==='left')return{x:b,y:v};
   return{x:b,y:v};
  }
  function render(){
@@ -83,15 +105,16 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
   const {Engine,Bodies,Composite}=Matter;
   const engine=Engine.create({enableSleeping:false});
   engine.gravity.x=0;engine.gravity.y=0;
-  // Straight cushion rails; corner openings remain clear for the pockets.
-  // Removing the old diagonal corner blockers prevents premature rebounds.
-  const t=10, wall=48, gapA=112, gapB=888;
+
+  // Bottom rail remains untouched (wall = 48 -> y = 952).
+  // Top, Left, and Right rails adjusted slightly outward to match inner wood cushion edge and eliminate gaps.
+  const t=10, bottomWall=48, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
   const railOpt={isStatic:true,restitution:.78,friction:.12,frictionStatic:.18};
   const rails=[
-   Bodies.rectangle(500,wall,gapB-gapA,t,railOpt),
-   Bodies.rectangle(500,1000-wall,gapB-gapA,t,railOpt),
-   Bodies.rectangle(wall,500,t,gapB-gapA,railOpt),
-   Bodies.rectangle(1000-wall,500,t,gapB-gapA,railOpt)
+   Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),         // TOP rail
+   Bodies.rectangle(500,1000-bottomWall,gapB-gapA,t,railOpt), // BOTTOM rail (unchanged)
+   Bodies.rectangle(leftWall,500,t,gapB-gapA,railOpt),        // LEFT rail
+   Bodies.rectangle(1000-rightWall,500,t,gapB-gapA,railOpt)   // RIGHT rail
   ];
   strikerBody=Bodies.circle(500,BASE*10,R,{
    label:'striker',restitution:.52,friction:.16,frictionAir:.018,density:.004
@@ -110,12 +133,18 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  function setSide(next){
   if(shotActive||aiming){status.textContent='শট থামার পর side বদলানো যাবে।';return;}
   side=next;sideLabel.textContent='PLAYER SIDE: '+SIDE_NAMES[side];
+  const [minA,maxA]=SIDE_LIMITS[side];
+  slider.min=String(minA);
+  slider.max=String(maxA);
+  targetAlong=clamp(targetAlong,minA,maxA);
+  slider.value=String(targetAlong);
   placeStriker();
   status.textContent=SIDE_NAMES[side]+' side selected — slider দিয়ে baseline বরাবর striker সরাও।';
  }
  slider.addEventListener('input',e=>{
   if(shotActive||aiming)return;
-  targetAlong=clamp(Number(e.target.value),22,78);placeStriker();
+  const [minA,maxA]=SIDE_LIMITS[side];
+  targetAlong=clamp(Number(e.target.value),minA,maxA);placeStriker();
  });
  testSide.addEventListener('click',()=>{
   const i=SIDE_ORDER.indexOf(side);
