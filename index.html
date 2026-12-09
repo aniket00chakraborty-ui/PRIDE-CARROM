@@ -10,8 +10,8 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
 .board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none}
 #striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%);border-radius:50%;z-index:5;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 2px #000b);will-change:left,top;}
 #striker:active{cursor:grabbing}
-#powerRing{position:absolute;left:50%;top:83.25%;width:6.2%;height:6.2%;border:2px solid rgba(255,218,132,.9);border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;box-shadow:0 0 8px rgba(255,191,72,.45);will-change:width,height,opacity}
-#aimArrow{position:absolute;left:50%;top:83.25%;width:0;height:0;z-index:7;pointer-events:none;opacity:0;will-change:transform,width}
+#powerRing{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border:2px solid rgba(255,218,132,.9);border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;box-shadow:0 0 8px rgba(255,191,72,.45);will-change:width,height,opacity}
+#aimArrow{position:absolute;left:50%;top:80.5%;width:0;height:0;z-index:7;pointer-events:none;opacity:0;will-change:transform,width}
 #aimArrow:before{content:"";position:absolute;left:0;top:-2px;width:100%;height:4px;border-radius:5px;background:linear-gradient(90deg,#fff3c4,#ff9e32);box-shadow:0 0 5px #ffcf73}
 #aimArrow:after{content:"";position:absolute;right:-2px;top:-7px;border-left:13px solid #ffd078;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 3px #ffb13b)}
 
@@ -36,7 +36,7 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
 (()=>{
  const board=document.getElementById('board'), strikerEl=document.getElementById('striker'), slider=document.getElementById('position'), status=document.getElementById('status');
  // Centre of the two parallel baseline markings; the same board-relative coordinate is used at every size.
- const BASE_Y=83.25, R=31, WORLD=1000; // centre between the two lower baseline lines
+ const BASE_Y=80.5, R=31, WORLD=1000; // adjusted upward to align the striker with the lower shooting baseline
  let engine=null, strikerBody=null, raf=0, targetX=50, aiming=false, aimStart=null, shotActive=false, aimVector={x:0,y:0}, pullLength=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function render(){ if(!strikerBody)return; const p=strikerBody.position; strikerEl.style.left=(p.x/WORLD*100)+'%'; strikerEl.style.top=(p.y/WORLD*100)+'%'; }
