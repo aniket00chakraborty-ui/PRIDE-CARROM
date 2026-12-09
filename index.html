@@ -77,6 +77,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 #striker.bot-lock{cursor:default;pointer-events:none}
 #striker:active{cursor:grabbing}
 #striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none;position:relative;z-index:2}
+
+/* --- AIMING GUIDE LINE (FOONY STYLE DOTTED TRAJECTORY + PULL RING) --- */
+#aimGuideSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0}
 #powerAura{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;will-change:width,height,opacity,box-shadow}
 #thunderRing{position:absolute;left:50%;top:80.5%;width:15%;height:15%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:4;will-change:opacity,transform}
 #thunderRing svg{width:100%;height:100%;overflow:visible}
@@ -89,6 +92,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 #aimArrow .head{position:absolute;right:-3px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:12px solid #ffd57e;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;filter:drop-shadow(0 0 4px #ff9d24)}
 #aimArrow.max-power .shaft{background:linear-gradient(90deg,rgba(165,235,255,.2) 0%,#7ce0ff 40%,#ffffff 100%);box-shadow:0 0 10px #45d0ff,0 0 16px #9ce8ff}
 #aimArrow.max-power .head{border-left-color:#ffffff;filter:drop-shadow(0 0 6px #38c8ff)}
+
 .slider-wrap{width:min(88vw,460px);padding:9px 14px 12px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009;transition:opacity .2s}
 .slider-wrap.bot-turn{opacity:.65}
 .slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#ffdf9c;font:700 11.5px Arial,sans-serif;letter-spacing:.6px}
@@ -199,6 +203,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  <main class="board-wrap">
   <div class="board" id="board" aria-label="PRIDE CARROM">
    <div class="coins-layer" id="coinsLayer"></div>
+   <!-- Foony-style Dotted Trajectory & Pull Circle SVG -->
+   <svg id="aimGuideSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <circle id="pullRing" cx="500" cy="805" r="35" fill="rgba(255, 195, 80, 0.10)" stroke="rgba(255, 215, 130, 0.65)" stroke-width="3" stroke-dasharray="10 8"/>
+    <line id="aimDotLine1" x1="500" y1="805" x2="500" y2="500" stroke="#fff3cf" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="4 14" opacity="0.9"/>
+    <line id="aimDotLine2" x1="500" y1="500" x2="500" y2="500" stroke="#ffd27a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 13" opacity="0"/>
+    <circle id="aimHitDot" cx="500" cy="500" r="14" fill="none" stroke="#ffd27a" stroke-width="3" opacity="0"/>
+   </svg>
    <div id="powerAura" aria-hidden="true"></div>
    <div id="thunderRing" aria-hidden="true">
     <svg viewBox="0 0 100 100">
@@ -252,6 +263,11 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const aura=document.getElementById('powerAura');
  const thunderRing=document.getElementById('thunderRing');
  const arrow=document.getElementById('aimArrow');
+ const aimGuideSvg=document.getElementById('aimGuideSvg');
+ const pullRing=document.getElementById('pullRing');
+ const aimDotLine1=document.getElementById('aimDotLine1');
+ const aimDotLine2=document.getElementById('aimDotLine2');
+ const aimHitDot=document.getElementById('aimHitDot');
  const diffBtn=document.getElementById('diffBtn');
  const soundBtn=document.getElementById('soundBtn');
  const resetBtn=document.getElementById('resetBtn');
@@ -268,12 +284,10 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const winSub=document.getElementById('winSub');
  const playAgainBtn=document.getElementById('playAgainBtn');
 
- // Splash Auto-Dismiss into Home Lobby
  setTimeout(()=>{
   splashScreen.classList.add('hide');
  },2150);
 
- // Under-development menu items feedback
  let toastTimer=null;
  document.querySelectorAll('.menu-btn.locked').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -303,7 +317,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const ctx=ensureAudio();
   if(!ctx)return;
   const now=ctx.currentTime;
-  if(now-lastHitTime<0.016)return;
+  if(now-lastHitTime<0.015)return;
   lastHitTime=now;
 
   const vol=Math.min(0.95,Math.max(0.12,intensity));
@@ -312,22 +326,22 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const osc1=ctx.createOscillator();
   const g1=ctx.createGain();
   osc1.type='sine';
-  osc1.frequency.setValueAtTime(460*j,now);
-  osc1.frequency.exponentialRampToValueAtTime(135*j,now+0.022);
+  osc1.frequency.setValueAtTime(470*j,now);
+  osc1.frequency.exponentialRampToValueAtTime(140*j,now+0.021);
   g1.gain.setValueAtTime(vol*0.85,now);
-  g1.gain.exponentialRampToValueAtTime(0.001,now+0.025);
+  g1.gain.exponentialRampToValueAtTime(0.001,now+0.024);
   osc1.connect(g1);g1.connect(ctx.destination);
-  osc1.start(now);osc1.stop(now+0.028);
+  osc1.start(now);osc1.stop(now+0.026);
 
   const osc2=ctx.createOscillator();
   const g2=ctx.createGain();
   osc2.type='triangle';
-  osc2.frequency.setValueAtTime(920*j,now);
-  osc2.frequency.exponentialRampToValueAtTime(290*j,now+0.014);
+  osc2.frequency.setValueAtTime(940*j,now);
+  osc2.frequency.exponentialRampToValueAtTime(300*j,now+0.013);
   g2.gain.setValueAtTime(vol*0.45,now);
-  g2.gain.exponentialRampToValueAtTime(0.001,now+0.016);
+  g2.gain.exponentialRampToValueAtTime(0.001,now+0.015);
   osc2.connect(g2);g2.connect(ctx.destination);
-  osc2.start(now);osc2.stop(now+0.018);
+  osc2.start(now);osc2.stop(now+0.017);
  }
 
  function playWallKnock(intensity=0.6){
@@ -339,12 +353,12 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const osc=ctx.createOscillator();
   const g=ctx.createGain();
   osc.type='sine';
-  osc.frequency.setValueAtTime(310,now);
-  osc.frequency.exponentialRampToValueAtTime(85,now+0.032);
+  osc.frequency.setValueAtTime(320,now);
+  osc.frequency.exponentialRampToValueAtTime(90,now+0.030);
   g.gain.setValueAtTime(vol*0.9,now);
-  g.gain.exponentialRampToValueAtTime(0.001,now+0.036);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.034);
   osc.connect(g);g.connect(ctx.destination);
-  osc.start(now);osc.stop(now+0.038);
+  osc.start(now);osc.stop(now+0.036);
  }
 
  function playFlickTap(power=0.5){
@@ -354,8 +368,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const osc=ctx.createOscillator();
   const g=ctx.createGain();
   osc.type='sine';
-  osc.frequency.setValueAtTime(540+power*180,now);
-  osc.frequency.exponentialRampToValueAtTime(160,now+0.018);
+  osc.frequency.setValueAtTime(550+power*190,now);
+  osc.frequency.exponentialRampToValueAtTime(165,now+0.018);
   g.gain.setValueAtTime(0.35+power*0.45,now);
   g.gain.exponentialRampToValueAtTime(0.001,now+0.02);
   osc.connect(g);g.connect(ctx.destination);
@@ -377,15 +391,18 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   osc.start(now);osc.stop(now+0.05);
  }
 
- // Approved Baselines & Limits (Bottom 80.5% untouched)
+ // Baselines & Limits
  const BASE=80.5;
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
 
+ // Inner Playable Walls (for Trajectory Prediction & Physics)
+ const WALL_TOP=48, WALL_BOTTOM=934, WALL_LEFT=46, WALL_RIGHT=954;
+
  const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:902},{x:916,y:902}];
- const COIN_DROP_RADIUS=24, STRIKER_DROP_RADIUS=21;
+ const COIN_DROP_RADIUS=25.5, STRIKER_DROP_RADIUS=22.5;
  const WORLD=1000, STRIKER_R=31, COIN_R=22.5;
- const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
+ const MAX_PULL=260; // Smooth Foony-style aiming radius for high precision
 
  let mode='VS BOT', botDiff='PRO', turnOrder=['bottom','top'], turnIdx=0, side='bottom';
  let engine=null, strikerBody=null, coins=[], physicsInitialized=false;
@@ -442,7 +459,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    if(c.el)c.el.remove();
   }
   coins=[];coinsLayer.innerHTML='';
-  const cx=500, cy=500, d=COIN_R*2.05;
+  const cx=500, cy=500, d=COIN_R*2.02; // Tighter rack for authentic break spread
   const layout=[{x:cx,y:cy,type:'queen'}];
   for(let i=0;i<6;i++){
    const ang=i*Math.PI/3;
@@ -453,7 +470,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    const ang=i*Math.PI/6, dist=(i%2===0)?d*2:d*Math.sqrt(3);
    layout.push({x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,type:outerPattern[i]});
   }
-  const coinOpt={restitution:.88,friction:.03,frictionAir:.026,density:.0026};
+  // Foony Carrom Coin Physics: Slick polished wood glide + crisp elastic bounce
+  const coinOpt={restitution:.87,friction:.012,frictionStatic:.01,frictionAir:.0135,density:.0025};
   layout.forEach((item,idx)=>{
    const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
    const el=document.createElement('div');
@@ -586,7 +604,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
      if(queenState==='pending_black'&&coin.type==='black')sc+=40;
      if(sc>bestScore){
       bestScore=sc;
-      const reqPower=clamp(0.42+(shotDist+distToPk)/1650+(1-cutDot)*0.18,0.40,0.85);
+      const reqPower=clamp(0.36+(shotDist+distToPk)/1950+(1-cutDot)*0.16,0.34,0.82);
       bestShot={along,dirX:sdx,dirY:sdy,power:reqPower};
      }
     }
@@ -597,13 +615,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    const along=findClearBaselineAlong(cp.x/10+(Math.random()*12-6));
    const pos=rawPosForSide('top',along);
    const dx=cp.x-pos.x, dy=cp.y-pos.y, len=Math.hypot(dx,dy)||1;
-   bestShot={along,dirX:dx/len,dirY:dy/len,power:0.62};
+   bestShot={along,dirX:dx/len,dirY:dy/len,power:0.55};
   }
-  if(!bestShot)bestShot={along:findClearBaselineAlong(50),dirX:0,dirY:1,power:0.68};
-  const spread=botDiff==='PRO'?0.016:0.065;
+  if(!bestShot)bestShot={along:findClearBaselineAlong(50),dirX:0,dirY:1,power:0.62};
+  const spread=botDiff==='PRO'?0.014:0.060;
   const baseAng=Math.atan2(bestShot.dirY,bestShot.dirX)+(Math.random()*2-1)*spread;
   bestShot.dirX=Math.cos(baseAng);bestShot.dirY=Math.sin(baseAng);
-  if(botDiff==='EASY')bestShot.power=clamp(bestShot.power+(Math.random()*0.18-0.09),0.38,0.88);
+  if(botDiff==='EASY')bestShot.power=clamp(bestShot.power+(Math.random()*0.18-0.09),0.34,0.84);
   return bestShot;
  }
  function runBotTurn(){
@@ -625,7 +643,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
      status.textContent='AI BOT নিশানা নিচ্ছে...';
      aimVector={x:plan.dirX,y:plan.dirY};
      let chargeStep=0;
-     const chargeMax=14, targetPull=plan.power*230;
+     const chargeMax=14, targetPull=plan.power*MAX_PULL;
      const chargeInt=setInterval(()=>{
       if(!isBotTurn()){clearInterval(chargeInt);clearAim();botThinking=false;return;}
       chargeStep++;
@@ -649,8 +667,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   botIntervals.push(slideInterval);
  }
 
+ // Foony-matched Velocity & Power Curve (Controlled soft touch + explosive break)
  function fireStriker(dirX,dirY,power){
-  const speed=3.0+Math.pow(power,1.18)*74;
+  const speed=2.6+Math.pow(power,1.32)*68;
   shotEvents={white:0,black:0,queen:false,foul:false};
   strikerBody.collisionFilter.mask=0xFFFFFFFF;
   Matter.Body.setVelocity(strikerBody,{x:dirX*speed,y:dirY*speed});
@@ -696,11 +715,12 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
  }
 
+ // Smooth glide tail (glides long on polished wood, settles cleanly at low speed)
  function applyWoodFriction(){
   const dampBody=(b)=>{
    const speed=Math.hypot(b.velocity.x,b.velocity.y);
-   if(speed>0&&speed<3.2){
-    const factor=speed<0.40?0.82:0.968;
+   if(speed>0&&speed<2.1){
+    const factor=speed<0.32?0.84:0.982;
     Matter.Body.setVelocity(b,{x:b.velocity.x*factor,y:b.velocity.y*factor});
    }
   };
@@ -709,9 +729,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  }
 
  function allStopped(){
-  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.15)return false;
+  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.12)return false;
   for(const c of coins){
-   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.15)return false;
+   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.12)return false;
   }
   return true;
  }
@@ -798,11 +818,12 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
   physicsInitialized=true;
   const {Engine,Bodies,Composite,Events}=Matter;
-  engine=Engine.create({enableSleeping:false,positionIterations:12,velocityIterations:10});
+  engine=Engine.create({enableSleeping:false,positionIterations:14,velocityIterations:12});
   engine.gravity.x=0;engine.gravity.y=0;
 
   const t=14, bottomWall=59, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
-  const railOpt={isStatic:true,label:'rail',restitution:.89,friction:.04,frictionStatic:.08};
+  // Crisp hardwood cushion bounce (Restitution 0.84)
+  const railOpt={isStatic:true,label:'rail',restitution:.84,friction:.015,frictionStatic:.02};
   const rails=[
    Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),
    Bodies.rectangle(500,1000-bottomWall,gapB-gapA,t,railOpt),
@@ -813,8 +834,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    Bodies.rectangle(16,500,24,1000,railOpt),
    Bodies.rectangle(984,500,24,1000,railOpt)
   ];
+  // Heavier Striker (~2.4x coin mass) for authentic follow-through & break power
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
-   label:'striker',restitution:.86,friction:.03,frictionAir:.022,density:.0055
+   label:'striker',restitution:.85,friction:.012,frictionStatic:.01,frictionAir:.0115,density:.0060
   });
   strikerBody.collisionFilter.mask=0;
   Composite.add(engine.world,[...rails,strikerBody]);
@@ -900,12 +922,79 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const r=board.getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
  }
+
+ // Raycast Trajectory Helper (Predicts first coin impact or cushion rebound)
+ function computeAimTrajectory(sx,sy,dx,dy,maxDist){
+  let bestT=maxDist, hitCoin=false, hitWall=null;
+  // Wall intersections (accounting for striker radius)
+  const minX=WALL_LEFT+STRIKER_R, maxX=WALL_RIGHT-STRIKER_R;
+  const minY=WALL_TOP+STRIKER_R, maxY=WALL_BOTTOM-STRIKER_R;
+  if(dx>0.001){const t=(maxX-sx)/dx;if(t>0&&t<bestT){bestT=t;hitWall='x';}}
+  else if(dx<-0.001){const t=(minX-sx)/dx;if(t>0&&t<bestT){bestT=t;hitWall='x';}}
+  if(dy>0.001){const t=(maxY-sy)/dy;if(t>0&&t<bestT){bestT=t;hitWall='y';}}
+  else if(dy<-0.001){const t=(minY-sy)/dy;if(t>0&&t<bestT){bestT=t;hitWall='y';}}
+
+  // Coin intersections
+  const hitR=STRIKER_R+COIN_R;
+  for(const c of coins){
+   if(c.pocketed)continue;
+   const ox=sx-c.body.position.x, oy=sy-c.body.position.y;
+   const b=ox*dx+oy*dy;
+   const cterm=ox*ox+oy*oy-hitR*hitR;
+   const disc=b*b-cterm;
+   if(disc>=0){
+    const t=-b-Math.sqrt(disc);
+    if(t>0&&t<bestT){bestT=t;hitCoin=true;hitWall=null;}
+   }
+  }
+  return{endX:sx+dx*bestT,endY:sy+dy*bestT,hitCoin,hitWall,dist:bestT};
+ }
+
  function updateAim(){
-  const power=clamp(pullLength/230,0,1), angle=Math.atan2(aimVector.y,aimVector.x);
-  arrow.style.width=(6+power*25)+'%';
+  const power=clamp(pullLength/MAX_PULL,0,1), angle=Math.atan2(aimVector.y,aimVector.x);
+  arrow.style.width=(5+power*22)+'%';
   arrow.style.transform='rotate('+angle+'rad)';
   arrow.style.opacity=power>0.03?'1':'0';
   arrow.classList.toggle('max-power',power>=0.78);
+
+  // Update Foony-style Pull Circle & Dotted Trajectory Guide
+  if(strikerBody&&power>0.03){
+   const sp=strikerBody.position;
+   aimGuideSvg.style.opacity='1';
+   pullRing.setAttribute('cx',sp.x);
+   pullRing.setAttribute('cy',sp.y);
+   pullRing.setAttribute('r',Math.max(STRIKER_R+4,pullLength));
+
+   const guideLen=260+power*480;
+   const tr=computeAimTrajectory(sp.x,sp.y,aimVector.x,aimVector.y,guideLen);
+   aimDotLine1.setAttribute('x1',sp.x);
+   aimDotLine1.setAttribute('y1',sp.y);
+   aimDotLine1.setAttribute('x2',tr.endX);
+   aimDotLine1.setAttribute('y2',tr.endY);
+
+   if(tr.hitCoin){
+    aimHitDot.setAttribute('cx',tr.endX);
+    aimHitDot.setAttribute('cy',tr.endY);
+    aimHitDot.setAttribute('opacity','0.9');
+    aimDotLine2.setAttribute('opacity','0');
+   }else if(tr.hitWall&&tr.dist<guideLen){
+    aimHitDot.setAttribute('opacity','0');
+    const rem=Math.min(220,guideLen-tr.dist);
+    const rdx=tr.hitWall==='x'?-aimVector.x:aimVector.x;
+    const rdy=tr.hitWall==='y'?-aimVector.y:aimVector.y;
+    aimDotLine2.setAttribute('x1',tr.endX);
+    aimDotLine2.setAttribute('y1',tr.endY);
+    aimDotLine2.setAttribute('x2',tr.endX+rdx*rem);
+    aimDotLine2.setAttribute('y2',tr.endY+rdy*rem);
+    aimDotLine2.setAttribute('opacity','0.65');
+   }else{
+    aimHitDot.setAttribute('opacity','0');
+    aimDotLine2.setAttribute('opacity','0');
+   }
+  }else{
+   aimGuideSvg.style.opacity='0';
+  }
+
   const size=6.2+power*13;
   aura.style.width=size+'%';aura.style.height=size+'%';
   aura.style.opacity=String(clamp(0.18+power*0.75,0,0.95));
@@ -924,6 +1013,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
  }
  function clearAim(){
+  aimGuideSvg.style.opacity='0';
   aura.style.opacity='0';thunderRing.style.opacity='0';
   thunderRing.classList.remove('active');arrow.style.opacity='0';
   arrow.classList.remove('max-power');
@@ -931,25 +1021,28 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  strikerEl.addEventListener('pointerdown',e=>{
   if(!strikerBody||shotActive||strikerPocketed||gameOver||isBotTurn())return;
   e.preventDefault();ensureAudio();
-  aiming=true;aimStart=point(e);pullLength=0;
+  aiming=true;
+  // Anchor aim directly to striker center for 1:1 angle precision
+  aimStart={x:strikerBody.position.x,y:strikerBody.position.y};
+  pullLength=0;
   aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
   strikerEl.setPointerCapture(e.pointerId);
-  status.textContent='পিছনের দিকে টানো — কম পাওয়ারে হালকা আলো, ফুল পাওয়ারে থান্ডার চার্জ হবে!';
+  status.textContent='পিছনের দিকে টানো — ডটেড লাইন দেখে নিশানা ঠিক করে ছাড়ো!';
  });
  strikerEl.addEventListener('pointermove',e=>{
   if(!aiming)return;
   const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
-  pullLength=Math.min(len,230);aimVector={x:dx/(len||1),y:dy/(len||1)};
+  pullLength=Math.min(len,MAX_PULL);aimVector={x:dx/(len||1),y:dy/(len||1)};
   updateAim();
-  const pct=Math.round(clamp(pullLength/230,0,1)*100);
+  const pct=Math.round(clamp(pullLength/MAX_PULL,0,1)*100);
   status.textContent=pct>=80?'THUNDER POWER '+pct+'%':'POWER '+pct+'%';
  });
  function releaseShot(e){
   if(!aiming||!strikerBody)return;
   const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
   aiming=false;clearAim();
-  if(len>7){
-   const power=clamp(len/230,0,1);
+  if(len>9){
+   const power=clamp(len/MAX_PULL,0,1);
    fireStriker(dx/(len||1),dy/(len||1),power);
   }else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';
  }
