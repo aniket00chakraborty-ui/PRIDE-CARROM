@@ -396,13 +396,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
 
- // Inner Playable Walls (for Trajectory Prediction & Physics)
+ // Inner Playable Walls
  const WALL_TOP=48, WALL_BOTTOM=934, WALL_LEFT=46, WALL_RIGHT=954;
 
  const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:902},{x:916,y:902}];
- const COIN_DROP_RADIUS=25.5, STRIKER_DROP_RADIUS=22.5;
+ const COIN_DROP_RADIUS=26, STRIKER_DROP_RADIUS=22.5;
  const WORLD=1000, STRIKER_R=31, COIN_R=22.5;
- const MAX_PULL=260; // Smooth Foony-style aiming radius for high precision
+ const MAX_PULL=250;
 
  let mode='VS BOT', botDiff='PRO', turnOrder=['bottom','top'], turnIdx=0, side='bottom';
  let engine=null, strikerBody=null, coins=[], physicsInitialized=false;
@@ -459,7 +459,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    if(c.el)c.el.remove();
   }
   coins=[];coinsLayer.innerHTML='';
-  const cx=500, cy=500, d=COIN_R*2.02; // Tighter rack for authentic break spread
+  const cx=500, cy=500, d=COIN_R*2.02;
   const layout=[{x:cx,y:cy,type:'queen'}];
   for(let i=0;i<6;i++){
    const ang=i*Math.PI/3;
@@ -470,8 +470,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    const ang=i*Math.PI/6, dist=(i%2===0)?d*2:d*Math.sqrt(3);
    layout.push({x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,type:outerPattern[i]});
   }
-  // Foony Carrom Coin Physics: Slick polished wood glide + crisp elastic bounce
-  const coinOpt={restitution:.87,friction:.012,frictionStatic:.01,frictionAir:.0135,density:.0025};
+  // ZERO air float (frictionAir: 0) - Real wood board friction handled by applyRealWoodFriction()
+  const coinOpt={restitution:.76,friction:.05,frictionStatic:.08,frictionAir:0,density:.0026};
   layout.forEach((item,idx)=>{
    const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
    const el=document.createElement('div');
@@ -577,7 +577,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    const along=findClearBaselineAlong(46+Math.random()*8), sx=along*10;
    const aimX=500+(Math.random()*16-8), aimY=500;
    const dx=aimX-sx, dy=aimY-botY, len=Math.hypot(dx,dy)||1;
-   return{along,dirX:dx/len,dirY:dy/len,power:0.96};
+   return{along,dirX:dx/len,dirY:dy/len,power:0.95};
   }
   const targets=activeCoins.filter(c=>{
    if(queenState==='pending_black')return c.type==='black';
@@ -604,7 +604,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
      if(queenState==='pending_black'&&coin.type==='black')sc+=40;
      if(sc>bestScore){
       bestScore=sc;
-      const reqPower=clamp(0.36+(shotDist+distToPk)/1950+(1-cutDot)*0.16,0.34,0.82);
+      const reqPower=clamp(0.42+(shotDist+distToPk)/1750+(1-cutDot)*0.16,0.40,0.86);
       bestShot={along,dirX:sdx,dirY:sdy,power:reqPower};
      }
     }
@@ -615,13 +615,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    const along=findClearBaselineAlong(cp.x/10+(Math.random()*12-6));
    const pos=rawPosForSide('top',along);
    const dx=cp.x-pos.x, dy=cp.y-pos.y, len=Math.hypot(dx,dy)||1;
-   bestShot={along,dirX:dx/len,dirY:dy/len,power:0.55};
+   bestShot={along,dirX:dx/len,dirY:dy/len,power:0.60};
   }
-  if(!bestShot)bestShot={along:findClearBaselineAlong(50),dirX:0,dirY:1,power:0.62};
-  const spread=botDiff==='PRO'?0.014:0.060;
+  if(!bestShot)bestShot={along:findClearBaselineAlong(50),dirX:0,dirY:1,power:0.65};
+  const spread=botDiff==='PRO'?0.015:0.060;
   const baseAng=Math.atan2(bestShot.dirY,bestShot.dirX)+(Math.random()*2-1)*spread;
   bestShot.dirX=Math.cos(baseAng);bestShot.dirY=Math.sin(baseAng);
-  if(botDiff==='EASY')bestShot.power=clamp(bestShot.power+(Math.random()*0.18-0.09),0.34,0.84);
+  if(botDiff==='EASY')bestShot.power=clamp(bestShot.power+(Math.random()*0.18-0.09),0.38,0.85);
   return bestShot;
  }
  function runBotTurn(){
@@ -667,9 +667,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   botIntervals.push(slideInterval);
  }
 
- // Foony-matched Velocity & Power Curve (Controlled soft touch + explosive break)
+ // Crisp Carrom Flick Impulse
  function fireStriker(dirX,dirY,power){
-  const speed=2.6+Math.pow(power,1.32)*68;
+  const speed=4.2+Math.pow(power,1.25)*72;
   shotEvents={white:0,black:0,queen:false,foul:false};
   strikerBody.collisionFilter.mask=0xFFFFFFFF;
   Matter.Body.setVelocity(strikerBody,{x:dirX*speed,y:dirY*speed});
@@ -715,23 +715,32 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
  }
 
- // Smooth glide tail (glides long on polished wood, settles cleanly at low speed)
- function applyWoodFriction(){
-  const dampBody=(b)=>{
-   const speed=Math.hypot(b.velocity.x,b.velocity.y);
-   if(speed>0&&speed<2.1){
-    const factor=speed<0.32?0.84:0.982;
-    Matter.Body.setVelocity(b,{x:b.velocity.x*factor,y:b.velocity.y*factor});
+ // REAL COULOMB WOOD FRICTION (Eliminates Air-Hockey floating!)
+ // Wood-on-wood friction applies constant deceleration + firm static grip at low speeds
+ function applyRealWoodFriction(){
+  const dampBody=(b,dragCoeff,dryFriction)=>{
+   const vx=b.velocity.x, vy=b.velocity.y;
+   const speed=Math.hypot(vx,vy);
+   if(speed<=0)return;
+   if(speed<0.38){
+    Matter.Body.setVelocity(b,{x:0,y:0});
+    Matter.Body.setAngularVelocity(b,0);
+    return;
    }
+   // Combination of light viscous drag + constant dry wood sliding friction
+   const newSpeed=Math.max(0,speed*dragCoeff - dryFriction);
+   const ratio=newSpeed/speed;
+   Matter.Body.setVelocity(b,{x:vx*ratio,y:vy*ratio});
+   Matter.Body.setAngularVelocity(b,b.angularVelocity*0.92);
   };
-  if(strikerBody&&!strikerPocketed&&shotActive)dampBody(strikerBody);
-  for(const c of coins)if(!c.pocketed)dampBody(c.body);
+  if(strikerBody&&!strikerPocketed&&shotActive)dampBody(strikerBody,0.985,0.22);
+  for(const c of coins)if(!c.pocketed)dampBody(c.body,0.982,0.26);
  }
 
  function allStopped(){
-  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.12)return false;
+  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.2)return false;
   for(const c of coins){
-   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.12)return false;
+   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.2)return false;
   }
   return true;
  }
@@ -822,8 +831,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   engine.gravity.x=0;engine.gravity.y=0;
 
   const t=14, bottomWall=59, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
-  // Crisp hardwood cushion bounce (Restitution 0.84)
-  const railOpt={isStatic:true,label:'rail',restitution:.84,friction:.015,frictionStatic:.02};
+  // Solid wooden frame rebound (Restitution 0.74 - realistic wood cushion, not rubber trampoline)
+  const railOpt={isStatic:true,label:'rail',restitution:.74,friction:.05,frictionStatic:.08};
   const rails=[
    Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),
    Bodies.rectangle(500,1000-bottomWall,gapB-gapA,t,railOpt),
@@ -834,9 +843,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    Bodies.rectangle(16,500,24,1000,railOpt),
    Bodies.rectangle(984,500,24,1000,railOpt)
   ];
-  // Heavier Striker (~2.4x coin mass) for authentic follow-through & break power
+  // Heavier Acrylic Striker (~2.3x coin mass, zero air-float)
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
-   label:'striker',restitution:.85,friction:.012,frictionStatic:.01,frictionAir:.0115,density:.0060
+   label:'striker',restitution:.78,friction:.05,frictionStatic:.08,frictionAir:0,density:.0060
   });
   strikerBody.collisionFilter.mask=0;
   Composite.add(engine.world,[...rails,strikerBody]);
@@ -862,7 +871,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
      Engine.update(engine,dt);
      checkPockets();
     }
-    applyWoodFriction();
+    applyRealWoodFriction();
     render();
     if(shotActive&&allStopped()){
      Matter.Body.setVelocity(strikerBody,{x:0,y:0});
@@ -923,10 +932,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
  }
 
- // Raycast Trajectory Helper (Predicts first coin impact or cushion rebound)
+ // Raycast Trajectory Helper
  function computeAimTrajectory(sx,sy,dx,dy,maxDist){
   let bestT=maxDist, hitCoin=false, hitWall=null;
-  // Wall intersections (accounting for striker radius)
   const minX=WALL_LEFT+STRIKER_R, maxX=WALL_RIGHT-STRIKER_R;
   const minY=WALL_TOP+STRIKER_R, maxY=WALL_BOTTOM-STRIKER_R;
   if(dx>0.001){const t=(maxX-sx)/dx;if(t>0&&t<bestT){bestT=t;hitWall='x';}}
@@ -934,7 +942,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   if(dy>0.001){const t=(maxY-sy)/dy;if(t>0&&t<bestT){bestT=t;hitWall='y';}}
   else if(dy<-0.001){const t=(minY-sy)/dy;if(t>0&&t<bestT){bestT=t;hitWall='y';}}
 
-  // Coin intersections
   const hitR=STRIKER_R+COIN_R;
   for(const c of coins){
    if(c.pocketed)continue;
@@ -957,7 +964,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   arrow.style.opacity=power>0.03?'1':'0';
   arrow.classList.toggle('max-power',power>=0.78);
 
-  // Update Foony-style Pull Circle & Dotted Trajectory Guide
   if(strikerBody&&power>0.03){
    const sp=strikerBody.position;
    aimGuideSvg.style.opacity='1';
@@ -1022,7 +1028,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   if(!strikerBody||shotActive||strikerPocketed||gameOver||isBotTurn())return;
   e.preventDefault();ensureAudio();
   aiming=true;
-  // Anchor aim directly to striker center for 1:1 angle precision
   aimStart={x:strikerBody.position.x,y:strikerBody.position.y};
   pullLength=0;
   aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
