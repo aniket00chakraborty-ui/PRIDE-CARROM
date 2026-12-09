@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Step 2</title>
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Four Side Alignment Fix</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:12px;overflow-x:hidden}
@@ -50,7 +50,7 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  const testSide=document.getElementById('testSide');
  const ring=document.getElementById('powerRing');
  const arrow=document.getElementById('aimArrow');
- const BASE=80.5, R=31, WORLD=1000;
+ const BASELINE={bottom:80.5,top:19.5,left:16.2,right:83.8}, R=31, WORLD=1000;
  const SIDE_ORDER=['bottom','left','top','right'];
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
  let side='bottom', strikerBody=null, aiming=false, aimStart=null, shotActive=false;
@@ -58,11 +58,14 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
  function strikerPosition(along){
-  const v=clamp(Number(along),22,78)*10, b=BASE*10, opposite=(100-BASE)*10;
-  if(side==='bottom')return{x:v,y:b};
-  if(side==='top')return{x:v,y:opposite};
-  if(side==='left')return{x:opposite,y:v};
-  return{x:b,y:v};
+  const v=clamp(Number(along),22,78)*10;
+  // Each side uses the centre of its own printed baseline pair on the board art.
+  // Bottom stays at the already-approved 80.5%; the other three are calibrated
+  // independently to the visible baseline geometry, not blindly mirrored.
+  if(side==='bottom')return{x:v,y:BASELINE.bottom*10};
+  if(side==='top')return{x:v,y:BASELINE.top*10};
+  if(side==='left')return{x:BASELINE.left*10,y:v};
+  return{x:BASELINE.right*10,y:v};
  }
  function render(){
   if(!strikerBody)return;
