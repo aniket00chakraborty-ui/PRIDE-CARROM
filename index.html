@@ -4,172 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#2b0905">
-<title>PRIDE CARROM</title>
+<title>PRIDE CARROM — Empty Board</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);color:#fff;font-family:Arial,Helvetica,sans-serif;padding:12px 10px 24px;overflow-x:hidden;user-select:none}
-.top{width:94vw;max-width:520px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.p-card{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(58,22,14,.88),rgba(28,9,5,.92));border:1.5px solid #7d472a;border-radius:14px;padding:6px 10px;box-shadow:0 6px 14px #0009,inset 0 1px 1px #ffd79633}
-.avatar{width:42px;height:42px;border-radius:9px;background:linear-gradient(180deg,#607d8b,#37474f);border:2px solid #90a4ae;display:flex;align-items:center;justify-content:center;font-size:20px}
-.avatar.active{background:linear-gradient(180deg,#2196f3,#0d47a1);border-color:#2ecc71;box-shadow:0 0 12px #2ecc71bf}
-.p-name{font-size:11px;font-weight:bold;letter-spacing:.5px;color:#f5dec3}
-.p-score{font-size:19px;font-weight:900;color:#ffd573;display:flex;align-items:center;gap:5px;margin-top:2px}
-.dot-b,.dot-w{width:16px;height:16px;border-radius:50%;display:inline-block}
-.dot-b{background:radial-gradient(circle at 35% 30%,#666,#111);border:1.5px solid #444}
-.dot-w{background:radial-gradient(circle at 35% 30%,#fff,#d7c3a3);border:1.5px solid #a88d67}
-.center-title{text-align:center}
-.badge{background:linear-gradient(180deg,#7c2918,#360c06);border:2px solid #e5b557;border-radius:12px;padding:5px 14px;font-size:13px;font-weight:900;color:#ffd573;letter-spacing:.8px;box-shadow:0 4px 12px #000b,inset 0 1px 2px #fff5}
-.pot{font-size:18px;font-weight:900;color:#ffd573;margin-top:4px;text-shadow:0 2px 4px #000}
-.pot span{display:block;font-size:9px;color:#e0b070;letter-spacing:1.2px}
-.board-wrap{width:94vw;max-width:520px;margin:0 auto;position:relative}
-.board{width:100%;padding-bottom:100%;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;border-radius:0;box-shadow:0 22px 45px #000e;overflow:hidden}
-.board:before,.board:after{display:none}
-.bumper{display:none}
-.b1{top:0;left:0;border-bottom-right-radius:38%}.b2{top:0;right:0;border-bottom-left-radius:38%}.b3{bottom:0;left:0;border-top-right-radius:38%}.b4{bottom:0;right:0;border-top-left-radius:38%}
-.surface{position:absolute;top:3.5%;left:3.5%;right:3.5%;bottom:3.5%;background:transparent;border-radius:0;box-shadow:none;z-index:3;overflow:hidden}
-#woodCanvas{display:none}
-.pocket{display:none}
-.pk1{top:1.5%;left:1.5%}.pk2{top:1.5%;right:1.5%}.pk3{bottom:1.5%;left:1.5%}.pk4{bottom:1.5%;right:1.5%}
-.line{display:none}
-.lt{top:13.5%;left:21%;width:58%;height:4.4%}.lb{bottom:13.5%;left:21%;width:58%;height:4.4%}.ll{left:13.5%;top:21%;width:4.4%;height:58%}.lr{right:13.5%;top:21%;width:4.4%;height:58%}
-.end-dot{display:none}
-.ed1{top:13.6%;left:21.1%}.ed2{top:13.6%;right:21.1%}.ed3{bottom:13.6%;left:21.1%}.ed4{bottom:13.6%;right:21.1%}.ed5{left:13.6%;top:21.1%}.ed6{left:13.6%;bottom:21.1%}.ed7{right:13.6%;top:21.1%}.ed8{right:13.6%;bottom:21.1%}
-.aim-ring{position:absolute;width:32%;height:32%;border-radius:50%;border:1.5px dashed #371908a6;transform:translate(-50%,-50%);display:none;z-index:7;pointer-events:none}
-.aim-line{position:absolute;height:5px;background:linear-gradient(90deg,#ff3d00,#ffea00);border-radius:3px;transform-origin:left center;display:none;z-index:8;pointer-events:none;box-shadow:0 0 6px #ff9100cc}
-.coin,.striker{position:absolute;border-radius:50%;z-index:6;touch-action:none;user-select:none;overflow:hidden}
-.coin{width:5.8%;height:5.8%}
-.coin img,.striker img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
-.coin{filter:drop-shadow(0 2px 1.5px #0009)}
-.coin.potting{z-index:12;filter:brightness(1.16) drop-shadow(0 0 7px #ffd27a);pointer-events:none}
-.white,.black,.red{background:transparent;box-shadow:0 3px 5px #0009}
-.white{border:1.5px solid #96764c}.black{border:1.5px solid #3d3d3d}.red{border:1.5px solid #d69a39}
-.striker{width:7.4%;height:7.4%;border:2px solid #f7d98c;box-shadow:0 0 14px #ffdf80e6,0 4px 7px #000a;z-index:9;cursor:grab;background:#123c80}
-.slider-box{width:88vw;max-width:420px;margin:14px auto 0;background:linear-gradient(180deg,#3d120a,#5c1d12);border:2px solid #823626;border-radius:99px;padding:5px 12px;box-shadow:inset 0 3px 7px #000c}
-.slider-box input{width:100%;appearance:none;background:transparent;display:block}
-.slider-box input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a65,#b7472a 70%,#6e2211);border:2px solid #ffab91;box-shadow:0 2px 6px #000;cursor:pointer}
-.controls{width:94vw;max-width:520px;margin:14px auto 0;display:flex;justify-content:space-between;align-items:center}
-.btn{width:46px;height:46px;border-radius:50%;border:2px solid #f2c15a;background:radial-gradient(circle at 35% 30%,#ffe082,#c98624);color:#3b1a04;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 0 12px #f2c15a66,0 4px 8px #000}
-.turn-box{background:linear-gradient(180deg,#4e1a10,#2a0b06);border:2px solid #e5b557;border-radius:99px;padding:8px 28px;font-size:14px;font-weight:900;color:#ffd573;letter-spacing:1px;box-shadow:0 0 14px #e5b55759,0 4px 8px #000}
-@media(max-width:370px){.p-card{padding:5px 6px;gap:5px}.avatar{width:34px;height:34px}.p-name{font-size:9px}.badge{font-size:11px;padding:5px 8px}.pot{font-size:15px}.turn-box{padding:8px 18px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;}
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);
+  padding:12px;
+}
+.board-wrap{width:min(94vw,520px);}
+.board{
+  width:100%;
+  aspect-ratio:1/1;
+  position:relative;
+  background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;
+  box-shadow:0 22px 45px #000e;
+}
 </style>
 </head>
 <body>
-<div class="top">
- <div class="p-card"><div class="avatar active">👤</div><div><div class="p-name">PLAYER 1</div><div class="p-score"><span id="score1">0</span><span class="dot-b"></span></div></div></div>
- <div class="center-title"><div class="badge">👑 PRIDE CARROM</div><div class="pot">🪙 5,000<span>ROOM POT</span></div></div>
- <div class="p-card"><div><div class="p-name">PLAYER 2</div><div class="p-score"><span class="dot-w"></span><span id="score2">0</span></div></div><div class="avatar">👤</div></div>
-</div>
-<div class="board-wrap"><div class="board">
- <div class="bumper b1"></div><div class="bumper b2"></div><div class="bumper b3"></div><div class="bumper b4"></div>
- <div class="surface" id="surface" aria-label="PRIDE Carrom playing surface">
-  <canvas id="woodCanvas" width="600" height="600"></canvas>
-  <div class="line lt"></div><div class="line lb"></div><div class="line ll"></div><div class="line lr"></div>
-  <div class="end-dot ed1"></div><div class="end-dot ed2"></div><div class="end-dot ed3"></div><div class="end-dot ed4"></div><div class="end-dot ed5"></div><div class="end-dot ed6"></div><div class="end-dot ed7"></div><div class="end-dot ed8"></div>
-  <div class="aim-ring" id="aimCircle"></div><div class="aim-line" id="aimArrow"></div>
-  <div class="pocket pk1"></div><div class="pocket pk2"></div><div class="pocket pk3"></div><div class="pocket pk4"></div>
- </div>
-</div></div>
-<div class="slider-box"><input type="range" id="strikerSlider" min="23" max="77" value="50" step="0.25" aria-label="Striker Position"></div>
-<div class="controls"><button class="btn" onclick="resetBoard()" title="Reset">↻</button><div class="turn-box" id="turn">YOUR TURN</div><button class="btn" onclick="pauseGame()" title="Pause">☰</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
-<script>
-if (!window.Matter) { document.getElementById('turn').textContent='PHYSICS ENGINE FAILED — RELOAD'; } else {
-const Matter=window.Matter;
-const ASSETS={
- black:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png",
- white:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-white.png",
- red:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-queen-red.png",
- striker:"https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png"
-};
-const surface=document.getElementById('surface');
-const turn=document.getElementById('turn');
-const strikerSlider=document.getElementById('strikerSlider');
-const aimCircle=document.getElementById('aimCircle');
-const aimArrow=document.getElementById('aimArrow');
-const scoreEls=[document.getElementById('score1'),document.getElementById('score2')];
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const SIZE=1000, COIN_R=29, STRIKER_R=37;
-const POCKETS=[[54,54],[946,54],[54,946],[946,946]];
-const POCKET_CAPTURE_R=68;
-const BASELINE_Y=[887,113]; // player 1 at bottom, player 2 at top
-const ENGINE=Matter.Engine.create({enableSleeping:false});
-const {Bodies,Body,Composite,Engine}=Matter;
-ENGINE.gravity.scale=0;
-ENGINE.positionIterations=10;
-ENGINE.velocityIterations=8;
-ENGINE.constraintIterations=2;
-ENGINE.timing.timeScale=1;
-let pieces=[],striker=null,drag=false,paused=false,currentPlayer=0;
-let scores=[0,0],assigned=[null,null],queenPending=false,queenOwner=-1;
-let shot={active:false,potted:[],foul:false},gameOver=false,raf=0,lastFrame=0,accumulator=0,pendingPots=0,boardEpoch=0;
-let dragPointerId=null;
-function playerName(){return `PLAYER ${currentPlayer+1}`;}
-function updateHUD(message){turn.textContent=message||`${playerName()} TURN`;document.querySelectorAll('.p-card .avatar').forEach((el,i)=>el.classList.toggle('active',i===currentPlayer));scoreEls.forEach((el,i)=>el.textContent=scores[i]);}
-function toPx(v){return v*10;}
-function toPct(v){return v/10;}
-function makeBody(x,y,r,isStriker=false){
- return Bodies.circle(toPx(x),toPx(y),r,{label:isStriker?'striker':'coin',restitution:isStriker?.86:.88,friction:.075,frictionStatic:.12,frictionAir:isStriker?.011:.009,density:isStriker?.00155:.0011,slop:.02});
-}
-function addVisual(p){
- const el=document.createElement('div');el.className=p.type==='striker'?'striker':'coin '+p.type;
- const img=document.createElement('img');img.src=ASSETS[p.type];img.alt='';img.draggable=false;
- img.onerror=()=>{el.style.background=p.type==='black'?'radial-gradient(circle at 35% 30%,#666,#080808)':p.type==='white'?'radial-gradient(circle at 35% 30%,#fff,#c7a97e)':p.type==='red'?'radial-gradient(circle at 35% 30%,#ff8a80,#7f0000)':'radial-gradient(circle at 35% 30%,#5ca8ff,#08245b)';};
- el.appendChild(img);surface.appendChild(el);p.el=el;place(p);
-}
-function makePiece(x,y,type){const r=type==='striker'?STRIKER_R/10:COIN_R/10;const p={x,y,type,r,body:makeBody(x,y,type==='striker'?STRIKER_R:COIN_R,type==='striker'),el:null,alive:true,inWorld:true,potting:false};addVisual(p);Composite.add(ENGINE.world,p.body);return p;}
-function place(p){if(!p?.el)return;const pos=p.body? p.body.position:{x:toPx(p.x),y:toPx(p.y)};const x=toPct(pos.x),y=toPct(pos.y);p.x=x;p.y=y;p.el.style.left=(x-p.r)+'%';p.el.style.top=(y-p.r)+'%';}
-function addRails(){
- // The image has a continuous wooden frame. The four real corner holes are handled
- // by pocket capture before a coin can collide with the frame.
- const t=30,mid=SIZE/2;
- const opts={isStatic:true,restitution:.9,friction:.08,frictionStatic:.12,label:'wood-rail'};
- const rails=[
-  Bodies.rectangle(mid,t/2,SIZE,t,opts),
-  Bodies.rectangle(mid,SIZE-t/2,SIZE,t,opts),
-  Bodies.rectangle(t/2,mid,t,SIZE,opts),
-  Bodies.rectangle(SIZE-t/2,mid,t,SIZE,opts)
- ];
- Composite.add(ENGINE.world,rails);
-}
-function laneY(player=currentPlayer){return BASELINE_Y[player];}
-function laneIsFree(x,player=currentPlayer){const sx=toPx(x),sy=laneY(player);return pieces.every(p=>!p.alive||p.potting||Math.hypot(p.body.position.x-sx,p.body.position.y-sy)>(STRIKER_R+COIN_R+9));}
-function nearestFreeLaneX(wanted,player=currentPlayer){wanted=clamp(wanted,20,80);if(laneIsFree(wanted,player))return wanted;for(let d=.5;d<=60;d+=.5){for(const x of [wanted-d,wanted+d])if(x>=20&&x<=80&&laneIsFree(x,player))return x;}return null;}
-function placeStrikerOnLane(wanted,player=currentPlayer){const safe=nearestFreeLaneX(wanted,player);if(safe===null)return false;Body.setPosition(striker.body,{x:toPx(safe),y:laneY(player)});Body.setVelocity(striker.body,{x:0,y:0});Body.setAngularVelocity(striker.body,0);striker.inWorld=true;if(!Composite.get(ENGINE.world,striker.body.id,'body'))Composite.add(ENGINE.world,striker.body);striker.el.style.transition='left .14s ease, top .14s ease';place(striker);strikerSlider.value=safe;return true;}
-function createStriker(){if(striker?.el)striker.el.remove();striker=makePiece(50,toPct(laneY()),'striker');striker.el.addEventListener('pointerdown',startDrag);placeStrikerOnLane(50,currentPlayer);}
-function resetBoard(){
- cancelAnimationFrame(raf);boardEpoch++;pendingPots=0;Composite.clear(ENGINE.world,false);Engine.clear(ENGINE);ENGINE.gravity.scale=0;
- pieces.forEach(p=>p.el?.remove());if(striker?.el)striker.el.remove();pieces=[];striker=null;
- scores=[0,0];assigned=[null,null];currentPlayer=0;queenPending=false;queenOwner=-1;gameOver=false;paused=false;drag=false;shot={active:false,potted:[],foul:false};accumulator=0;lastFrame=0;
- addRails();
- const layout=[[50,50,'red'],[50,44,'white'],[50,56,'black'],[44,50,'black'],[56,50,'white'],[45.8,45.8,'black'],[54.2,45.8,'white'],[45.8,54.2,'white'],[54.2,54.2,'black'],[50,38,'black'],[50,62,'white'],[38,50,'white'],[62,50,'black'],[42.2,42.2,'white'],[57.8,42.2,'black'],[42.2,57.8,'black'],[57.8,57.8,'white']];
- layout.forEach(([x,y,t])=>pieces.push(makePiece(x,y,t)));
- createStriker();strikerSlider.min='20';strikerSlider.max='80';strikerSlider.step='0.25';strikerSlider.value='50';strikerSlider.disabled=false;updateHUD('PLAYER 1 TURN');raf=requestAnimationFrame(step);
-}
-function moving(){if(pendingPots>0)return true;const all=[striker,...pieces].filter(p=>p&&p.alive&&p.inWorld);return all.some(p=>{const v=p.body.velocity;return Math.hypot(v.x,v.y)>.12||Math.abs(p.body.angularVelocity)>.015;});}
-function startDrag(e){if(paused||gameOver||shot.active||moving()||!striker.inWorld)return;e.preventDefault();drag=true;dragPointerId=e.pointerId;striker.el.setPointerCapture?.(e.pointerId);aimCircle.style.left=striker.x+'%';aimCircle.style.top=striker.y+'%';aimCircle.style.display='block';striker.el.onpointermove=moveDrag;striker.el.onpointerup=endDrag;striker.el.onpointercancel=endDrag;}
-function pointerBoard(e){const r=surface.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};}
-function moveDrag(e){if(!drag)return;const q=pointerBoard(e),dx=striker.x-q.x,dy=striker.y-q.y,dist=Math.hypot(dx,dy);if(dist>1.5){const angle=Math.atan2(dy,dx)*180/Math.PI,len=clamp(dist*1.2,5,32);aimArrow.style.left=striker.x+'%';aimArrow.style.top=striker.y+'%';aimArrow.style.width=len+'%';aimArrow.style.transform='translateY(-50%) rotate('+angle+'deg)';aimArrow.style.display='block';}else aimArrow.style.display='none';}
-function endDrag(e){if(!drag)return;aimCircle.style.display='none';aimArrow.style.display='none';const q=pointerBoard(e),dx=striker.x-q.x,dy=striker.y-q.y,dist=Math.hypot(dx,dy);if(dist>2.1){const speed=clamp(dist*10.5,0,34);const n=Math.hypot(dx,dy)||1;Body.setVelocity(striker.body,{x:dx/n*speed,y:dy/n*speed});Body.setAngularVelocity(striker.body,0);shot={active:true,potted:[],foul:false};strikerSlider.disabled=true;striker.el.style.transition='none';updateHUD('SHOT IN MOTION');}drag=false;dragPointerId=null;striker.el.onpointermove=null;striker.el.onpointerup=null;striker.el.onpointercancel=null;}
-strikerSlider.addEventListener('input',e=>{if(paused||gameOver||shot.active||moving()||!striker)return;const safe=nearestFreeLaneX(+e.target.value,currentPlayer);if(safe===null){strikerSlider.value=striker.x;return;}Body.setPosition(striker.body,{x:toPx(safe),y:laneY(currentPlayer)});Body.setVelocity(striker.body,{x:0,y:0});place(striker);strikerSlider.value=safe;});
-function animatePocket(p,cx,cy){p.potting=true;p.alive=false;pendingPots++;if(p.body&&p.inWorld){Composite.remove(ENGINE.world,p.body);p.inWorld=false;}const started=performance.now(),sx=p.x,sy=p.y,epoch=boardEpoch;p.el?.classList.add('potting');function frame(now){if(epoch!==boardEpoch)return;const t=clamp((now-started)/440,0,1),ease=t*t*(3-2*t);p.x=sx+(cx-sx)*ease;p.y=sy+(cy-sy)*ease;if(p.el){p.el.style.left=(p.x-p.r)+'%';p.el.style.top=(p.y-p.r)+'%';p.el.style.transform=`scale(${1-ease*.88})`;p.el.style.opacity=String(1-ease*.78);}if(t<1)requestAnimationFrame(frame);else{p.el?.remove();p.el=null;p.potting=false;shot.potted.push(p);pendingPots=Math.max(0,pendingPots-1);}}requestAnimationFrame(frame);}
-function checkPockets(){const all=[striker,...pieces].filter(p=>p&&p.alive&&p.inWorld&&!p.potting);for(const p of all){const pos=p.body.position;const pocket=POCKETS.find(([x,y])=>Math.hypot(pos.x-x,pos.y-y)<POCKET_CAPTURE_R);if(!pocket)continue;if(p===striker){shot.foul=true;Composite.remove(ENGINE.world,striker.body);striker.inWorld=false;Body.setVelocity(striker.body,{x:0,y:0});Body.setAngularVelocity(striker.body,0);}else animatePocket(p,toPct(pocket[0]),toPct(pocket[1]));}}
-function returnCoinToCenter(type){const p=pieces.find(q=>!q.alive&&q.type===type&&!q.potting);if(!p)return;const spots=[[50,50],[44,50],[56,50],[50,44],[50,56],[45.8,45.8],[54.2,45.8],[45.8,54.2],[54.2,54.2],[38,50],[62,50],[50,38],[50,62]];const spot=spots.find(([x,y])=>pieces.every(q=>!q.alive||q===p||Math.hypot(q.x-x,q.y-y)>(p.r+q.r+1.2)));p.alive=true;p.x=spot?.[0]??50;p.y=spot?.[1]??50;p.body=makeBody(p.x,p.y,COIN_R,false);p.inWorld=true;p.potting=false;Body.setPosition(p.body,{x:toPx(p.x),y:toPx(p.y)});if(!p.el)addVisual(p);else{surface.appendChild(p.el);p.el.style.opacity='1';p.el.style.transform='';}Composite.add(ENGINE.world,p.body);place(p);}
-function finishShot(){
- const player=currentPlayer;const wasFoul=shot.foul;let own=assigned[player],ownPotted=0,opponentPotted=0,queenPotted=false;
- for(const p of shot.potted){if(p.type==='red'){queenPotted=true;continue;}if(!assigned[0]&&!assigned[1]){assigned[player]=p.type;assigned[1-player]=p.type==='white'?'black':'white';own=p.type;}if(p.type===own)ownPotted++;else opponentPotted++;}
- if(ownPotted>0)scores[player]+=ownPotted;
- if(queenPotted){if(!wasFoul&&ownPotted>0){scores[player]+=3;queenPending=false;queenOwner=-1;}else if(wasFoul){returnCoinToCenter('red');queenPending=false;queenOwner=-1;}else{queenPending=true;queenOwner=player;}}
- else if(queenPending&&queenOwner===player){if(!wasFoul&&ownPotted>0){scores[player]+=3;queenPending=false;queenOwner=-1;}else if(wasFoul||opponentPotted>0){returnCoinToCenter('red');queenPending=false;queenOwner=-1;}}
- if(wasFoul){if(ownPotted>0){const p=pieces.find(q=>!q.alive&&q.type===own&&!q.potting);if(p)returnCoinToCenter(own);scores[player]=Math.max(0,scores[player]-1);}scores[player]=Math.max(0,scores[player]-1);}
- const remaining=pieces.filter(p=>p.alive&&p.type!=='red');const ownRemaining=own?remaining.filter(p=>p.type===own).length:remaining.length;
- if(ownRemaining===0&&!queenPending){gameOver=true;const winner=scores[0]===scores[1]?'DRAW':`PLAYER ${scores[0]>scores[1]?1:2} WINS`;updateHUD(winner);strikerSlider.disabled=true;shot.active=false;return;}
- const keepTurn=!shot.foul&&(ownPotted>0||queenPotted||(queenPending&&queenOwner===player));if(!keepTurn)currentPlayer=1-currentPlayer;
- shot={active:false,potted:[],foul:false};strikerSlider.disabled=false;placeStrikerOnLane(+strikerSlider.value,currentPlayer);updateHUD(wasFoul?'FOUL — '+playerName()+' TURN':playerName()+' TURN');
-}
-function step(now){if(!paused&&!gameOver){if(!lastFrame)lastFrame=now;let elapsed=Math.min(40,now-lastFrame);lastFrame=now;accumulator+=elapsed;const fixed=1000/120;let loops=0;while(accumulator>=fixed&&loops<6){Engine.update(ENGINE,fixed);accumulator-=fixed;loops++;}checkPockets();for(const p of [striker,...pieces])if(p&&p.alive&&p.inWorld)place(p);if(shot.active&&!moving())finishShot();}else{lastFrame=now;}raf=requestAnimationFrame(step);}
-function pauseGame(){if(gameOver)return;paused=!paused;updateHUD(paused?'PAUSED':(shot.active?'SHOT IN MOTION':playerName()+' TURN'));}
-window.resetBoard=resetBoard;window.pauseGame=pauseGame;resetBoard();
-}
-</script>
+  <main class="board-wrap" aria-label="Empty PRIDE CARROM board">
+    <div class="board" role="img" aria-label="Empty carrom board, no coins or striker"></div>
+  </main>
 </body>
 </html>
