@@ -5,47 +5,61 @@
 <meta name="theme-color" content="#2b0905"><title>PRIDE CARROM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:10px;overflow-x:hidden;font-family:'Poppins',Arial,sans-serif;color:#fff0cf}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.88),rgba(52,10,5,.97) 58%,#120200);padding:10px;overflow-x:hidden;font-family:'Poppins',Arial,sans-serif;color:#fff0cf}
 
-/* --- SPLASH POPUP SCREEN --- */
-#splashScreen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,rgba(120,26,12,.96),rgba(32,6,2,.99) 70%,#0f0200);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .55s ease,visibility .55s ease}
+/* --- 4-SECOND UNIQUE SPLASH POPUP SCREEN --- */
+#splashScreen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#6e160a 0%,#260502 65%,#0a0100 100%);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .6s ease,visibility .6s ease}
 #splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-card{width:min(90vw,410px);padding:34px 24px 28px;border-radius:22px;background:linear-gradient(180deg,#591f12,#260904);border:2px solid #e2ad5c;box-shadow:0 24px 60px #000d,inset 0 0 25px rgba(255,200,105,.14);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;animation:popIn .65s cubic-bezier(.18,.89,.32,1.28)}
-@keyframes popIn{0%{transform:scale(.75);opacity:0}100%{transform:scale(1);opacity:1}}
-.splash-emblem{width:86px;height:86px;border-radius:50%;padding:6px;background:radial-gradient(circle,#ffe49e,#b9762c);box-shadow:0 8px 22px #000b;display:flex;align-items:center;justify-content:center}
+.splash-card{width:min(92vw,430px);padding:38px 24px 32px;border-radius:28px;background:linear-gradient(165deg,#5e1d10 0%,#250703 100%);border:2.5px solid #f2be6b;box-shadow:0 28px 70px #000f,0 0 40px rgba(255,180,60,.2),inset 0 2px 18px rgba(255,215,130,.22);text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;animation:popIn .7s cubic-bezier(.18,.89,.32,1.28);position:relative;overflow:hidden}
+.splash-card::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0%,rgba(255,215,120,.08) 25%,transparent 50%);animation:spinGlow 6s linear infinite;pointer-events:none}
+@keyframes spinGlow{100%{transform:rotate(360deg)}}
+@keyframes popIn{0%{transform:scale(.72);opacity:0}100%{transform:scale(1);opacity:1}}
+.splash-emblem{width:96px;height:96px;border-radius:50%;padding:7px;background:linear-gradient(145deg,#fff0b8,#c87c28);box-shadow:0 10px 26px #000d,0 0 22px rgba(255,195,80,.45);display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
 .splash-emblem img{width:100%;height:100%;object-fit:contain;border-radius:50%}
-.splash-title{font-family:'Cinzel',serif;font-weight:900;font-size:31px;letter-spacing:2.5px;line-height:1.15;background:linear-gradient(180deg,#fff6d6 0%,#ffd074 52%,#c87d28 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px #000c)}
-.splash-sub{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#f5d5a3;opacity:.88}
-.splash-bar{width:72%;height:4px;background:#240702;border-radius:99px;overflow:hidden;border:1px solid #9e652a;margin-top:4px}
-.splash-fill{height:100%;width:0%;background:linear-gradient(90deg,#e0993e,#ffe49c);animation:loadBar 2.1s ease forwards}
-@keyframes loadBar{0%{width:0%}100%{width:100%}}
+.splash-title{font-family:'Cinzel',serif;font-weight:900;font-size:33px;letter-spacing:3px;line-height:1.1;background:linear-gradient(180deg,#fff9e2 0%,#ffd278 52%,#c47521 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 8px #000d);position:relative;z-index:2}
+.splash-sub{font-size:11px;font-weight:800;letter-spacing:2.8px;text-transform:uppercase;color:#f5cf96;opacity:.9;position:relative;z-index:2}
+.splash-bar{width:82%;height:8px;background:#1c0401;border-radius:99px;overflow:hidden;border:1.5px solid #c98638;margin-top:4px;box-shadow:inset 0 2px 5px #000;position:relative;z-index:2}
+.splash-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#d97b24,#ffd479,#fff3c4);box-shadow:0 0 12px #ffbe4d;animation:loadBar4s 4s cubic-bezier(.25,.8,.25,1) forwards}
+@keyframes loadBar4s{0%{width:0%}100%{width:100%}}
+.splash-wait-text{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dcb4;line-height:1.4;position:relative;z-index:2}
+.splash-wait-text .bottom-giant{display:inline-block;font-size:21px;font-weight:900;letter-spacing:2px;color:#ffd466;text-shadow:0 2px 0 #7a3808,0 4px 12px rgba(255,180,40,.6);padding:0 4px;transform:translateY(1px)}
 
-/* --- HOME LOBBY SCREEN --- */
-#homeScreen{width:min(94vw,460px);display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(78,26,16,.94),rgba(34,9,4,.97));border:1.5px solid #c58642;box-shadow:0 22px 50px #000c;text-align:center;transition:opacity .35s ease}
+/* --- UNIQUE 3D HOME LOBBY SCREEN (100% ENGLISH, BOLD & TACTILE) --- */
+#homeScreen{width:min(95vw,470px);display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 20px 26px;border-radius:30px;background:linear-gradient(165deg,rgba(88,26,15,.96),rgba(30,7,3,.98));border:2.5px solid #dfa053;box-shadow:0 26px 60px #000e,0 10px 0 #1c0401,inset 0 2px 20px rgba(255,205,120,.18);text-align:center;position:relative}
 #homeScreen.hidden{display:none}
-.home-header{display:flex;flex-direction:column;align-items:center;gap:6px}
-.home-badge{font-size:10px;font-weight:700;letter-spacing:1.8px;padding:4px 12px;border-radius:99px;background:rgba(255,208,116,.14);border:1px solid #d4964c;color:#ffd98e}
-.home-title{font-family:'Cinzel',serif;font-weight:900;font-size:28px;letter-spacing:2px;background:linear-gradient(180deg,#fff5d1,#ffc966 55%,#c57b27);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px #000a)}
-.home-desc{font-size:12px;color:#ebd0ab;opacity:.85}
+.home-header{display:flex;flex-direction:column;align-items:center;gap:7px}
+.home-badge{font-size:10.5px;font-weight:900;letter-spacing:2.4px;padding:5px 15px;border-radius:99px;background:linear-gradient(180deg,rgba(255,212,115,.22),rgba(180,100,25,.15));border:1.5px solid #eab05e;color:#ffe29e;box-shadow:0 3px 10px #0007}
+.home-title{font-family:'Cinzel',serif;font-weight:900;font-size:32px;letter-spacing:2.5px;background:linear-gradient(180deg,#fff8dc,#ffd070 55%,#c27320);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px #000c)}
+.home-desc{font-size:12.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#f3d2a2}
 
-.menu-grid{width:100%;display:flex;flex-direction:column;gap:11px;margin-top:4px}
-.menu-btn{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #b57738;background:linear-gradient(180deg,#642414,#370e06);color:#fff0cf;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;box-shadow:0 6px 16px #0008;transition:transform .16s ease,filter .16s ease}
-.menu-btn:active{transform:scale(.98)}
-.menu-btn.primary{border:2px solid #ffd078;background:linear-gradient(180deg,#a64922,#581a0b);box-shadow:0 8px 22px rgba(255,176,62,.24),0 6px 16px #0009}
-.menu-btn.primary:hover{filter:brightness(1.08)}
-.menu-btn.locked{opacity:.78;background:linear-gradient(180deg,#48190f,#270904);border-color:#7d5127}
-.menu-left{display:flex;align-items:center;gap:12px;text-align:left}
-.menu-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,212,126,.12);border:1px solid rgba(255,205,115,.35);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.menu-text h3{font-size:14.5px;font-weight:700;letter-spacing:.6px;color:#ffe4ad}
-.menu-text p{font-size:11px;color:#e4c399;margin-top:2px}
-.tag-live{font-size:10px;font-weight:700;padding:4px 9px;border-radius:99px;background:#1f7a3d;border:1px solid #6ee798;color:#eafff1;letter-spacing:.6px;white-space:nowrap}
-.tag-dev{font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(255,180,65,.14);border:1px solid #b67b38;color:#f5c882;letter-spacing:.5px;white-space:nowrap}
+.menu-grid{width:100%;display:flex;flex-direction:column;gap:15px;margin-top:4px;perspective:900px}
 
-#devToast{min-height:22px;font-size:12px;color:#ffd484;font-weight:600;opacity:0;transition:opacity .25s ease}
+/* 3D Tactile Buttons */
+.menu-btn{width:100%;padding:15px 18px;border-radius:18px;border:2px solid #d49248;border-bottom-width:3px;background:linear-gradient(180deg,#7c2c18 0%,#461207 100%);color:#fff2d6;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 7px 0 #210602,0 12px 22px rgba(0,0,0,.75),inset 0 2px 1px rgba(255,220,150,.32);transform:translateY(0);transition:transform .12s cubic-bezier(.2,.9,.3,1.4),box-shadow .12s ease,filter .15s ease;position:relative}
+.menu-btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 9px 0 #210602,0 16px 26px rgba(0,0,0,.85),inset 0 2px 2px rgba(255,225,165,.42)}
+.menu-btn:active{transform:translateY(6px);box-shadow:0 1px 0 #210602,0 4px 10px rgba(0,0,0,.8),inset 0 2px 4px rgba(0,0,0,.4)}
+
+.menu-btn.primary{border:2.5px solid #ffe08c;background:linear-gradient(180deg,#cf5d26 0%,#7a220d 100%);box-shadow:0 8px 0 #360b03,0 15px 30px rgba(255,165,45,.32),inset 0 2px 2px rgba(255,242,190,.55)}
+.menu-btn.primary:hover{box-shadow:0 10px 0 #360b03,0 18px 34px rgba(255,180,60,.45),inset 0 2px 3px rgba(255,248,210,.7)}
+.menu-btn.primary:active{transform:translateY(7px);box-shadow:0 1px 0 #360b03,0 5px 12px rgba(0,0,0,.8)}
+
+.menu-btn.locked{background:linear-gradient(180deg,#572013 0%,#2d0b04 100%);border-color:#9e6631;box-shadow:0 6px 0 #170301,0 10px 18px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,205,130,.2)}
+.menu-btn.locked:active{transform:translateY(5px);box-shadow:0 1px 0 #170301}
+
+.menu-left{display:flex;align-items:center;gap:14px;text-align:left}
+.menu-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,rgba(255,222,140,.25),rgba(130,55,15,.35));border:1.5px solid rgba(255,215,130,.55);box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.menu-text h3{font-size:17px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#fff0c7;text-shadow:0 2px 4px #000b}
+.menu-text p{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:#f0cfa3;margin-top:2px}
+
+.tag-3d{font-size:10.5px;font-weight:900;padding:6px 11px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.35)}
+.tag-live{background:linear-gradient(180deg,#28a754,#14612e);border:1.5px solid #86f7ad;color:#ffffff}
+.tag-dev{background:linear-gradient(180deg,#8a4b19,#4d2407);border:1.5px solid #d99548;color:#ffe0a3}
+
+#devToast{min-height:24px;font-size:12.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#ffd878;opacity:0;transition:opacity .25s ease}
 #devToast.show{opacity:1}
 
 /* --- GAME VIEW CONTAINER --- */
@@ -53,7 +67,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 #gameScreen.hidden{display:none}
 
 .hud{width:min(94vw,520px);display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 9px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:12px;box-shadow:0 6px 16px #0008;color:#fff0cf}
-.score-box{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 7px;border-radius:8px;border:1px solid transparent;transition:all .2s ease}
+.score-box{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:5px 7px;border-radius:8px;border:1px solid transparent;transition:all .2s ease}
 .score-box.active{background:rgba(255,204,102,.16);border-color:#f0b85d;box-shadow:0 0 10px rgba(255,190,85,.25)}
 .coin-dot{width:14px;height:14px;border-radius:50%;display:inline-block;background-size:contain;background-position:center;background-repeat:no-repeat;box-shadow:0 1px 3px #000a}
 .dot-white{background-image:url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-white.png')}
@@ -63,12 +77,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .queen-badge.pending{opacity:.85;animation:pulseQ .8s infinite alternate}
 @keyframes pulseQ{from{transform:scale(.9)}to{transform:scale(1.2)}}
 .hud-controls{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
-.btn-mini{border:1px solid #d9a054;border-radius:7px;padding:5px 6px;background:linear-gradient(180deg,#7c3318,#421208);color:#ffdf9c;font:700 10px Arial,sans-serif;cursor:pointer;white-space:nowrap}
-.btn-mini:active{transform:translateY(1px)}
+.btn-mini{border:1px solid #d9a054;border-radius:7px;padding:5px 6px;background:linear-gradient(180deg,#7c3318,#421208);color:#ffdf9c;font:800 10px 'Poppins',Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #1f0501}
+.btn-mini:active{transform:translateY(2px);box-shadow:none}
 .btn-mini.hidden{display:none}
 .board-wrap{width:min(94vw,520px);position:relative}
 .board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none;border-radius:4px}
 .coins-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.pocket-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:12;overflow:hidden}
 .coin{position:absolute;width:4.5%;height:4.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;filter:drop-shadow(0 1.5px 1.5px #0008);transition:transform .24s cubic-bezier(.4,0,.2,1),opacity .22s ease;will-change:left,top,transform,opacity}
 .coin img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%}
 .coin.pocketed{transform:translate(-50%,-50%) scale(.08);opacity:0}
@@ -78,7 +93,21 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 #striker:active{cursor:grabbing}
 #striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none;position:relative;z-index:2}
 
-/* --- AIMING GUIDE LINE (FOONY STYLE DOTTED TRAJECTORY + PULL RING) --- */
+/* --- HALF-PEELED BANANA FLOWER BURST FX ON POCKET --- */
+.banana-burst{position:absolute;width:72px;height:72px;transform:translate(-50%,-50%) scale(0.2) rotate(-25deg);pointer-events:none;animation:bananaBloom 1.05s cubic-bezier(.16,.88,.32,1.25) forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.85))}
+@keyframes bananaBloom{
+ 0%{transform:translate(-50%,-50%) scale(0.2) rotate(-30deg);opacity:0}
+ 28%{transform:translate(-50%,-58%) scale(1.22) rotate(8deg);opacity:1}
+ 68%{transform:translate(-50%,-64%) scale(1.05) rotate(-4deg);opacity:1}
+ 100%{transform:translate(-50%,-75%) scale(0.5) rotate(18deg);opacity:0}
+}
+.petal-spark{position:absolute;width:10px;height:18px;border-radius:50% 50% 50% 50% / 70% 70% 30% 30%;background:linear-gradient(180deg,#fff3a1,#f5b915);transform-origin:center bottom;animation:petalFly .85s ease-out forwards}
+@keyframes petalFly{
+ 0%{transform:translate(-50%,-50%) rotate(var(--ang)) translateY(0) scale(0.4);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--ang)) translateY(-44px) scale(1.1);opacity:0}
+}
+
+/* --- AIMING GUIDE LINE --- */
 #aimGuideSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0}
 #powerAura{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;will-change:width,height,opacity,box-shadow}
 #thunderRing{position:absolute;left:50%;top:80.5%;width:15%;height:15%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:4;will-change:opacity,transform}
@@ -95,40 +124,51 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
 .slider-wrap{width:min(88vw,460px);padding:9px 14px 12px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009;transition:opacity .2s}
 .slider-wrap.bot-turn{opacity:.65}
-.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#ffdf9c;font:700 11.5px Arial,sans-serif;letter-spacing:.6px}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#ffdf9c;font:800 11px 'Poppins',Arial,sans-serif;letter-spacing:.6px}
 #position{display:block;width:100%;height:28px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;outline:none}
 #position:disabled{cursor:not-allowed}
 #position::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55;box-shadow:inset 0 1px 3px #260900}
 #position::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55}
 #position::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
 #position::-moz-range-thumb{width:26px;height:26px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
-.note{width:min(90vw,480px);color:#f4d9b6;font:12.5px Arial,sans-serif;text-align:center;line-height:1.4;min-height:20px}
-.overlay{position:absolute;inset:0;background:rgba(20,4,1,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;color:#ffe4ae;text-align:center;padding:20px}
+.note{width:min(90vw,480px);color:#f4d9b6;font:700 12px 'Poppins',Arial,sans-serif;letter-spacing:.4px;text-align:center;line-height:1.4;min-height:20px}
+
+/* --- UNIQUE POP-UP OVERLAY (VICTORY & DEFEATED) --- */
+.overlay{position:absolute;inset:0;background:rgba(15,2,0,.88);backdrop-filter:blur(4px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:25;color:#ffe4ae;text-align:center;padding:18px}
 .overlay.show{display:flex}
-.overlay h2{font-size:24px;letter-spacing:1px;color:#ffd277;text-shadow:0 2px 10px #000}
-.overlay p{font-size:14px;color:#f7dec0}
-.btn-big{border:1.5px solid #e0ad62;border-radius:10px;padding:12px 24px;background:linear-gradient(180deg,#8c3d1e,#4a160b);color:#fff0cf;font:700 13px Arial,sans-serif;letter-spacing:.7px;box-shadow:0 5px 14px #0008;cursor:pointer}
+.result-card{width:min(88%,360px);padding:24px 18px;border-radius:24px;background:linear-gradient(165deg,#5a190d 0%,#220502 100%);border:2.5px solid #f0b85d;box-shadow:0 20px 50px #000f,0 8px 0 #140200,inset 0 2px 18px rgba(255,205,110,.22);display:flex;flex-direction:column;align-items:center;gap:12px;animation:resultPop .55s cubic-bezier(.18,.89,.32,1.28)}
+.result-card.defeat-mode{background:linear-gradient(165deg,#4a0d0d 0%,#180202 100%);border-color:#ff4d4d;box-shadow:0 20px 50px #000f,0 8px 0 #120000,0 0 35px rgba(255,45,45,.32),inset 0 2px 18px rgba(255,80,80,.22)}
+@keyframes resultPop{0%{transform:scale(.55) translateY(25px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.result-crest{font-size:44px;filter:drop-shadow(0 4px 10px #000c);animation:crestFloat 1.8s ease-in-out infinite alternate}
+@keyframes crestFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-5px) scale(1.07)}}
+.overlay h2{font-family:'Cinzel',serif;font-weight:900;font-size:30px;letter-spacing:2.5px;color:#ffd578;text-shadow:0 3px 0 #5c2705,0 6px 14px #000}
+.result-card.defeat-mode h2{background:linear-gradient(180deg,#ff9e9e 0%,#ff3b3b 55%,#9e0808 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px #000e)}
+.overlay p{font-size:13px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#f7dec0;line-height:1.5}
+.overlay p .bottom-defeat-bold{display:inline-block;font-size:19px;font-weight:900;letter-spacing:1.6px;color:#ffcf56;text-shadow:0 2px 0 #6e1404;padding:0 3px}
+.btn-big{border:2px solid #ffe08c;border-radius:14px;padding:13px 26px;background:linear-gradient(180deg,#cf5d26,#7a220d);color:#fff6de;font:900 13.5px 'Poppins',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 6px 0 #2e0802,0 10px 20px #000a;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;margin-top:4px}
+.btn-big:active{transform:translateY(5px);box-shadow:0 1px 0 #2e0802}
 </style></head>
 <body>
 
-<!-- 1. SPLASH POP-UP -->
+<!-- 1. 4-SECOND SPLASH POP-UP -->
 <div id="splashScreen">
  <div class="splash-card">
   <div class="splash-emblem">
    <img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="PRIDE CARROM Emblem">
   </div>
   <h1 class="splash-title">PRIDE CARROM</h1>
-  <div class="splash-sub">ROYAL BOARD EDITION</div>
+  <div class="splash-sub">ROYAL ARENA EDITION</div>
   <div class="splash-bar"><div class="splash-fill"></div></div>
+  <div class="splash-wait-text">WAIT <span class="bottom-giant">BOTTOM</span> GAME JUST LOADING...</div>
  </div>
 </div>
 
-<!-- 2. HOME LOBBY SCREEN -->
+<!-- 2. UNIQUE 3D HOME LOBBY SCREEN (100% ENGLISH) -->
 <section id="homeScreen" aria-label="PRIDE CARROM Home Lobby">
  <div class="home-header">
   <span class="home-badge">OFFICIAL GAME LOBBY</span>
   <h2 class="home-title">PRIDE CARROM</h2>
-  <p class="home-desc">মোড বেছে নিয়ে খেলা শুরু করো</p>
+  <p class="home-desc">SELECT YOUR BATTLE MODE</p>
  </div>
 
  <div class="menu-grid">
@@ -137,43 +177,43 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     <div class="menu-icon">🤖</div>
     <div class="menu-text">
      <h3>PLAY WITH BOT</h3>
-     <p>স্মার্ট AI বটের বিরুদ্ধে সিঙ্গেল প্লেয়ার ম্যাচ</p>
+     <p>CHALLENGE SMART AI IN SINGLE MATCH</p>
     </div>
    </div>
-   <span class="tag-live">PLAY NOW</span>
+   <span class="tag-3d tag-live">PLAY NOW</span>
   </button>
 
-  <button class="menu-btn locked" data-dev="Online Matchmaking" type="button">
+  <button class="menu-btn locked" data-dev="ONLINE MATCHMAKING" type="button">
    <div class="menu-left">
     <div class="menu-icon">🌐</div>
     <div class="menu-text">
-     <h3>ONLINE</h3>
-     <p>বিশ্বের অন্য প্লেয়ারদের সাথে লাইভ ম্যাচ</p>
+     <h3>ONLINE ARENA</h3>
+     <p>COMPETE LIVE WITH GLOBAL PLAYERS</p>
     </div>
    </div>
-   <span class="tag-dev">UNDER DEV</span>
+   <span class="tag-3d tag-dev">UNDER DEV</span>
   </button>
 
-  <button class="menu-btn locked" data-dev="Create Private Room" type="button">
+  <button class="menu-btn locked" data-dev="CREATE PRIVATE ROOM" type="button">
    <div class="menu-left">
     <div class="menu-icon">🔑</div>
     <div class="menu-text">
      <h3>CREATE ROOM</h3>
-     <p>রুম কোড তৈরি করে বন্ধুদের ইনভাইট করো</p>
+     <p>GENERATE CODE &amp; INVITE FRIENDS</p>
     </div>
    </div>
-   <span class="tag-dev">UNDER DEV</span>
+   <span class="tag-3d tag-dev">UNDER DEV</span>
   </button>
 
-  <button class="menu-btn locked" data-dev="Multiplayer Mode" type="button">
+  <button class="menu-btn locked" data-dev="MULTIPLAYER BATTLE" type="button">
    <div class="menu-left">
     <div class="menu-icon">👥</div>
     <div class="menu-text">
      <h3>MULTIPLAYER</h3>
-     <p>২ প্লেয়ার এবং ৪ প্লেয়ার টিম ব্যাটল</p>
+     <p>2-PLAYER &amp; 4-PLAYER TEAM CLASH</p>
     </div>
    </div>
-   <span class="tag-dev">UNDER DEV</span>
+   <span class="tag-3d tag-dev">UNDER DEV</span>
   </button>
  </div>
 
@@ -203,6 +243,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  <main class="board-wrap">
   <div class="board" id="board" aria-label="PRIDE CARROM">
    <div class="coins-layer" id="coinsLayer"></div>
+   <div class="pocket-fx-layer" id="pocketFxLayer"></div>
    <!-- Foony-style Dotted Trajectory & Pull Circle SVG -->
    <svg id="aimGuideSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
     <circle id="pullRing" cx="500" cy="805" r="35" fill="rgba(255, 195, 80, 0.10)" stroke="rgba(255, 215, 130, 0.65)" stroke-width="3" stroke-dasharray="10 8"/>
@@ -220,9 +261,12 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    <div id="aimArrow" aria-hidden="true"><div class="shaft"></div><div class="head"></div></div>
    <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
    <div class="overlay" id="winOverlay">
-    <h2 id="winTitle">YOU WIN!</h2>
-    <p id="winSub">অভিনন্দন! সব গুটি ও রানি কভার সম্পন্ন হয়েছে।</p>
-    <button class="btn-big" id="playAgainBtn" type="button">PLAY AGAIN ↻</button>
+    <div class="result-card" id="resultCard">
+     <div class="result-crest" id="resultCrest">👑</div>
+     <h2 id="winTitle">VICTORY!</h2>
+     <p id="winSub">ALL COINS &amp; QUEEN COVERED!</p>
+     <button class="btn-big" id="playAgainBtn" type="button">PLAY AGAIN ↻</button>
+    </div>
    </div>
   </div>
  </main>
@@ -233,7 +277,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   </div>
   <input id="position" type="range" min="22" max="78" step="0.05" value="50">
  </div>
- <div class="note" id="status">লোড হচ্ছে...</div>
+ <div class="note" id="status">READY TO STRIKE!</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
@@ -254,6 +298,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
  const board=document.getElementById('board');
  const coinsLayer=document.getElementById('coinsLayer');
+ const pocketFxLayer=document.getElementById('pocketFxLayer');
  const strikerEl=document.getElementById('striker');
  const slider=document.getElementById('position');
  const sliderWrap=document.getElementById('sliderWrap');
@@ -280,26 +325,29 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const whiteQueenEl=document.getElementById('whiteQueen');
  const blackQueenEl=document.getElementById('blackQueen');
  const winOverlay=document.getElementById('winOverlay');
+ const resultCard=document.getElementById('resultCard');
+ const resultCrest=document.getElementById('resultCrest');
  const winTitle=document.getElementById('winTitle');
  const winSub=document.getElementById('winSub');
  const playAgainBtn=document.getElementById('playAgainBtn');
 
+ // Exact 4-Second Splash Loading Screen
  setTimeout(()=>{
   splashScreen.classList.add('hide');
- },2150);
+ },4000);
 
  let toastTimer=null;
  document.querySelectorAll('.menu-btn.locked').forEach(btn=>{
   btn.addEventListener('click',()=>{
-   const name=btn.getAttribute('data-dev')||'This feature';
-   devToast.textContent='🚧 '+name+' বর্তমানে Under Development — শীঘ্রই আসছে!';
+   const name=btn.getAttribute('data-dev')||'THIS MODE';
+   devToast.textContent='🚧 '+name+' IS CURRENTLY UNDER DEVELOPMENT!';
    devToast.classList.add('show');
    clearTimeout(toastTimer);
    toastTimer=setTimeout(()=>devToast.classList.remove('show'),2600);
   });
  });
 
- // --- PURE HARDWOOD "THAK-THAK" KNOCK AUDIO ENGINE ---
+ // --- PURE HARDWOOD "THAK-THAK" KNOCK + DRAMATIC POCKET SCREAM AUDIO ENGINE ---
  let soundOn=true, audioCtx=null, lastHitTime=0;
  function ensureAudio(){
   if(!soundOn)return null;
@@ -376,27 +424,128 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   osc.start(now);osc.stop(now+0.022);
  }
 
- function playPocketKnock(){
+ // High-pitched Female Vocal Scream + Pocket Drop Knock
+ function playPocketScream(){
   const ctx=ensureAudio();
   if(!ctx)return;
   const now=ctx.currentTime;
-  const osc=ctx.createOscillator();
-  const g=ctx.createGain();
-  osc.type='sine';
-  osc.frequency.setValueAtTime(220,now);
-  osc.frequency.exponentialRampToValueAtTime(75,now+0.045);
-  g.gain.setValueAtTime(0.5,now);
-  g.gain.exponentialRampToValueAtTime(0.001,now+0.048);
-  osc.connect(g);g.connect(ctx.destination);
-  osc.start(now);osc.stop(now+0.05);
+
+  // 1. Wood pocket thud
+  const thud=ctx.createOscillator();
+  const thudG=ctx.createGain();
+  thud.type='sine';
+  thud.frequency.setValueAtTime(210,now);
+  thud.frequency.exponentialRampToValueAtTime(70,now+0.05);
+  thudG.gain.setValueAtTime(0.45,now);
+  thudG.gain.exponentialRampToValueAtTime(0.001,now+0.055);
+  thud.connect(thudG);thudG.connect(ctx.destination);
+  thud.start(now);thud.stop(now+0.06);
+
+  // 2. Synthesized High-Pitched Female Scream ("Aaaah!") with Formant Filter & Vibrato
+  const dur=0.58;
+  const voiceOsc=ctx.createOscillator();
+  const subOsc=ctx.createOscillator();
+  const vibrato=ctx.createOscillator();
+  const vibGain=ctx.createGain();
+  const formant1=ctx.createBiquadFilter();
+  const formant2=ctx.createBiquadFilter();
+  const masterGain=ctx.createGain();
+
+  voiceOsc.type='sawtooth';
+  subOsc.type='triangle';
+
+  // Pitch contour: sharp upward gasp into high scream, then trailing drop
+  voiceOsc.frequency.setValueAtTime(640,now);
+  voiceOsc.frequency.exponentialRampToValueAtTime(1180,now+0.11);
+  voiceOsc.frequency.setValueAtTime(1140,now+0.28);
+  voiceOsc.frequency.exponentialRampToValueAtTime(760,now+dur);
+
+  subOsc.frequency.setValueAtTime(1280,now);
+  subOsc.frequency.exponentialRampToValueAtTime(2360,now+0.11);
+  subOsc.frequency.exponentialRampToValueAtTime(1520,now+dur);
+
+  // Vocal cord vibrato
+  vibrato.type='sine';
+  vibrato.frequency.setValueAtTime(16,now);
+  vibGain.gain.setValueAtTime(28,now);
+  vibrato.connect(vibGain);
+  vibGain.connect(voiceOsc.frequency);
+
+  // Vocal "AAAH" formant filters
+  formant1.type='bandpass';
+  formant1.frequency.setValueAtTime(1050,now);
+  formant1.Q.setValueAtTime(4.2,now);
+
+  formant2.type='bandpass';
+  formant2.frequency.setValueAtTime(2450,now);
+  formant2.Q.setValueAtTime(5.0,now);
+
+  masterGain.gain.setValueAtTime(0.001,now);
+  masterGain.gain.linearRampToValueAtTime(0.42,now+0.04);
+  masterGain.gain.setValueAtTime(0.38,now+0.32);
+  masterGain.gain.exponentialRampToValueAtTime(0.001,now+dur);
+
+  voiceOsc.connect(formant1);
+  voiceOsc.connect(formant2);
+  subOsc.connect(formant2);
+  formant1.connect(masterGain);
+  formant2.connect(masterGain);
+  masterGain.connect(ctx.destination);
+
+  voiceOsc.start(now);
+  subOsc.start(now);
+  vibrato.start(now);
+  voiceOsc.stop(now+dur+0.02);
+  subOsc.stop(now+dur+0.02);
+  vibrato.stop(now+dur+0.02);
  }
 
- // Baselines & Limits
+ // Spawn Half-Peeled Banana Flower Burst at Pocket Coordinates
+ function spawnBananaFlowerEffect(px,py){
+  const xPct=(px/WORLD*100)+'%';
+  const yPct=(py/WORLD*100)+'%';
+
+  // Flower petals burst around pocket
+  const petalCount=8;
+  for(let i=0;i<petalCount;i++){
+   const petal=document.createElement('div');
+   petal.className='petal-spark';
+   petal.style.left=xPct;
+   petal.style.top=yPct;
+   petal.style.setProperty('--ang',(i*(360/petalCount))+'deg');
+   pocketFxLayer.appendChild(petal);
+   setTimeout(()=>petal.remove(),900);
+  }
+
+  // Half-peeled banana SVG popping out like a blooming flower
+  const wrap=document.createElement('div');
+  wrap.className='banana-burst';
+  wrap.style.left=xPct;
+  wrap.style.top=yPct;
+  wrap.innerHTML=`
+   <svg viewBox="0 0 120 120" width="100%" height="100%">
+    <!-- White inner fruit core -->
+    <path d="M54,18 C64,14 72,22 70,36 L66,62 L52,62 L49,35 C48,24 50,20 54,18 Z" fill="#fffbe0" stroke="#e6d38a" stroke-width="2"/>
+    <circle cx="59" cy="24" r="2" fill="#c9b063"/>
+    <!-- Left peeled skin petal -->
+    <path d="M51,54 C36,44 20,52 16,68 C28,63 40,64 50,72 Z" fill="#ffd426" stroke="#b88400" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Right peeled skin petal -->
+    <path d="M68,54 C84,42 102,50 105,67 C92,62 80,64 69,72 Z" fill="#ffdf40" stroke="#b88400" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Front curled peel petal -->
+    <path d="M50,60 C46,78 52,96 62,102 C69,92 71,76 68,60 Z" fill="#f5bc00" stroke="#9e6f00" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Bottom stem -->
+    <rect x="55" y="96" width="10" height="12" rx="3" fill="#6b4411"/>
+   </svg>
+  `;
+  pocketFxLayer.appendChild(wrap);
+  setTimeout(()=>wrap.remove(),1100);
+ }
+
+ // Baselines & Limits (All existing game physics & settings preserved)
  const BASE=80.5;
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
 
- // Inner Playable Walls
  const WALL_TOP=48, WALL_BOTTOM=934, WALL_LEFT=46, WALL_RIGHT=954;
 
  const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:902},{x:916,y:902}];
@@ -470,7 +619,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    const ang=i*Math.PI/6, dist=(i%2===0)?d*2:d*Math.sqrt(3);
    layout.push({x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,type:outerPattern[i]});
   }
-  // ZERO air float (frictionAir: 0) - Real wood board friction handled by applyRealWoodFriction()
   const coinOpt={restitution:.76,friction:.05,frictionStatic:.08,frictionAir:0,density:.0026};
   layout.forEach((item,idx)=>{
    const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
@@ -627,7 +775,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  function runBotTurn(){
   if(!isBotTurn()||shotActive||botThinking||gameOver)return;
   botThinking=true;
-  status.textContent='AI BOT চিন্তা করছে...';
+  status.textContent='AI BOT CALCULATING SHOT...';
   const plan=planBotShot(), startAlong=targetAlong, slideSteps=16;
   let step=0;
   const slideInterval=setInterval(()=>{
@@ -640,7 +788,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     placeStriker(plan.along);
     const t2=setTimeout(()=>{
      if(!isBotTurn()){botThinking=false;return;}
-     status.textContent='AI BOT নিশানা নিচ্ছে...';
+     status.textContent='AI BOT AIMING...';
      aimVector={x:plan.dirX,y:plan.dirY};
      let chargeStep=0;
      const chargeMax=14, targetPull=plan.power*MAX_PULL;
@@ -667,7 +815,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   botIntervals.push(slideInterval);
  }
 
- // Crisp Carrom Flick Impulse
  function fireStriker(dirX,dirY,power){
   const speed=4.2+Math.pow(power,1.25)*72;
   shotEvents={white:0,black:0,queen:false,foul:false};
@@ -687,7 +834,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     if(Math.hypot(p.x-pk.x,p.y-pk.y)<=COIN_DROP_RADIUS){
      c.pocketed=true;
      Matter.Composite.remove(engine.world,c.body);
-     playPocketKnock();
+     playPocketScream();
+     spawnBananaFlowerEffect(pk.x,pk.y);
      c.el.style.left=(pk.x/WORLD*100)+'%';
      c.el.style.top=(pk.y/WORLD*100)+'%';
      c.el.classList.add('pocketed');
@@ -707,7 +855,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
      strikerBody.collisionFilter.mask=0;
      Matter.Body.setVelocity(strikerBody,{x:0,y:0});
      Matter.Body.setPosition(strikerBody,{x:pk.x,y:pk.y});
-     playPocketKnock();
+     playPocketScream();
+     spawnBananaFlowerEffect(pk.x,pk.y);
      render();strikerEl.classList.add('pocketed');
      break;
     }
@@ -715,8 +864,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
  }
 
- // REAL COULOMB WOOD FRICTION (Eliminates Air-Hockey floating!)
- // Wood-on-wood friction applies constant deceleration + firm static grip at low speeds
  function applyRealWoodFriction(){
   const dampBody=(b,dragCoeff,dryFriction)=>{
    const vx=b.velocity.x, vy=b.velocity.y;
@@ -727,7 +874,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     Matter.Body.setAngularVelocity(b,0);
     return;
    }
-   // Combination of light viscous drag + constant dry wood sliding friction
    const newSpeed=Math.max(0,speed*dragCoeff - dryFriction);
    const ratio=newSpeed/speed;
    Matter.Body.setVelocity(b,{x:vx*ratio,y:vy*ratio});
@@ -747,15 +893,19 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  function checkWinner(){
   if(score.white>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
-   winTitle.textContent='YOU WIN!';
-   winSub.textContent='দারুণ খেলেছো! তুমি বটকে হারিয়ে দিয়েছো।';
+   resultCard.classList.remove('defeat-mode');
+   resultCrest.textContent='👑';
+   winTitle.textContent='VICTORY!';
+   winSub.innerHTML='CHAMPION! YOU DEFEATED THE AI BOT!';
    winOverlay.classList.add('show');
    return true;
   }
   if(score.black>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
-   winTitle.textContent='AI BOT WINS!';
-   winSub.textContent='বট সব গুটি শেষ করে জিতে গেছে — আবার চেষ্টা করো!';
+   resultCard.classList.add('defeat-mode');
+   resultCrest.textContent='💀';
+   winTitle.textContent='DEFEATED';
+   winSub.innerHTML='<span class="bottom-defeat-bold">BOTTOM</span> YOU LOSE THE GAME! TRY AGAIN';
    winOverlay.classList.add('show');
    return true;
   }
@@ -765,40 +915,40 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   shotActive=false;
   strikerBody.collisionFilter.mask=0;
   const team=currentTeam();
-  const actor=isBotTurn()?'AI BOT':'তুমি';
+  const actor=isBotTurn()?'AI BOT':'YOU';
   const myCount=shotEvents[team];
   let keepTurn=false, msg='';
   if(shotEvents.foul){
-   msg='FOUL! '+actor+' স্ট্রাইকার পকেটে ফেলেছে। ';
+   msg='FOUL! '+actor+' POCKETED THE STRIKER! ';
    if(queenState==='pending_'+team||shotEvents.queen){
-    queenState='board';returnCoinToCenter('queen');msg+='রানি বোর্ডে ফিরে গেছে। ';
+    queenState='board';returnCoinToCenter('queen');msg+='QUEEN RETURNED TO CENTER. ';
    }
    if(score[team]>0){
-    score[team]--;returnCoinToCenter(team);msg+='পেনাল্টি হিসেবে ১টি '+team.toUpperCase()+' গুটি ফেরত এলো।';
+    score[team]--;returnCoinToCenter(team);msg+='PENALTY: 1 '+team.toUpperCase()+' COIN RETURNED.';
    }
    keepTurn=false;
   }else{
    if(queenState==='pending_'+team){
     if(myCount>0){
      queenState='covered_'+team;keepTurn=true;
-     msg='দারুণ! '+actor+' রানি (QUEEN) কভার করেছে! আবার চাল।';
+     msg='AWESOME! '+actor+' COVERED THE QUEEN! BONUS TURN.';
     }else{
      queenState='board';returnCoinToCenter('queen');keepTurn=false;
-     msg='রানি কভার হয়নি — রানি আবার বোর্ডের মাঝখানে ফিরে গেছে।';
+     msg='QUEEN NOT COVERED — RETURNED TO CENTER.';
     }
    }else if(shotEvents.queen){
     if(myCount>0){
      queenState='covered_'+team;keepTurn=true;
-     msg='অসাধারণ! '+actor+' রানি ও নিজের গুটি একসাথে ফেলে রানি কভার করেছে!';
+     msg='INCREDIBLE! '+actor+' POCKETED & COVERED QUEEN!';
     }else{
      queenState='pending_'+team;keepTurn=true;
-     msg=actor+' রানি পকেটে ফেলেছে! কভার করার জন্য পরের শটে নিজের গুটি ফেলতে হবে।';
+     msg=actor+' POCKETED QUEEN! POCKET YOUR COIN TO COVER.';
     }
    }else if(myCount>0){
     keepTurn=true;
-    msg='চমৎকার শট! '+myCount+'টি '+team.toUpperCase()+' গুটি পকেটে পড়েছে — আবার চাল।';
+    msg='GREAT SHOT! '+myCount+' '+team.toUpperCase()+' COIN POCKETED — SHOOT AGAIN.';
    }else{
-    keepTurn=false;msg='কোনো গুটি পড়েনি — চাল বদল হচ্ছে।';
+    keepTurn=false;msg='NO COIN POCKETED — SWITCHING TURN.';
    }
   }
   updateHUD();
@@ -815,14 +965,14 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    if(isBotTurn()){
     runBotTurn();
    }else if(!keepTurn){
-    status.textContent='তোমার চাল — স্ট্রাইকার বসিয়ে শট নাও।';
+    status.textContent='YOUR TURN — POSITION STRIKER & FIRE!';
    }
   },strikerPocketed?1000:450);
  }
  function initPhysics(){
   if(physicsInitialized){startNewGame();return;}
   if(!window.Matter){
-   status.textContent='Physics library load হয়নি — ইন্টারনেট কানেকশন চেক করে পেজ রিফ্রেশ করো।';
+   status.textContent='PHYSICS ENGINE FAILED TO LOAD — CHECK CONNECTION.';
    return;
   }
   physicsInitialized=true;
@@ -831,7 +981,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   engine.gravity.x=0;engine.gravity.y=0;
 
   const t=14, bottomWall=59, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
-  // Solid wooden frame rebound (Restitution 0.74 - realistic wood cushion, not rubber trampoline)
   const railOpt={isStatic:true,label:'rail',restitution:.74,friction:.05,frictionStatic:.08};
   const rails=[
    Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),
@@ -843,7 +992,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    Bodies.rectangle(16,500,24,1000,railOpt),
    Bodies.rectangle(984,500,24,1000,railOpt)
   ];
-  // Heavier Acrylic Striker (~2.3x coin mass, zero air-float)
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
    label:'striker',restitution:.78,friction:.05,frictionStatic:.08,frictionAir:0,density:.0060
   });
@@ -886,12 +1034,14 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  function startNewGame(){
   clearTimeout(turnTimer);clearBotTimers();clearAim();
   gameOver=false;winOverlay.classList.remove('show');
+  resultCard.classList.remove('defeat-mode');
+  pocketFxLayer.innerHTML='';
   shotActive=false;aiming=false;strikerPocketed=false;
   score={white:0,black:0};queenState='board';
   turnOrder=['bottom','top'];
   turnIdx=0;side=turnOrder[0];
   createRack();updateHUD();syncSliderForSide();
-  status.textContent='সিঙ্গেল প্লেয়ার (VS BOT) — তোমার ব্রেক শট নাও!';
+  status.textContent='SINGLE PLAYER (VS BOT) — TAKE YOUR BREAK SHOT!';
  }
 
  // Lobby <-> Game Navigation
@@ -913,7 +1063,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   ensureAudio();
   botDiff=botDiff==='PRO'?'EASY':'PRO';
   diffBtn.textContent='BOT: '+botDiff;
-  status.textContent=botDiff==='PRO'?'বট এখন PRO লেভেলে নিখুঁত শট খেলবে!':'বট এখন EASY লেভেলে খেলবে।';
+  status.textContent=botDiff==='PRO'?'BOT DIFFICULTY: PRO LEVEL':'BOT DIFFICULTY: EASY LEVEL';
  });
  soundBtn.addEventListener('click',()=>{
   soundOn=!soundOn;
@@ -932,7 +1082,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
  }
 
- // Raycast Trajectory Helper
  function computeAimTrajectory(sx,sy,dx,dy,maxDist){
   let bestT=maxDist, hitCoin=false, hitWall=null;
   const minX=WALL_LEFT+STRIKER_R, maxX=WALL_RIGHT-STRIKER_R;
@@ -1032,7 +1181,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   pullLength=0;
   aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
   strikerEl.setPointerCapture(e.pointerId);
-  status.textContent='পিছনের দিকে টানো — ডটেড লাইন দেখে নিশানা ঠিক করে ছাড়ো!';
+  status.textContent='PULL BACK TO AIM — RELEASE TO STRIKE!';
  });
  strikerEl.addEventListener('pointermove',e=>{
   if(!aiming)return;
@@ -1049,7 +1198,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   if(len>9){
    const power=clamp(len/MAX_PULL,0,1);
    fireStriker(dx/(len||1),dy/(len||1),power);
-  }else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';
+  }else status.textContent='PULL BACK FURTHER TO RELEASE.';
  }
  strikerEl.addEventListener('pointerup',releaseShot);
  strikerEl.addEventListener('pointercancel',()=>{aiming=false;clearAim();});
