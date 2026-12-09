@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Full Carrom Game</title>
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Realistic Wood Physics & Thunder Aim</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%;}
@@ -28,19 +28,31 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .board-wrap{width:min(94vw,520px);position:relative}
 .board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none;border-radius:4px}
 .coins-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
-.coin{position:absolute;width:4.6%;height:4.6%;transform:translate(-50%,-50%) scale(1);border-radius:50%;filter:drop-shadow(0 2px 2px #0009);transition:transform .2s ease,opacity .2s ease;will-change:left,top,transform,opacity}
+.coin{position:absolute;width:4.6%;height:4.6%;transform:translate(-50%,-50%) scale(1);border-radius:50%;filter:drop-shadow(0 2px 2px #0008);transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .26s ease;will-change:left,top,transform,opacity}
 .coin img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%}
-.coin.pocketed{transform:translate(-50%,-50%) scale(.1);opacity:0}
+.coin.pocketed{transform:translate(-50%,-50%) scale(.12);opacity:0}
 
-#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;z-index:5;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 3px #000c);transition:transform .22s ease,opacity .22s ease;will-change:left,top,transform,opacity}
-#striker.pocketed{transform:translate(-50%,-50%) scale(.15);opacity:0;pointer-events:none}
+/* Striker & Under-Striker Thunder/Glow FX */
+#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;z-index:6;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 3px #000b);transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .26s ease;will-change:left,top,transform,opacity}
+#striker.pocketed{transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none}
 #striker:active{cursor:grabbing}
-#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none}
+#striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none;position:relative;z-index:2}
 
-#powerRing{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border:2px solid rgba(255,218,132,.9);border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;box-shadow:0 0 8px rgba(255,191,72,.45);will-change:width,height,opacity}
-#aimArrow{position:absolute;left:50%;top:80.5%;width:0;height:0;z-index:7;pointer-events:none;opacity:0;will-change:transform,width}
-#aimArrow:before{content:"";position:absolute;left:0;top:-2px;width:100%;height:4px;border-radius:5px;background:linear-gradient(90deg,#fff3c4,#ff9e32);box-shadow:0 0 5px #ffcf73}
-#aimArrow:after{content:"";position:absolute;right:-2px;top:-7px;border-left:13px solid #ffd078;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 3px #ffb13b)}
+/* Dynamic Under-Striker Energy & Thunder Aura */
+#powerAura{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;will-change:width,height,opacity,box-shadow}
+#thunderRing{position:absolute;left:50%;top:80.5%;width:15%;height:15%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:4;will-change:opacity,transform}
+#thunderRing svg{width:100%;height:100%;overflow:visible}
+.bolt-arc{fill:none;stroke:#9ce8ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #38c8ff) drop-shadow(0 0 8px #ffffff)}
+.bolt-arc-gold{fill:none;stroke:#ffe484;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffae2b)}
+@keyframes thunderSpin{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.96)}50%{transform:translate(-50%,-50%) rotate(180deg) scale(1.06)}100%{transform:translate(-50%,-50%) rotate(360deg) scale(.96)}}
+#thunderRing.active{animation:thunderSpin .55s linear infinite}
+
+/* Exact Center-Origin Aim Arrow */
+#aimArrow{position:absolute;left:50%;top:80.5%;width:0;height:4px;margin-top:-2px;transform-origin:0 50%;z-index:5;pointer-events:none;opacity:0;will-change:transform,width}
+#aimArrow .shaft{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(255,244,194,.15) 0%,rgba(255,222,125,.92) 35%,#ff9824 100%);box-shadow:0 0 6px rgba(255,190,70,.7)}
+#aimArrow .head{position:absolute;right:-3px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:12px solid #ffd57e;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;filter:drop-shadow(0 0 4px #ff9d24)}
+#aimArrow.max-power .shaft{background:linear-gradient(90deg,rgba(165,235,255,.2) 0%,#7ce0ff 40%,#ffffff 100%);box-shadow:0 0 10px #45d0ff,0 0 16px #9ce8ff}
+#aimArrow.max-power .head{border-left-color:#ffffff;filter:drop-shadow(0 0 6px #38c8ff)}
 
 /* Slider & Turn Info */
 .slider-wrap{width:min(88vw,460px);padding:9px 14px 12px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009}
@@ -82,8 +94,14 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 <main class="board-wrap">
  <div class="board" id="board" aria-label="PRIDE CARROM full game board">
   <div class="coins-layer" id="coinsLayer"></div>
-  <div id="powerRing" aria-hidden="true"></div>
-  <div id="aimArrow" aria-hidden="true"></div>
+  <div id="powerAura" aria-hidden="true"></div>
+  <div id="thunderRing" aria-hidden="true">
+   <svg viewBox="0 0 100 100">
+    <path class="bolt-arc" d="M50,6 L45,16 L54,20 L48,30 M94,50 L84,45 L80,54 L70,48 M50,94 L55,84 L46,80 L52,70 M6,50 L16,55 L20,46 L30,52"/>
+    <path class="bolt-arc-gold" d="M20,20 L28,24 L25,31 L34,34 M80,20 L76,28 L69,25 L66,34 M80,80 L72,76 L75,69 L66,66 M20,80 L24,72 L31,75 L34,66"/>
+   </svg>
+  </div>
+  <div id="aimArrow" aria-hidden="true"><div class="shaft"></div><div class="head"></div></div>
   <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
   <div class="overlay" id="winOverlay">
    <h2 id="winTitle">WHITE WINS!</h2>
@@ -119,7 +137,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const status=document.getElementById('status');
  const turnLabel=document.getElementById('turnLabel');
  const ruleHint=document.getElementById('ruleHint');
- const ring=document.getElementById('powerRing');
+ const aura=document.getElementById('powerAura');
+ const thunderRing=document.getElementById('thunderRing');
  const arrow=document.getElementById('aimArrow');
  const modeBtn=document.getElementById('modeBtn');
  const resetBtn=document.getElementById('resetBtn');
@@ -139,18 +158,19 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
 
- // Approved Corner Pockets
+ // Natural Pocket Hole Centers (Tighter drop radius so coins roll into the hole naturally, no magnet snap)
  const POCKETS=[
-  {x:86,y:86,name:'TOP-LEFT'},
-  {x:914,y:86,name:'TOP-RIGHT'},
-  {x:86,y:914,name:'BOTTOM-LEFT'},
-  {x:914,y:914,name:'BOTTOM-RIGHT'}
+  {x:84,y:84},
+  {x:916,y:84},
+  {x:84,y:916},
+  {x:916,y:916}
  ];
- const POCKET_RADIUS=36;
+ const COIN_DROP_RADIUS=21;
+ const STRIKER_DROP_RADIUS=19;
 
  const WORLD=1000, STRIKER_R=31, COIN_R=23;
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
- // In 2P: bottom (white) vs top (black). In 4P: bottom & top (white) vs left & right (black)
+
  let mode='2P';
  let turnOrder=['bottom','top'];
  let turnIdx=0;
@@ -160,9 +180,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  let aiming=false, aimStart=null, shotActive=false, strikerPocketed=false;
  let targetAlong=50, aimVector={x:0,y:-1}, pullLength=0, turnTimer=null;
 
- // Game State
  let score={white:0,black:0};
- let queenState='board'; // 'board' | 'pending_white' | 'pending_black' | 'covered_white' | 'covered_black'
+ let queenState='board';
  let shotEvents={white:0,black:0,queen:false,foul:false};
  let gameOver=false;
 
@@ -183,7 +202,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  }
 
  function createRack(){
-  // Clear old coins
   for(const c of coins){
    if(engine&&c.body)Matter.Composite.remove(engine.world,c.body);
    if(c.el)c.el.remove();
@@ -194,7 +212,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const cx=500, cy=500, d=COIN_R*2.04;
   const layout=[{x:cx,y:cy,type:'queen'}];
 
-  // Inner ring of 6 coins (alternating white & black)
   for(let i=0;i<6;i++){
    const ang=i*Math.PI/3;
    layout.push({
@@ -203,7 +220,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     type:i%2===0?'white':'black'
    });
   }
-  // Outer ring of 12 coins (corners white/black, midpoints alternating)
   const outerPattern=['white','black','black','white','white','black','black','white','white','black','black','white'];
   for(let i=0;i<12;i++){
    const ang=i*Math.PI/6;
@@ -215,7 +231,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    });
   }
 
-  const coinOpt={restitution:.82,friction:.08,frictionAir:.016,density:.0025};
+  // Polished wood slide physics (smooth glide, natural deceleration)
+  const coinOpt={restitution:.84,friction:.05,frictionAir:.034,density:.0026};
   layout.forEach((item,idx)=>{
    const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
    const el=document.createElement('div');
@@ -231,7 +248,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  }
 
  function returnCoinToCenter(type){
-  // Find a pocketed coin of that type and place it back near center (500,500) without overlap
   const target=coins.find(c=>c.type===type&&c.pocketed);
   if(!target)return false;
 
@@ -280,7 +296,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   if(strikerBody){
    const p=strikerBody.position, x=p.x/WORLD*100, y=p.y/WORLD*100;
    strikerEl.style.left=x+'%'; strikerEl.style.top=y+'%';
-   ring.style.left=x+'%'; ring.style.top=y+'%';
+   aura.style.left=x+'%'; aura.style.top=y+'%';
+   thunderRing.style.left=x+'%'; thunderRing.style.top=y+'%';
    arrow.style.left=x+'%'; arrow.style.top=y+'%';
   }
   for(const c of coins){
@@ -309,18 +326,22 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   placeStriker();
  }
 
+ // Natural drop into pocket without snapping or premature magnet pull
  function checkPockets(){
   if(!shotActive)return;
 
-  // 1. Check coins
   for(const c of coins){
    if(c.pocketed)continue;
    const p=c.body.position;
    for(const pk of POCKETS){
-    if(Math.hypot(p.x-pk.x,p.y-pk.y)<=POCKET_RADIUS){
+    if(Math.hypot(p.x-pk.x,p.y-pk.y)<=COIN_DROP_RADIUS){
      c.pocketed=true;
-     c.el.style.left=(pk.x/WORLD*100)+'%';
-     c.el.style.top=(pk.y/WORLD*100)+'%';
+     // Continue gliding slightly inward along current velocity as it drops down
+     const vx=c.body.velocity.x, vy=c.body.velocity.y;
+     const dropX=clamp(p.x+vx*1.4,pk.x-8,pk.x+8);
+     const dropY=clamp(p.y+vy*1.4,pk.y-8,pk.y+8);
+     c.el.style.left=(dropX/WORLD*100)+'%';
+     c.el.style.top=(dropY/WORLD*100)+'%';
      c.el.classList.add('pocketed');
      Matter.Composite.remove(engine.world,c.body);
 
@@ -333,15 +354,17 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    }
   }
 
-  // 2. Check striker
   if(!strikerPocketed&&strikerBody){
    const sp=strikerBody.position;
    for(const pk of POCKETS){
-    if(Math.hypot(sp.x-pk.x,sp.y-pk.y)<=POCKET_RADIUS){
+    if(Math.hypot(sp.x-pk.x,sp.y-pk.y)<=STRIKER_DROP_RADIUS){
      strikerPocketed=true;
      shotEvents.foul=true;
+     const vx=strikerBody.velocity.x, vy=strikerBody.velocity.y;
+     const dropX=clamp(sp.x+vx*1.3,pk.x-7,pk.x+7);
+     const dropY=clamp(sp.y+vy*1.3,pk.y-7,pk.y+7);
      Matter.Body.setVelocity(strikerBody,{x:0,y:0});
-     Matter.Body.setPosition(strikerBody,{x:pk.x,y:pk.y});
+     Matter.Body.setPosition(strikerBody,{x:dropX,y:dropY});
      render();
      strikerEl.classList.add('pocketed');
      break;
@@ -350,10 +373,23 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
  }
 
+ // Realistic wood surface braking curve so pieces glide smoothly and settle naturally
+ function applyWoodFriction(){
+  const dampBody=(b)=>{
+   const speed=Math.hypot(b.velocity.x,b.velocity.y);
+   if(speed>0&&speed<2.2){
+    const factor=speed<0.35?0.82:0.955;
+    Matter.Body.setVelocity(b,{x:b.velocity.x*factor,y:b.velocity.y*factor});
+   }
+  };
+  if(strikerBody&&!strikerPocketed)dampBody(strikerBody);
+  for(const c of coins)if(!c.pocketed)dampBody(c.body);
+ }
+
  function allStopped(){
-  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.12)return false;
+  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.14)return false;
   for(const c of coins){
-   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.12)return false;
+   if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.14)return false;
   }
   return true;
  }
@@ -383,7 +419,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   let keepTurn=false;
   let msg='';
 
-  // Handle Foul First
   if(shotEvents.foul){
    msg='FOUL! স্ট্রাইকার পকেটে পড়েছে। ';
    if(queenState==='pending_'+team||shotEvents.queen){
@@ -398,7 +433,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    }
    keepTurn=false;
   }else{
-   // Valid shot (no foul)
    if(queenState==='pending_'+team){
     if(myCount>0){
      queenState='covered_'+team;
@@ -443,7 +477,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    updateHUD();
    syncSliderForSide();
    if(!keepTurn)status.textContent=`${SIDE_NAMES[side]} (${currentTeam().toUpperCase()}) এর চাল — স্ট্রাইকার বসিয়ে শট নাও।`;
-  },strikerPocketed?1200:450);
+  },strikerPocketed?1100:450);
  }
 
  function initPhysics(){
@@ -465,8 +499,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    Bodies.rectangle(18,500,20,1000,railOpt),
    Bodies.rectangle(982,500,20,1000,railOpt)
   ];
+  // Striker with realistic wood surface glide
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
-   label:'striker',restitution:.55,friction:.14,frictionAir:.017,density:.0045
+   label:'striker',restitution:.62,friction:.08,frictionAir:.031,density:.0048
   });
   Composite.add(engine.world,[...rails,strikerBody]);
 
@@ -474,6 +509,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
   const tick=()=>{
    Engine.update(engine,1000/120);
+   applyWoodFriction();
    checkPockets();
    render();
    if(shotActive&&allStopped()){
@@ -524,37 +560,78 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const r=board.getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
  }
+
+ // Dynamic Power FX: Subtle golden light at low power -> Electric Thunder Ring at high/full power
  function updateAim(){
-  const power=clamp(pullLength/230,0,1),angle=Math.atan2(aimVector.y,aimVector.x);
-  ring.style.width=(6.2+power*15)+'%';ring.style.height=(6.2+power*15)+'%';
-  ring.style.opacity=String(.25+power*.65);
-  arrow.style.width=(8+power*24)+'%';arrow.style.transform='rotate('+angle+'rad)';arrow.style.opacity='1';
+  const power=clamp(pullLength/230,0,1);
+  const angle=Math.atan2(aimVector.y,aimVector.x);
+
+  // Center-origin aim arrow
+  arrow.style.width=(6+power*25)+'%';
+  arrow.style.transform='rotate('+angle+'rad)';
+  arrow.style.opacity=power>0.03?'1':'0';
+  arrow.classList.toggle('max-power',power>=0.78);
+
+  // Under-striker light aura
+  const size=6.2+power*13;
+  aura.style.width=size+'%';
+  aura.style.height=size+'%';
+  aura.style.opacity=String(clamp(0.18+power*0.75,0,0.95));
+
+  if(power<0.45){
+   // Low power: soft warm golden glow
+   aura.style.background='radial-gradient(circle, rgba(255,232,150,.75) 25%, rgba(255,175,60,.28) 65%, transparent 75%)';
+   aura.style.boxShadow='0 0 10px rgba(255,195,80,.45)';
+   thunderRing.style.opacity='0';
+   thunderRing.classList.remove('active');
+  }else if(power<0.78){
+   // Medium power: stronger amber-cyan energy glow
+   aura.style.background='radial-gradient(circle, rgba(255,245,190,.85) 20%, rgba(110,215,255,.42) 60%, transparent 75%)';
+   aura.style.boxShadow='0 0 16px rgba(100,210,255,.65), 0 0 24px rgba(255,190,70,.5)';
+   thunderRing.style.opacity=String((power-0.45)*1.4);
+   thunderRing.classList.add('active');
+  }else{
+   // High / Full power: full electric thunder surge beneath striker
+   aura.style.background='radial-gradient(circle, rgba(255,255,255,.95) 20%, rgba(65,205,255,.65) 55%, rgba(255,200,70,.3) 72%, transparent 80%)';
+   aura.style.boxShadow='0 0 22px #45d0ff, 0 0 36px rgba(135,230,255,.85)';
+   thunderRing.style.opacity='1';
+   thunderRing.classList.add('active');
+  }
  }
- function clearAim(){ring.style.opacity='0';arrow.style.opacity='0';}
+
+ function clearAim(){
+  aura.style.opacity='0';
+  thunderRing.style.opacity='0';
+  thunderRing.classList.remove('active');
+  arrow.style.opacity='0';
+  arrow.classList.remove('max-power');
+ }
 
  strikerEl.addEventListener('pointerdown',e=>{
   if(!strikerBody||shotActive||strikerPocketed||gameOver)return;
   e.preventDefault();aiming=true;aimStart=point(e);pullLength=0;
   aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
   strikerEl.setPointerCapture(e.pointerId);
-  status.textContent='পিছনের দিকে টানো — অ্যারো শটের দিক এবং রিং পাওয়ার দেখাবে।';
+  status.textContent='পিছনের দিকে টানো — কম পাওয়ারে হালকা আলো, ফুল পাওয়ারে থান্ডার চার্জ হবে!';
  });
  strikerEl.addEventListener('pointermove',e=>{
   if(!aiming)return;
   const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
   pullLength=Math.min(len,230);aimVector={x:dx/(len||1),y:dy/(len||1)};
-  updateAim();status.textContent='POWER '+Math.round(clamp(pullLength/230,0,1)*100)+'%';
+  updateAim();
+  const pct=Math.round(clamp(pullLength/230,0,1)*100);
+  status.textContent=pct>=80?`⚡ THUNDER POWER ${pct}%`:`POWER ${pct}%`;
  });
  function releaseShot(e){
   if(!aiming||!strikerBody)return;
   const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
   aiming=false;clearAim();
   if(len>7){
-   const power=clamp(len/230,0,1),speed=1.2+Math.pow(power,1.35)*36;
+   const power=clamp(len/230,0,1),speed=1.6+Math.pow(power,1.32)*42;
    shotEvents={white:0,black:0,queen:false,foul:false};
    Matter.Body.setVelocity(strikerBody,{x:dx/(len||1)*speed,y:dy/(len||1)*speed});
    shotActive=true;
-   status.textContent='SHOT IN MOTION — POWER '+Math.round(power*100)+'%';
+   status.textContent='';
   }else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';
  }
  strikerEl.addEventListener('pointerup',releaseShot);
