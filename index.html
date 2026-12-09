@@ -3,10 +3,55 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#2b0905"><title>PRIDE CARROM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:10px;overflow-x:hidden;font-family:Arial,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:10px;overflow-x:hidden;font-family:'Poppins',Arial,sans-serif;color:#fff0cf}
+
+/* --- SPLASH POPUP SCREEN --- */
+#splashScreen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,rgba(120,26,12,.96),rgba(32,6,2,.99) 70%,#0f0200);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .55s ease,visibility .55s ease}
+#splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-card{width:min(90vw,410px);padding:34px 24px 28px;border-radius:22px;background:linear-gradient(180deg,#591f12,#260904);border:2px solid #e2ad5c;box-shadow:0 24px 60px #000d,inset 0 0 25px rgba(255,200,105,.14);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;animation:popIn .65s cubic-bezier(.18,.89,.32,1.28)}
+@keyframes popIn{0%{transform:scale(.75);opacity:0}100%{transform:scale(1);opacity:1}}
+.splash-emblem{width:86px;height:86px;border-radius:50%;padding:6px;background:radial-gradient(circle,#ffe49e,#b9762c);box-shadow:0 8px 22px #000b;display:flex;align-items:center;justify-content:center}
+.splash-emblem img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.splash-title{font-family:'Cinzel',serif;font-weight:900;font-size:31px;letter-spacing:2.5px;line-height:1.15;background:linear-gradient(180deg,#fff6d6 0%,#ffd074 52%,#c87d28 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px #000c)}
+.splash-sub{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#f5d5a3;opacity:.88}
+.splash-bar{width:72%;height:4px;background:#240702;border-radius:99px;overflow:hidden;border:1px solid #9e652a;margin-top:4px}
+.splash-fill{height:100%;width:0%;background:linear-gradient(90deg,#e0993e,#ffe49c);animation:loadBar 2.1s ease forwards}
+@keyframes loadBar{0%{width:0%}100%{width:100%}}
+
+/* --- HOME LOBBY SCREEN --- */
+#homeScreen{width:min(94vw,460px);display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(78,26,16,.94),rgba(34,9,4,.97));border:1.5px solid #c58642;box-shadow:0 22px 50px #000c;text-align:center;transition:opacity .35s ease}
+#homeScreen.hidden{display:none}
+.home-header{display:flex;flex-direction:column;align-items:center;gap:6px}
+.home-badge{font-size:10px;font-weight:700;letter-spacing:1.8px;padding:4px 12px;border-radius:99px;background:rgba(255,208,116,.14);border:1px solid #d4964c;color:#ffd98e}
+.home-title{font-family:'Cinzel',serif;font-weight:900;font-size:28px;letter-spacing:2px;background:linear-gradient(180deg,#fff5d1,#ffc966 55%,#c57b27);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px #000a)}
+.home-desc{font-size:12px;color:#ebd0ab;opacity:.85}
+
+.menu-grid{width:100%;display:flex;flex-direction:column;gap:11px;margin-top:4px}
+.menu-btn{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #b57738;background:linear-gradient(180deg,#642414,#370e06);color:#fff0cf;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;box-shadow:0 6px 16px #0008;transition:transform .16s ease,filter .16s ease}
+.menu-btn:active{transform:scale(.98)}
+.menu-btn.primary{border:2px solid #ffd078;background:linear-gradient(180deg,#a64922,#581a0b);box-shadow:0 8px 22px rgba(255,176,62,.24),0 6px 16px #0009}
+.menu-btn.primary:hover{filter:brightness(1.08)}
+.menu-btn.locked{opacity:.78;background:linear-gradient(180deg,#48190f,#270904);border-color:#7d5127}
+.menu-left{display:flex;align-items:center;gap:12px;text-align:left}
+.menu-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,212,126,.12);border:1px solid rgba(255,205,115,.35);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.menu-text h3{font-size:14.5px;font-weight:700;letter-spacing:.6px;color:#ffe4ad}
+.menu-text p{font-size:11px;color:#e4c399;margin-top:2px}
+.tag-live{font-size:10px;font-weight:700;padding:4px 9px;border-radius:99px;background:#1f7a3d;border:1px solid #6ee798;color:#eafff1;letter-spacing:.6px;white-space:nowrap}
+.tag-dev{font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(255,180,65,.14);border:1px solid #b67b38;color:#f5c882;letter-spacing:.5px;white-space:nowrap}
+
+#devToast{min-height:22px;font-size:12px;color:#ffd484;font-weight:600;opacity:0;transition:opacity .25s ease}
+#devToast.show{opacity:1}
+
+/* --- GAME VIEW CONTAINER --- */
+#gameScreen{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#gameScreen.hidden{display:none}
+
 .hud{width:min(94vw,520px);display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 9px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:12px;box-shadow:0 6px 16px #0008;color:#fff0cf}
 .score-box{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 7px;border-radius:8px;border:1px solid transparent;transition:all .2s ease}
 .score-box.active{background:rgba(255,204,102,.16);border-color:#f0b85d;box-shadow:0 0 10px rgba(255,190,85,.25)}
@@ -61,51 +106,125 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .btn-big{border:1.5px solid #e0ad62;border-radius:10px;padding:12px 24px;background:linear-gradient(180deg,#8c3d1e,#4a160b);color:#fff0cf;font:700 13px Arial,sans-serif;letter-spacing:.7px;box-shadow:0 5px 14px #0008;cursor:pointer}
 </style></head>
 <body>
-<div class="hud">
- <div class="score-box active" id="whiteBox">
-  <span class="coin-dot dot-white"></span>
-  <span><span id="whiteName">YOU</span>: <strong id="whiteScore">0</strong>/9</span>
-  <span class="queen-badge" id="whiteQueen" title="Queen Status"></span>
- </div>
- <div class="hud-controls">
-  <button class="btn-mini" id="modeBtn" type="button">MODE: VS BOT</button>
-  <button class="btn-mini" id="diffBtn" type="button">BOT: PRO</button>
-  <button class="btn-mini" id="soundBtn" type="button">SOUND: ON</button>
-  <button class="btn-mini" id="resetBtn" type="button">NEW</button>
- </div>
- <div class="score-box" id="blackBox">
-  <span class="coin-dot dot-black"></span>
-  <span><span id="blackName">BOT</span>: <strong id="blackScore">0</strong>/9</span>
-  <span class="queen-badge" id="blackQueen" title="Queen Status"></span>
+
+<!-- 1. SPLASH POP-UP -->
+<div id="splashScreen">
+ <div class="splash-card">
+  <div class="splash-emblem">
+   <img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="PRIDE CARROM Emblem">
+  </div>
+  <h1 class="splash-title">PRIDE CARROM</h1>
+  <div class="splash-sub">ROYAL BOARD EDITION</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
  </div>
 </div>
-<main class="board-wrap">
- <div class="board" id="board" aria-label="PRIDE CARROM">
-  <div class="coins-layer" id="coinsLayer"></div>
-  <div id="powerAura" aria-hidden="true"></div>
-  <div id="thunderRing" aria-hidden="true">
-   <svg viewBox="0 0 100 100">
-    <path class="bolt-arc" d="M50,6 L45,16 L54,20 L48,30 M94,50 L84,45 L80,54 L70,48 M50,94 L55,84 L46,80 L52,70 M6,50 L16,55 L20,46 L30,52"/>
-    <path class="bolt-arc-gold" d="M20,20 L28,24 L25,31 L34,34 M80,20 L76,28 L69,25 L66,34 M80,80 L72,76 L75,69 L66,66 M20,80 L24,72 L31,75 L34,66"/>
-   </svg>
+
+<!-- 2. HOME LOBBY SCREEN -->
+<section id="homeScreen" aria-label="PRIDE CARROM Home Lobby">
+ <div class="home-header">
+  <span class="home-badge">OFFICIAL GAME LOBBY</span>
+  <h2 class="home-title">PRIDE CARROM</h2>
+  <p class="home-desc">মোড বেছে নিয়ে খেলা শুরু করো</p>
+ </div>
+
+ <div class="menu-grid">
+  <button class="menu-btn primary" id="btnPlayBot" type="button">
+   <div class="menu-left">
+    <div class="menu-icon">🤖</div>
+    <div class="menu-text">
+     <h3>PLAY WITH BOT</h3>
+     <p>স্মার্ট AI বটের বিরুদ্ধে সিঙ্গেল প্লেয়ার ম্যাচ</p>
+    </div>
+   </div>
+   <span class="tag-live">PLAY NOW</span>
+  </button>
+
+  <button class="menu-btn locked" data-dev="Online Matchmaking" type="button">
+   <div class="menu-left">
+    <div class="menu-icon">🌐</div>
+    <div class="menu-text">
+     <h3>ONLINE</h3>
+     <p>বিশ্বের অন্য প্লেয়ারদের সাথে লাইভ ম্যাচ</p>
+    </div>
+   </div>
+   <span class="tag-dev">UNDER DEV</span>
+  </button>
+
+  <button class="menu-btn locked" data-dev="Create Private Room" type="button">
+   <div class="menu-left">
+    <div class="menu-icon">🔑</div>
+    <div class="menu-text">
+     <h3>CREATE ROOM</h3>
+     <p>রুম কোড তৈরি করে বন্ধুদের ইনভাইট করো</p>
+    </div>
+   </div>
+   <span class="tag-dev">UNDER DEV</span>
+  </button>
+
+  <button class="menu-btn locked" data-dev="Multiplayer Mode" type="button">
+   <div class="menu-left">
+    <div class="menu-icon">👥</div>
+    <div class="menu-text">
+     <h3>MULTIPLAYER</h3>
+     <p>২ প্লেয়ার এবং ৪ প্লেয়ার টিম ব্যাটল</p>
+    </div>
+   </div>
+   <span class="tag-dev">UNDER DEV</span>
+  </button>
+ </div>
+
+ <div id="devToast"></div>
+</section>
+
+<!-- 3. FULL CARROM GAME SCREEN -->
+<div id="gameScreen" class="hidden">
+ <div class="hud">
+  <div class="score-box active" id="whiteBox">
+   <span class="coin-dot dot-white"></span>
+   <span><span id="whiteName">YOU</span>: <strong id="whiteScore">0</strong>/9</span>
+   <span class="queen-badge" id="whiteQueen" title="Queen Status"></span>
   </div>
-  <div id="aimArrow" aria-hidden="true"><div class="shaft"></div><div class="head"></div></div>
-  <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
-  <div class="overlay" id="winOverlay">
-   <h2 id="winTitle">YOU WIN!</h2>
-   <p id="winSub">অভিনন্দন! সব গুটি ও রানি কভার সম্পন্ন হয়েছে।</p>
-   <button class="btn-big" id="playAgainBtn" type="button">PLAY AGAIN ↻</button>
+  <div class="hud-controls">
+   <button class="btn-mini" id="homeBtn" type="button">HOME</button>
+   <button class="btn-mini" id="diffBtn" type="button">BOT: PRO</button>
+   <button class="btn-mini" id="soundBtn" type="button">SOUND: ON</button>
+   <button class="btn-mini" id="resetBtn" type="button">NEW</button>
+  </div>
+  <div class="score-box" id="blackBox">
+   <span class="coin-dot dot-black"></span>
+   <span><span id="blackName">BOT</span>: <strong id="blackScore">0</strong>/9</span>
+   <span class="queen-badge" id="blackQueen" title="Queen Status"></span>
   </div>
  </div>
-</main>
-<div class="slider-wrap" id="sliderWrap">
- <div class="slider-header">
-  <span id="turnLabel">TURN: YOU (WHITE)</span>
-  <span id="ruleHint">TARGET: WHITE / QUEEN</span>
+ <main class="board-wrap">
+  <div class="board" id="board" aria-label="PRIDE CARROM">
+   <div class="coins-layer" id="coinsLayer"></div>
+   <div id="powerAura" aria-hidden="true"></div>
+   <div id="thunderRing" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+     <path class="bolt-arc" d="M50,6 L45,16 L54,20 L48,30 M94,50 L84,45 L80,54 L70,48 M50,94 L55,84 L46,80 L52,70 M6,50 L16,55 L20,46 L30,52"/>
+     <path class="bolt-arc-gold" d="M20,20 L28,24 L25,31 L34,34 M80,20 L76,28 L69,25 L66,34 M80,80 L72,76 L75,69 L66,66 M20,80 L24,72 L31,75 L34,66"/>
+    </svg>
+   </div>
+   <div id="aimArrow" aria-hidden="true"><div class="shaft"></div><div class="head"></div></div>
+   <div id="striker"><img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png" alt="Blue carrom striker"></div>
+   <div class="overlay" id="winOverlay">
+    <h2 id="winTitle">YOU WIN!</h2>
+    <p id="winSub">অভিনন্দন! সব গুটি ও রানি কভার সম্পন্ন হয়েছে।</p>
+    <button class="btn-big" id="playAgainBtn" type="button">PLAY AGAIN ↻</button>
+   </div>
+  </div>
+ </main>
+ <div class="slider-wrap" id="sliderWrap">
+  <div class="slider-header">
+   <span id="turnLabel">TURN: YOU (WHITE)</span>
+   <span id="ruleHint">TARGET: WHITE / QUEEN</span>
+  </div>
+  <input id="position" type="range" min="22" max="78" step="0.05" value="50">
  </div>
- <input id="position" type="range" min="22" max="78" step="0.05" value="50">
+ <div class="note" id="status">লোড হচ্ছে...</div>
 </div>
-<div class="note" id="status">লোড হচ্ছে...</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 (()=>{
@@ -114,6 +233,14 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   black:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png',
   queen:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-queen-red.png'
  };
+
+ const splashScreen=document.getElementById('splashScreen');
+ const homeScreen=document.getElementById('homeScreen');
+ const gameScreen=document.getElementById('gameScreen');
+ const btnPlayBot=document.getElementById('btnPlayBot');
+ const homeBtn=document.getElementById('homeBtn');
+ const devToast=document.getElementById('devToast');
+
  const board=document.getElementById('board');
  const coinsLayer=document.getElementById('coinsLayer');
  const strikerEl=document.getElementById('striker');
@@ -125,7 +252,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const aura=document.getElementById('powerAura');
  const thunderRing=document.getElementById('thunderRing');
  const arrow=document.getElementById('aimArrow');
- const modeBtn=document.getElementById('modeBtn');
  const diffBtn=document.getElementById('diffBtn');
  const soundBtn=document.getElementById('soundBtn');
  const resetBtn=document.getElementById('resetBtn');
@@ -142,9 +268,24 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const winSub=document.getElementById('winSub');
  const playAgainBtn=document.getElementById('playAgainBtn');
 
- window.onerror=(msg)=>{if(status)status.textContent='Error: '+msg;};
+ // Splash Auto-Dismiss into Home Lobby
+ setTimeout(()=>{
+  splashScreen.classList.add('hide');
+ },2150);
 
- // --- PURE HARDWOOD "THAK-THAK" KNOCK AUDIO ENGINE (No slide noise, no chime) ---
+ // Under-development menu items feedback
+ let toastTimer=null;
+ document.querySelectorAll('.menu-btn.locked').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const name=btn.getAttribute('data-dev')||'This feature';
+   devToast.textContent='🚧 '+name+' বর্তমানে Under Development — শীঘ্রই আসছে!';
+   devToast.classList.add('show');
+   clearTimeout(toastTimer);
+   toastTimer=setTimeout(()=>devToast.classList.remove('show'),2600);
+  });
+ });
+
+ // --- PURE HARDWOOD "THAK-THAK" KNOCK AUDIO ENGINE ---
  let soundOn=true, audioCtx=null, lastHitTime=0;
  function ensureAudio(){
   if(!soundOn)return null;
@@ -158,7 +299,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }catch(e){return null;}
  }
 
- // Solid hardwood block knock ("THAK!") for piece-to-piece hits
  function playWoodKnock(intensity=0.6){
   const ctx=ensureAudio();
   if(!ctx)return;
@@ -169,7 +309,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   const vol=Math.min(0.95,Math.max(0.12,intensity));
   const j=0.95+Math.random()*0.10;
 
-  // Primary hardwood resonance pitch drop (460Hz -> 135Hz in 22ms = crisp "THAK")
   const osc1=ctx.createOscillator();
   const g1=ctx.createGain();
   osc1.type='sine';
@@ -180,7 +319,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   osc1.connect(g1);g1.connect(ctx.destination);
   osc1.start(now);osc1.stop(now+0.028);
 
-  // Secondary wood overtone (920Hz -> 290Hz in 14ms = solid impact attack)
   const osc2=ctx.createOscillator();
   const g2=ctx.createGain();
   osc2.type='triangle';
@@ -192,7 +330,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   osc2.start(now);osc2.stop(now+0.018);
  }
 
- // Deeper heavy wooden border thud ("THUD!") when hitting board wall
  function playWallKnock(intensity=0.6){
   const ctx=ensureAudio();
   if(!ctx)return;
@@ -210,7 +347,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   osc.start(now);osc.stop(now+0.038);
  }
 
- // Crisp finger-flick wood tap on striker launch
  function playFlickTap(power=0.5){
   const ctx=ensureAudio();
   if(!ctx)return;
@@ -226,7 +362,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   osc.start(now);osc.stop(now+0.022);
  }
 
- // Hollow wooden pocket drop knock
  function playPocketKnock(){
   const ctx=ensureAudio();
   if(!ctx)return;
@@ -247,21 +382,19 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
 
- // Bottom pockets aligned with slightly raised bottom wall
  const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:902},{x:916,y:902}];
  const COIN_DROP_RADIUS=24, STRIKER_DROP_RADIUS=21;
  const WORLD=1000, STRIKER_R=31, COIN_R=22.5;
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
- const MODES=['VS BOT','2P','4P'];
 
  let mode='VS BOT', botDiff='PRO', turnOrder=['bottom','top'], turnIdx=0, side='bottom';
- let engine=null, strikerBody=null, coins=[];
+ let engine=null, strikerBody=null, coins=[], physicsInitialized=false;
  let aiming=false, aimStart=null, shotActive=false, strikerPocketed=false, botThinking=false;
  let targetAlong=50, aimVector={x:0,y:-1}, pullLength=0, turnTimer=null, botTimers=[], botIntervals=[];
  let score={white:0,black:0}, queenState='board', shotEvents={white:0,black:0,queen:false,foul:false}, gameOver=false;
 
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const currentTeam=()=>(mode==='4P'?(side==='bottom'||side==='top'?'white':'black'):(side==='bottom'?'white':'black'));
+ const currentTeam=()=>(side==='bottom'?'white':'black');
  const isBotTurn=()=>mode==='VS BOT'&&side==='top'&&!gameOver;
 
  function clearBotTimers(){
@@ -350,8 +483,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   return true;
  }
  function updateHUD(){
-  whiteNameEl.textContent=mode==='VS BOT'?'YOU':'WHITE';
-  blackNameEl.textContent=mode==='VS BOT'?'BOT':'BLACK';
+  whiteNameEl.textContent='YOU';
+  blackNameEl.textContent='BOT';
   whiteScoreEl.textContent=String(score.white);
   blackScoreEl.textContent=String(score.black);
   const team=currentTeam();
@@ -368,8 +501,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   sliderWrap.classList.toggle('bot-turn',botNow);
   strikerEl.classList.toggle('bot-lock',botNow);
   if(botNow)turnLabel.textContent='TURN: AI BOT (BLACK)';
-  else if(mode==='VS BOT')turnLabel.textContent='TURN: YOU (WHITE)';
-  else turnLabel.textContent='TURN: '+SIDE_NAMES[side]+' ('+team.toUpperCase()+')';
+  else turnLabel.textContent='TURN: YOU (WHITE)';
   if(queenState==='pending_'+team)ruleHint.textContent='COVER QUEEN NOW!';
   else if(queenState==='board')ruleHint.textContent='TARGET: '+team.toUpperCase()+' / QUEEN';
   else ruleHint.textContent='TARGET: '+team.toUpperCase();
@@ -517,7 +649,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   botIntervals.push(slideInterval);
  }
 
- // High-power striker launch: full power rebounds 3-4 times across the full board
  function fireStriker(dirX,dirY,power){
   const speed=3.0+Math.pow(power,1.18)*74;
   shotEvents={white:0,black:0,queen:false,foul:false};
@@ -587,15 +718,15 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  function checkWinner(){
   if(score.white>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
-   winTitle.textContent=mode==='VS BOT'?'YOU WIN!':'WHITE WINS!';
-   winSub.textContent=mode==='VS BOT'?'দারুণ খেলেছো! তুমি বটকে হারিয়ে দিয়েছো।':'সাদা পক্ষ সব গুটি এবং রানি কভার সম্পন্ন করেছে!';
+   winTitle.textContent='YOU WIN!';
+   winSub.textContent='দারুণ খেলেছো! তুমি বটকে হারিয়ে দিয়েছো।';
    winOverlay.classList.add('show');
    return true;
   }
   if(score.black>=9&&(queenState==='covered_white'||queenState==='covered_black')){
    gameOver=true;
-   winTitle.textContent=mode==='VS BOT'?'AI BOT WINS!':'BLACK WINS!';
-   winSub.textContent=mode==='VS BOT'?'বট সব গুটি শেষ করে জিতে গেছে — আবার চেষ্টা করো!':'কালো পক্ষ সব গুটি এবং রানি কভার সম্পন্ন করেছে!';
+   winTitle.textContent='AI BOT WINS!';
+   winSub.textContent='বট সব গুটি শেষ করে জিতে গেছে — আবার চেষ্টা করো!';
    winOverlay.classList.add('show');
    return true;
   }
@@ -605,7 +736,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   shotActive=false;
   strikerBody.collisionFilter.mask=0;
   const team=currentTeam();
-  const actor=isBotTurn()?'AI BOT':(mode==='VS BOT'?'তুমি':SIDE_NAMES[side]);
+  const actor=isBotTurn()?'AI BOT':'তুমি';
   const myCount=shotEvents[team];
   let keepTurn=false, msg='';
   if(shotEvents.foul){
@@ -655,20 +786,21 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    if(isBotTurn()){
     runBotTurn();
    }else if(!keepTurn){
-    status.textContent=mode==='VS BOT'?'তোমার চাল — স্ট্রাইকার বসিয়ে শট নাও।':SIDE_NAMES[side]+' ('+currentTeam().toUpperCase()+') এর চাল।';
+    status.textContent='তোমার চাল — স্ট্রাইকার বসিয়ে শট নাও।';
    }
   },strikerPocketed?1000:450);
  }
  function initPhysics(){
+  if(physicsInitialized){startNewGame();return;}
   if(!window.Matter){
    status.textContent='Physics library load হয়নি — ইন্টারনেট কানেকশন চেক করে পেজ রিফ্রেশ করো।';
    return;
   }
+  physicsInitialized=true;
   const {Engine,Bodies,Composite,Events}=Matter;
   engine=Engine.create({enableSleeping:false,positionIterations:12,velocityIterations:10});
   engine.gravity.x=0;engine.gravity.y=0;
 
-  // Bottom wall slightly increased (bottomWall=59) so bottom hits rebound cleanly inside wood frame
   const t=14, bottomWall=59, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
   const railOpt={isStatic:true,label:'rail',restitution:.89,friction:.04,frictionStatic:.08};
   const rails=[
@@ -681,7 +813,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
    Bodies.rectangle(16,500,24,1000,railOpt),
    Bodies.rectangle(984,500,24,1000,railOpt)
   ];
-  // Striker tuned for high-power 3-4x board rebound
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
    label:'striker',restitution:.86,friction:.03,frictionAir:.022,density:.0055
   });
@@ -701,20 +832,21 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   });
   startNewGame();
 
-  // 4 sub-steps per frame so high-speed shots never pass through walls or coins
   const tick=()=>{
-   const subSteps=4;
-   const dt=(1000/120)/subSteps;
-   for(let s=0;s<subSteps;s++){
-    Engine.update(engine,dt);
-    checkPockets();
-   }
-   applyWoodFriction();
-   render();
-   if(shotActive&&allStopped()){
-    Matter.Body.setVelocity(strikerBody,{x:0,y:0});
-    for(const c of coins)if(!c.pocketed)Matter.Body.setVelocity(c.body,{x:0,y:0});
-    resolveShot();
+   if(!gameScreen.classList.contains('hidden')){
+    const subSteps=4;
+    const dt=(1000/120)/subSteps;
+    for(let s=0;s<subSteps;s++){
+     Engine.update(engine,dt);
+     checkPockets();
+    }
+    applyWoodFriction();
+    render();
+    if(shotActive&&allStopped()){
+     Matter.Body.setVelocity(strikerBody,{x:0,y:0});
+     for(const c of coins)if(!c.pocketed)Matter.Body.setVelocity(c.body,{x:0,y:0});
+     resolveShot();
+    }
    }
    requestAnimationFrame(tick);
   };
@@ -725,18 +857,27 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   gameOver=false;winOverlay.classList.remove('show');
   shotActive=false;aiming=false;strikerPocketed=false;
   score={white:0,black:0};queenState='board';
-  turnOrder=mode==='4P'?['bottom','left','top','right']:['bottom','top'];
+  turnOrder=['bottom','top'];
   turnIdx=0;side=turnOrder[0];
-  diffBtn.classList.toggle('hidden',mode!=='VS BOT');
   createRack();updateHUD();syncSliderForSide();
-  status.textContent=mode==='VS BOT'?'সিঙ্গেল প্লেয়ার (VS BOT) — তোমার ব্রেক শট নাও!':'নতুন গেম শুরু ('+mode+') — BOTTOM (WHITE) ব্রেক শট নাও!';
+  status.textContent='সিঙ্গেল প্লেয়ার (VS BOT) — তোমার ব্রেক শট নাও!';
  }
- modeBtn.addEventListener('click',()=>{
+
+ // Lobby <-> Game Navigation
+ btnPlayBot.addEventListener('click',()=>{
   ensureAudio();
-  const nextIdx=(MODES.indexOf(mode)+1)%MODES.length;
-  mode=MODES[nextIdx];modeBtn.textContent='MODE: '+mode;
-  startNewGame();
+  playWoodKnock(0.75);
+  homeScreen.classList.add('hidden');
+  gameScreen.classList.remove('hidden');
+  initPhysics();
  });
+ homeBtn.addEventListener('click',()=>{
+  clearTimeout(turnTimer);clearBotTimers();clearAim();
+  shotActive=false;aiming=false;
+  gameScreen.classList.add('hidden');
+  homeScreen.classList.remove('hidden');
+ });
+
  diffBtn.addEventListener('click',()=>{
   ensureAudio();
   botDiff=botDiff==='PRO'?'EASY':'PRO';
@@ -815,6 +956,5 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  strikerEl.addEventListener('pointerup',releaseShot);
  strikerEl.addEventListener('pointercancel',()=>{aiming=false;clearAim();});
  window.addEventListener('resize',render);
- initPhysics();
 })();
 </script></body></html>
