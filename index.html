@@ -2,13 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Full Game with Wood Sound FX</title>
+<meta name="theme-color" content="#2b0905"><title>PRIDE CARROM — Ultra-Smooth Wood Physics</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%;}
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(145,36,20,.85),rgba(56,12,6,.96) 55%,#170301);padding:10px;overflow-x:hidden;font-family:Arial,sans-serif}
-
-/* Top HUD & Scoreboard */
 .hud{width:min(94vw,520px);display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 9px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:12px;box-shadow:0 6px 16px #0008;color:#fff0cf}
 .score-box{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 7px;border-radius:8px;border:1px solid transparent;transition:all .2s ease}
 .score-box.active{background:rgba(255,204,102,.16);border-color:#f0b85d;box-shadow:0 0 10px rgba(255,190,85,.25)}
@@ -19,28 +17,21 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .queen-badge.owned{opacity:1;transform:scale(1.1);filter:drop-shadow(0 0 4px #ff5e5e)}
 .queen-badge.pending{opacity:.85;animation:pulseQ .8s infinite alternate}
 @keyframes pulseQ{from{transform:scale(.9)}to{transform:scale(1.2)}}
-
 .hud-controls{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .btn-mini{border:1px solid #d9a054;border-radius:7px;padding:5px 6px;background:linear-gradient(180deg,#7c3318,#421208);color:#ffdf9c;font:700 10px Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .btn-mini:active{transform:translateY(1px)}
 .btn-mini.hidden{display:none}
-
-/* Board & Pieces */
 .board-wrap{width:min(94vw,520px);position:relative}
 .board{width:100%;aspect-ratio:1/1;position:relative;background:#3d1d0a url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png') center/100% 100% no-repeat;box-shadow:0 22px 45px #000e;overflow:hidden;touch-action:none;border-radius:4px}
 .coins-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
-.coin{position:absolute;width:4.6%;height:4.6%;transform:translate(-50%,-50%) scale(1);border-radius:50%;filter:drop-shadow(0 2px 2px #0008);transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .26s ease;will-change:left,top,transform,opacity}
+.coin{position:absolute;width:4.5%;height:4.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;filter:drop-shadow(0 1.5px 1.5px #0008);transition:transform .24s cubic-bezier(.4,0,.2,1),opacity .22s ease;will-change:left,top,transform,opacity}
 .coin img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%}
-.coin.pocketed{transform:translate(-50%,-50%) scale(.12);opacity:0}
-
-/* Striker & Under-Striker Thunder/Glow FX */
-#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;z-index:6;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 3px #000b);transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .26s ease;will-change:left,top,transform,opacity}
-#striker.pocketed{transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none}
+.coin.pocketed{transform:translate(-50%,-50%) scale(.08);opacity:0}
+#striker{position:absolute;width:6.2%;height:6.2%;left:50%;top:80.5%;transform:translate(-50%,-50%) scale(1);border-radius:50%;z-index:6;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 3px #000b);transition:transform .24s cubic-bezier(.4,0,.2,1),opacity .22s ease;will-change:left,top,transform,opacity}
+#striker.pocketed{transform:translate(-50%,-50%) scale(.08);opacity:0;pointer-events:none}
 #striker.bot-lock{cursor:default;pointer-events:none}
 #striker:active{cursor:grabbing}
 #striker img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%;pointer-events:none;position:relative;z-index:2}
-
-/* Dynamic Under-Striker Energy & Thunder Aura */
 #powerAura{position:absolute;left:50%;top:80.5%;width:6.2%;height:6.2%;border-radius:50%;transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:4;will-change:width,height,opacity,box-shadow}
 #thunderRing{position:absolute;left:50%;top:80.5%;width:15%;height:15%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:4;will-change:opacity,transform}
 #thunderRing svg{width:100%;height:100%;overflow:visible}
@@ -48,15 +39,11 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .bolt-arc-gold{fill:none;stroke:#ffe484;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffae2b)}
 @keyframes thunderSpin{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.96)}50%{transform:translate(-50%,-50%) rotate(180deg) scale(1.06)}100%{transform:translate(-50%,-50%) rotate(360deg) scale(.96)}}
 #thunderRing.active{animation:thunderSpin .55s linear infinite}
-
-/* Exact Center-Origin Aim Arrow */
 #aimArrow{position:absolute;left:50%;top:80.5%;width:0;height:4px;margin-top:-2px;transform-origin:0 50%;z-index:5;pointer-events:none;opacity:0;will-change:transform,width}
 #aimArrow .shaft{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(255,244,194,.15) 0%,rgba(255,222,125,.92) 35%,#ff9824 100%);box-shadow:0 0 6px rgba(255,190,70,.7)}
 #aimArrow .head{position:absolute;right:-3px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:12px solid #ffd57e;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;filter:drop-shadow(0 0 4px #ff9d24)}
 #aimArrow.max-power .shaft{background:linear-gradient(90deg,rgba(165,235,255,.2) 0%,#7ce0ff 40%,#ffffff 100%);box-shadow:0 0 10px #45d0ff,0 0 16px #9ce8ff}
 #aimArrow.max-power .head{border-left-color:#ffffff;filter:drop-shadow(0 0 6px #38c8ff)}
-
-/* Slider & Turn Info */
 .slider-wrap{width:min(88vw,460px);padding:9px 14px 12px;background:linear-gradient(180deg,#4e1a10,#2a0b06);border:1.5px solid #b87939;border-radius:14px;box-shadow:0 8px 20px #0009;transition:opacity .2s}
 .slider-wrap.bot-turn{opacity:.65}
 .slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#ffdf9c;font:700 11.5px Arial,sans-serif;letter-spacing:.6px}
@@ -66,10 +53,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 #position::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#7d351c,#e0a14b,#7d351c);border:1px solid #d39a55}
 #position::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
 #position::-moz-range-thumb{width:26px;height:26px;border:1px solid #f3d18c;border-radius:50%;background:#164b91 url('https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-striker-blue.png') center/contain no-repeat;box-shadow:0 2px 7px #000b}
-
 .note{width:min(90vw,480px);color:#f4d9b6;font:12.5px Arial,sans-serif;text-align:center;line-height:1.4;min-height:20px}
-
-/* Winner Overlay */
 .overlay{position:absolute;inset:0;background:rgba(20,4,1,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;color:#ffe4ae;text-align:center;padding:20px}
 .overlay.show{display:flex}
 .overlay h2{font-size:24px;letter-spacing:1px;color:#ffd277;text-shadow:0 2px 10px #000}
@@ -77,7 +61,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .btn-big{border:1.5px solid #e0ad62;border-radius:10px;padding:12px 24px;background:linear-gradient(180deg,#8c3d1e,#4a160b);color:#fff0cf;font:700 13px Arial,sans-serif;letter-spacing:.7px;box-shadow:0 5px 14px #0008;cursor:pointer}
 </style></head>
 <body>
-
 <div class="hud">
  <div class="score-box active" id="whiteBox">
   <span class="coin-dot dot-white"></span>
@@ -96,9 +79,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   <span class="queen-badge" id="blackQueen" title="Queen Status"></span>
  </div>
 </div>
-
 <main class="board-wrap">
- <div class="board" id="board" aria-label="PRIDE CARROM board with AI bot and sound">
+ <div class="board" id="board" aria-label="PRIDE CARROM ultra-smooth wood physics">
   <div class="coins-layer" id="coinsLayer"></div>
   <div id="powerAura" aria-hidden="true"></div>
   <div id="thunderRing" aria-hidden="true">
@@ -116,7 +98,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   </div>
  </div>
 </main>
-
 <div class="slider-wrap" id="sliderWrap">
  <div class="slider-header">
   <span id="turnLabel">TURN: YOU (WHITE)</span>
@@ -124,9 +105,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
  </div>
  <input id="position" type="range" min="22" max="78" step="0.05" value="50">
 </div>
-
 <div class="note" id="status">লোড হচ্ছে...</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
@@ -135,7 +114,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   black:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-coin-black.png',
   queen:'https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride-queen-red.png'
  };
-
  const board=document.getElementById('board');
  const coinsLayer=document.getElementById('coinsLayer');
  const strikerEl=document.getElementById('striker');
@@ -164,146 +142,141 @@ window.addEventListener('DOMContentLoaded',()=>{
  const winSub=document.getElementById('winSub');
  const playAgainBtn=document.getElementById('playAgainBtn');
 
- // --- REALISTIC WOOD CARROM SOUND ENGINE (Web Audio API) ---
- let soundOn=true;
- let audioCtx=null;
- let lastHitTime=0;
-
+ // --- AUTHENTIC HARDWOOD & ACRYLIC CARROM AUDIO ENGINE ---
+ let soundOn=true, audioCtx=null, noiseBuffer=null, lastHitTime=0;
  function ensureAudio(){
   if(!soundOn)return null;
   if(!audioCtx){
    const Ctx=window.AudioContext||window.webkitAudioContext;
-   if(Ctx)audioCtx=new Ctx();
+   if(Ctx){
+    audioCtx=new Ctx();
+    // Create short crisp impulse noise buffer for realistic acrylic-on-wood transient
+    const len=Math.floor(audioCtx.sampleRate*0.045);
+    noiseBuffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    const data=noiseBuffer.getChannelData(0);
+    for(let i=0;i<len;i++){
+     data[i]=(Math.random()*2-1)*Math.exp(-i/(audioCtx.sampleRate*0.007));
+    }
+   }
   }
   if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
   return audioCtx;
  }
 
- // Crisp acrylic/wood coin-to-coin or striker-to-coin clack
- function playWoodClack(intensity=0.6){
+ // Crisp real Carrom acrylic disc clack ("Kot!" / "Thok!")
+ function playCarromClack(intensity=0.6){
   const ctx=ensureAudio();
-  if(!ctx)return;
+  if(!ctx||!noiseBuffer)return;
   const now=ctx.currentTime;
-  if(now-lastHitTime<0.018)return; // Prevent audio clipping on dense break shots
+  if(now-lastHitTime<0.015)return;
   lastHitTime=now;
 
-  const vol=Math.min(0.85,Math.max(0.06,intensity*0.75));
-  const pitchJitter=0.92+Math.random()*0.18;
+  const vol=Math.min(0.95,Math.max(0.08,intensity*0.88));
+  const pitch=0.93+Math.random()*0.15;
 
-  // Primary resonant wood body tone
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  osc.type='triangle';
-  osc.frequency.setValueAtTime(1150*pitchJitter,now);
-  osc.frequency.exponentialRampToValueAtTime(340*pitchJitter,now+0.045);
+  // 1. Sharp filtered noise transient (acrylic disc impact)
+  const src=ctx.createBufferSource();
+  src.buffer=noiseBuffer;
+  const bp=ctx.createBiquadFilter();
+  bp.type='bandpass';
+  bp.frequency.setValueAtTime(1950*pitch,now);
+  bp.Q.setValueAtTime(3.2,now);
+  const nGain=ctx.createGain();
+  nGain.gain.setValueAtTime(vol*1.4,now);
+  nGain.gain.exponentialRampToValueAtTime(0.001,now+0.032);
+  src.connect(bp);bp.connect(nGain);nGain.connect(ctx.destination);
+  src.start(now);
 
-  gain.gain.setValueAtTime(vol,now);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+0.05);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now+0.055);
-
-  // Secondary high-frequency impact snap
-  const snap=ctx.createOscillator();
-  const snapGain=ctx.createGain();
-  snap.type='sine';
-  snap.frequency.setValueAtTime(2650*pitchJitter,now);
-  snap.frequency.exponentialRampToValueAtTime(820*pitchJitter,now+0.025);
-
-  snapGain.gain.setValueAtTime(vol*0.55,now);
-  snapGain.gain.exponentialRampToValueAtTime(0.001,now+0.028);
-
-  snap.connect(snapGain);
-  snapGain.connect(ctx.destination);
-  snap.start(now);
-  snap.stop(now+0.03);
+  // 2. Hardwood body knock resonance
+  const bodyOsc=ctx.createOscillator();
+  const bodyGain=ctx.createGain();
+  bodyOsc.type='triangle';
+  bodyOsc.frequency.setValueAtTime(760*pitch,now);
+  bodyOsc.frequency.exponentialRampToValueAtTime(240*pitch,now+0.038);
+  bodyGain.gain.setValueAtTime(vol*0.65,now);
+  bodyGain.gain.exponentialRampToValueAtTime(0.001,now+0.042);
+  bodyOsc.connect(bodyGain);bodyGain.connect(ctx.destination);
+  bodyOsc.start(now);bodyOsc.stop(now+0.045);
  }
 
- // Deeper wooden frame rail thud
+ // Deep plywood frame rebound thud
  function playRailThud(intensity=0.5){
   const ctx=ensureAudio();
-  if(!ctx)return;
+  if(!ctx||!noiseBuffer)return;
   const now=ctx.currentTime;
-  const vol=Math.min(0.7,Math.max(0.05,intensity*0.6));
+  const vol=Math.min(0.85,Math.max(0.06,intensity*0.75));
 
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
+  const src=ctx.createBufferSource();
+  src.buffer=noiseBuffer;
+  const lp=ctx.createBiquadFilter();
+  lp.type='lowpass';
+  lp.frequency.setValueAtTime(620,now);
+  const nGain=ctx.createGain();
+  nGain.gain.setValueAtTime(vol*0.9,now);
+  nGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+  src.connect(lp);lp.connect(nGain);nGain.connect(ctx.destination);
+  src.start(now);
+
+  const osc=ctx.createOscillator(), gain=ctx.createGain();
   osc.type='sine';
-  osc.frequency.setValueAtTime(320,now);
-  osc.frequency.exponentialRampToValueAtTime(110,now+0.065);
-
-  gain.gain.setValueAtTime(vol,now);
+  osc.frequency.setValueAtTime(235,now);
+  osc.frequency.exponentialRampToValueAtTime(88,now+0.065);
+  gain.gain.setValueAtTime(vol*0.75,now);
   gain.gain.exponentialRampToValueAtTime(0.001,now+0.07);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now+0.075);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+0.075);
  }
 
- // Striker release flick sound
+ // Finger flick release on striker
  function playFlick(power=0.5){
   const ctx=ensureAudio();
-  if(!ctx)return;
+  if(!ctx||!noiseBuffer)return;
   const now=ctx.currentTime;
-  const osc=ctx.createOscillator();
+  const src=ctx.createBufferSource();
+  src.buffer=noiseBuffer;
+  const bp=ctx.createBiquadFilter();
+  bp.type='bandpass';
+  bp.frequency.setValueAtTime(1100+power*600,now);
+  bp.Q.setValueAtTime(2.0,now);
   const gain=ctx.createGain();
-  osc.type='sine';
-  osc.frequency.setValueAtTime(180+power*240,now);
-  osc.frequency.exponentialRampToValueAtTime(90,now+0.06);
-
-  gain.gain.setValueAtTime(0.18+power*0.22,now);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+0.065);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now+0.07);
+  gain.gain.setValueAtTime(0.25+power*0.35,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.035);
+  src.connect(bp);bp.connect(gain);gain.connect(ctx.destination);
+  src.start(now);
  }
 
- // Coin dropping into net/pocket
+ // Pocket drop into net
  function playPocketDrop(isFoul=false){
   const ctx=ensureAudio();
   if(!ctx)return;
   const now=ctx.currentTime;
-
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
+  const osc=ctx.createOscillator(), gain=ctx.createGain();
   osc.type='triangle';
   if(isFoul){
-   osc.frequency.setValueAtTime(260,now);
-   osc.frequency.exponentialRampToValueAtTime(95,now+0.25);
+   osc.frequency.setValueAtTime(240,now);
+   osc.frequency.exponentialRampToValueAtTime(85,now+0.25);
   }else{
-   osc.frequency.setValueAtTime(420,now);
-   osc.frequency.exponentialRampToValueAtTime(175,now+0.14);
+   osc.frequency.setValueAtTime(340,now);
+   osc.frequency.exponentialRampToValueAtTime(145,now+0.13);
   }
-  gain.gain.setValueAtTime(0.35,now);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+(isFoul?0.26:0.15));
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now+(isFoul?0.27:0.16));
+  gain.gain.setValueAtTime(0.32,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+(isFoul?0.26:0.14));
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+(isFoul?0.27:0.15));
  }
 
- // Pleasant chime for Queen cover or Win
  function playChime(notes=[523.25,659.25,783.99]){
   const ctx=ensureAudio();
   if(!ctx)return;
   notes.forEach((freq,i)=>{
    const t=ctx.currentTime+i*0.09;
-   const osc=ctx.createOscillator();
-   const gain=ctx.createGain();
+   const osc=ctx.createOscillator(), gain=ctx.createGain();
    osc.type='triangle';
    osc.frequency.setValueAtTime(freq,t);
-   gain.gain.setValueAtTime(0.22,t);
-   gain.gain.exponentialRampToValueAtTime(0.001,t+0.28);
-   osc.connect(gain);
-   gain.connect(ctx.destination);
-   osc.start(t);
-   osc.stop(t+0.3);
+   gain.gain.setValueAtTime(0.2,t);
+   gain.gain.exponentialRampToValueAtTime(0.001,t+0.26);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(t);osc.stop(t+0.28);
   });
  }
 
@@ -311,35 +284,17 @@ window.addEventListener('DOMContentLoaded',()=>{
  const BASE=80.5;
  const SIDE_BASE={bottom:80.5,top:16.3,left:16.9,right:83.1};
  const SIDE_LIMITS={bottom:[22,78],top:[22.5,77.5],left:[22.5,77.5],right:[22.5,77.5]};
-
- // Natural Pocket Hole Centers (Unchanged)
- const POCKETS=[
-  {x:84,y:84},
-  {x:916,y:84},
-  {x:84,y:916},
-  {x:916,y:916}
- ];
- const COIN_DROP_RADIUS=21;
- const STRIKER_DROP_RADIUS=19;
-
- const WORLD=1000, STRIKER_R=31, COIN_R=23;
+ const POCKETS=[{x:84,y:84},{x:916,y:84},{x:84,y:916},{x:916,y:916}];
+ const COIN_DROP_RADIUS=22, STRIKER_DROP_RADIUS=20;
+ const WORLD=1000, STRIKER_R=31, COIN_R=22.5;
  const SIDE_NAMES={bottom:'BOTTOM',left:'LEFT',top:'TOP',right:'RIGHT'};
  const MODES=['VS BOT','2P','4P'];
 
- let mode='VS BOT';
- let botDiff='PRO';
- let turnOrder=['bottom','top'];
- let turnIdx=0;
- let side='bottom';
-
+ let mode='VS BOT', botDiff='PRO', turnOrder=['bottom','top'], turnIdx=0, side='bottom';
  let engine=null, strikerBody=null, coins=[];
  let aiming=false, aimStart=null, shotActive=false, strikerPocketed=false, botThinking=false;
  let targetAlong=50, aimVector={x:0,y:-1}, pullLength=0, turnTimer=null, botTimers=[], botIntervals=[];
-
- let score={white:0,black:0};
- let queenState='board';
- let shotEvents={white:0,black:0,queen:false,foul:false};
- let gameOver=false;
+ let score={white:0,black:0}, queenState='board', shotEvents={white:0,black:0,queen:false,foul:false}, gameOver=false;
 
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const currentTeam=()=>(mode==='4P'?(side==='bottom'||side==='top'?'white':'black'):(side==='bottom'?'white':'black'));
@@ -351,17 +306,45 @@ window.addEventListener('DOMContentLoaded',()=>{
   botThinking=false;
  }
 
- function strikerPosition(along){
-  if(side==='bottom'){
+ function rawPosForSide(s,along){
+  if(s==='bottom'){
    const v=clamp(Number(along),22,78)*10, b=BASE*10;
    return{x:v,y:b};
   }
-  const [minA,maxA]=SIDE_LIMITS[side];
-  const v=clamp(Number(along),minA,maxA)*10;
-  const b=SIDE_BASE[side]*10;
-  if(side==='top')return{x:v,y:b};
-  if(side==='left')return{x:b,y:v};
+  const [minA,maxA]=SIDE_LIMITS[s];
+  const v=clamp(Number(along),minA,maxA)*10, b=SIDE_BASE[s]*10;
+  if(s==='top')return{x:v,y:b};
+  if(s==='left')return{x:b,y:v};
   return{x:b,y:v};
+ }
+
+ // Check if striker at (pos) overlaps any active coin on board
+ function isPositionBlocked(pos,margin=2){
+  const minSep=STRIKER_R+COIN_R+margin;
+  for(const c of coins){
+   if(c.pocketed)continue;
+   if(Math.hypot(c.body.position.x-pos.x,c.body.position.y-pos.y)<minSep)return true;
+  }
+  return false;
+ }
+
+ // Smart Teleport / Skip: If a coin is in the way along baseline, jump over it to the nearest free spot
+ function findClearBaselineAlong(desiredAlong){
+  const [minA,maxA]=SIDE_LIMITS[side];
+  const clamped=clamp(desiredAlong,minA,maxA);
+  if(!isPositionBlocked(rawPosForSide(side,clamped)))return clamped;
+
+  const dir=clamped>=targetAlong?1:-1;
+  // First search forward in slide direction, then opposite direction
+  for(let pass=0;pass<2;pass++){
+   const stepDir=pass===0?dir:-dir;
+   for(let delta=0.5;delta<=(maxA-minA);delta+=0.5){
+    const cand=clamped+stepDir*delta;
+    if(cand<minA||cand>maxA)break;
+    if(!isPositionBlocked(rawPosForSide(side,cand)))return cand;
+   }
+  }
+  return targetAlong;
  }
 
  function createRack(){
@@ -369,41 +352,27 @@ window.addEventListener('DOMContentLoaded',()=>{
    if(engine&&c.body)Matter.Composite.remove(engine.world,c.body);
    if(c.el)c.el.remove();
   }
-  coins=[];
-  coinsLayer.innerHTML='';
-
-  const cx=500, cy=500, d=COIN_R*2.04;
+  coins=[];coinsLayer.innerHTML='';
+  const cx=500, cy=500, d=COIN_R*2.05;
   const layout=[{x:cx,y:cy,type:'queen'}];
-
   for(let i=0;i<6;i++){
    const ang=i*Math.PI/3;
-   layout.push({
-    x:cx+Math.cos(ang)*d,
-    y:cy+Math.sin(ang)*d,
-    type:i%2===0?'white':'black'
-   });
+   layout.push({x:cx+Math.cos(ang)*d,y:cy+Math.sin(ang)*d,type:i%2===0?'white':'black'});
   }
   const outerPattern=['white','black','black','white','white','black','black','white','white','black','black','white'];
   for(let i=0;i<12;i++){
-   const ang=i*Math.PI/6;
-   const dist=(i%2===0)?d*2:d*Math.sqrt(3);
-   layout.push({
-    x:cx+Math.cos(ang)*dist,
-    y:cy+Math.sin(ang)*dist,
-    type:outerPattern[i]
-   });
+   const ang=i*Math.PI/6, dist=(i%2===0)?d*2:d*Math.sqrt(3);
+   layout.push({x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,type:outerPattern[i]});
   }
-
-  const coinOpt={restitution:.84,friction:.05,frictionAir:.034,density:.0026};
+  // Real powdered wood sliding physics (crisp glide, realistic wood deceleration, no air-hockey float)
+  const coinOpt={restitution:.85,friction:.04,frictionAir:.048,density:.0028};
   layout.forEach((item,idx)=>{
    const body=Matter.Bodies.circle(item.x,item.y,COIN_R,{...coinOpt,label:'coin_'+item.type});
    const el=document.createElement('div');
    el.className='coin';
    const img=document.createElement('img');
-   img.src=ASSETS[item.type];
-   img.alt=item.type+' carrom coin';
-   el.appendChild(img);
-   coinsLayer.appendChild(el);
+   img.src=ASSETS[item.type];img.alt=item.type+' carrom coin';
+   el.appendChild(img);coinsLayer.appendChild(el);
    Matter.Composite.add(engine.world,body);
    coins.push({id:idx,type:item.type,body,el,pocketed:false});
   });
@@ -412,16 +381,14 @@ window.addEventListener('DOMContentLoaded',()=>{
  function returnCoinToCenter(type){
   const target=coins.find(c=>c.type===type&&c.pocketed);
   if(!target)return false;
-
   let rx=500, ry=500;
-  for(let step=0;step<40;step++){
-   const angle=step*0.8, rad=step*8;
+  for(let step=0;step<50;step++){
+   const angle=step*0.85, rad=step*8;
    const tx=500+Math.cos(angle)*rad, ty=500+Math.sin(angle)*rad;
-   const blocked=coins.some(c=>!c.pocketed&&Math.hypot(c.body.position.x-tx,c.body.position.y-ty)<COIN_R*2.2);
+   const blocked=coins.some(c=>!c.pocketed&&Math.hypot(c.body.position.x-tx,c.body.position.y-ty)<COIN_R*2.3);
    if(!blocked){rx=tx;ry=ty;break;}
   }
-  target.pocketed=false;
-  target.el.classList.remove('pocketed');
+  target.pocketed=false;target.el.classList.remove('pocketed');
   Matter.Body.setPosition(target.body,{x:rx,y:ry});
   Matter.Body.setVelocity(target.body,{x:0,y:0});
   Matter.Body.setAngularVelocity(target.body,0);
@@ -434,72 +401,60 @@ window.addEventListener('DOMContentLoaded',()=>{
   blackNameEl.textContent=mode==='VS BOT'?'BOT':'BLACK';
   whiteScoreEl.textContent=String(score.white);
   blackScoreEl.textContent=String(score.black);
-
   const team=currentTeam();
   whiteBox.classList.toggle('active',team==='white');
   blackBox.classList.toggle('active',team==='black');
-
   whiteQueenEl.className='queen-badge';
   blackQueenEl.className='queen-badge';
   if(queenState==='covered_white')whiteQueenEl.classList.add('owned');
   else if(queenState==='pending_white')whiteQueenEl.classList.add('pending');
   else if(queenState==='covered_black')blackQueenEl.classList.add('owned');
   else if(queenState==='pending_black')blackQueenEl.classList.add('pending');
-
   const botNow=isBotTurn();
   slider.disabled=botNow;
   sliderWrap.classList.toggle('bot-turn',botNow);
   strikerEl.classList.toggle('bot-lock',botNow);
-
-  if(botNow){
-   turnLabel.textContent='TURN: AI BOT (BLACK)';
-  }else if(mode==='VS BOT'){
-   turnLabel.textContent='TURN: YOU (WHITE)';
-  }else{
-   turnLabel.textContent='TURN: '+SIDE_NAMES[side]+' ('+team.toUpperCase()+')';
-  }
-
-  if(queenState==='pending_'+team){
-   ruleHint.textContent='COVER QUEEN NOW!';
-  }else if(queenState==='board'){
-   ruleHint.textContent='TARGET: '+team.toUpperCase()+' / QUEEN';
-  }else{
-   ruleHint.textContent='TARGET: '+team.toUpperCase();
-  }
+  if(botNow)turnLabel.textContent='TURN: AI BOT (BLACK)';
+  else if(mode==='VS BOT')turnLabel.textContent='TURN: YOU (WHITE)';
+  else turnLabel.textContent='TURN: '+SIDE_NAMES[side]+' ('+team.toUpperCase()+')';
+  if(queenState==='pending_'+team)ruleHint.textContent='COVER QUEEN NOW!';
+  else if(queenState==='board')ruleHint.textContent='TARGET: '+team.toUpperCase()+' / QUEEN';
+  else ruleHint.textContent='TARGET: '+team.toUpperCase();
  }
 
  function render(){
   if(strikerBody){
    const p=strikerBody.position, x=p.x/WORLD*100, y=p.y/WORLD*100;
-   strikerEl.style.left=x+'%'; strikerEl.style.top=y+'%';
-   aura.style.left=x+'%'; aura.style.top=y+'%';
-   thunderRing.style.left=x+'%'; thunderRing.style.top=y+'%';
-   arrow.style.left=x+'%'; arrow.style.top=y+'%';
+   strikerEl.style.left=x+'%';strikerEl.style.top=y+'%';
+   aura.style.left=x+'%';aura.style.top=y+'%';
+   thunderRing.style.left=x+'%';thunderRing.style.top=y+'%';
+   arrow.style.left=x+'%';arrow.style.top=y+'%';
   }
   for(const c of coins){
    if(c.pocketed)continue;
    const p=c.body.position;
-   c.el.style.left=(p.x/WORLD*100)+'%';
-   c.el.style.top=(p.y/WORLD*100)+'%';
+   c.el.style.left=(p.x/WORLD*100)+'%';c.el.style.top=(p.y/WORLD*100)+'%';
   }
  }
 
- function placeStriker(){
+ // Place striker cleanly without colliding or nudging coins during baseline placement
+ function placeStriker(desiredAlong=targetAlong){
   if(!strikerBody||shotActive||aiming||strikerPocketed||gameOver)return;
+  const safeAlong=findClearBaselineAlong(desiredAlong);
+  targetAlong=safeAlong;
+  slider.value=String(safeAlong);
   strikerEl.classList.remove('pocketed');
+  Matter.Body.setStatic(strikerBody,true); // Prevent physics push while positioning
   Matter.Body.setVelocity(strikerBody,{x:0,y:0});
   Matter.Body.setAngularVelocity(strikerBody,0);
-  Matter.Body.setPosition(strikerBody,strikerPosition(targetAlong));
+  Matter.Body.setPosition(strikerBody,rawPosForSide(side,safeAlong));
   render();
  }
 
  function syncSliderForSide(){
   const [minA,maxA]=SIDE_LIMITS[side];
-  slider.min=String(minA);
-  slider.max=String(maxA);
-  targetAlong=50;
-  slider.value='50';
-  placeStriker();
+  slider.min=String(minA);slider.max=String(maxA);
+  placeStriker(50);
  }
 
  function distToSegment(px,py,ax,ay,bx,by){
@@ -508,7 +463,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   const t=clamp((wx*vx+wy*vy)/len2,0,1);
   return Math.hypot(px-(ax+t*vx),py-(ay+t*vy));
  }
-
  function isPathClear(ax,ay,bx,by,ignoreIds,clearance){
   for(const c of coins){
    if(c.pocketed||ignoreIds.includes(c.id))continue;
@@ -517,115 +471,81 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   return true;
  }
-
  function planBotShot(){
-  const botY=SIDE_BASE.top*10;
-  const [minA,maxA]=SIDE_LIMITS.top;
+  const botY=SIDE_BASE.top*10, [minA,maxA]=SIDE_LIMITS.top;
   const activeCoins=coins.filter(c=>!c.pocketed);
-
   const centerCluster=activeCoins.filter(c=>Math.hypot(c.body.position.x-500,c.body.position.y-500)<135);
   if(centerCluster.length>=11){
-   const along=clamp(46+Math.random()*8,minA,maxA);
-   const sx=along*10;
-   const aimX=500+(Math.random()*16-8);
-   const aimY=500;
+   const along=findClearBaselineAlong(46+Math.random()*8), sx=along*10;
+   const aimX=500+(Math.random()*16-8), aimY=500;
    const dx=aimX-sx, dy=aimY-botY, len=Math.hypot(dx,dy)||1;
-   return{along,dirX:dx/len,dirY:dy/len,power:0.95};
+   return{along,dirX:dx/len,dirY:dy/len,power:0.96};
   }
-
   const targets=activeCoins.filter(c=>{
    if(queenState==='pending_black')return c.type==='black';
    return c.type==='black'||(c.type==='queen'&&queenState==='board');
   });
-
-  let bestShot=null;
-  let bestScore=-Infinity;
-
+  let bestShot=null, bestScore=-Infinity;
   for(const coin of targets){
    const cp=coin.body.position;
    for(const pk of POCKETS){
-    const toPkX=pk.x-cp.x, toPkY=pk.y-cp.y;
-    const distToPk=Math.hypot(toPkX,toPkY)||1;
+    const toPkX=pk.x-cp.x, toPkY=pk.y-cp.y, distToPk=Math.hypot(toPkX,toPkY)||1;
     const ux=toPkX/distToPk, uy=toPkY/distToPk;
-
-    const ghostX=cp.x-ux*(STRIKER_R+COIN_R-2);
-    const ghostY=cp.y-uy*(STRIKER_R+COIN_R-2);
-
+    const ghostX=cp.x-ux*(STRIKER_R+COIN_R-2), ghostY=cp.y-uy*(STRIKER_R+COIN_R-2);
     if(!isPathClear(cp.x,cp.y,pk.x,pk.y,[coin.id],COIN_R*1.85))continue;
-
     for(let along=minA;along<=maxA;along+=2.5){
-     const sx=along*10, sy=botY;
-     const shotX=ghostX-sx, shotY=ghostY-sy;
-     const shotDist=Math.hypot(shotX,shotY)||1;
+     const pos=rawPosForSide('top',along);
+     if(isPositionBlocked(pos,1))continue;
+     const shotX=ghostX-pos.x, shotY=ghostY-pos.y, shotDist=Math.hypot(shotX,shotY)||1;
      const sdx=shotX/shotDist, sdy=shotY/shotDist;
-
      const cutDot=sdx*ux+sdy*uy;
      if(cutDot<0.28)continue;
-
-     if(!isPathClear(sx,sy,ghostX,ghostY,[coin.id],STRIKER_R+COIN_R-4))continue;
-
+     if(!isPathClear(pos.x,pos.y,ghostX,ghostY,[coin.id],STRIKER_R+COIN_R-4))continue;
      let sc=cutDot*120 - distToPk*0.09 - shotDist*0.04;
      if(coin.type==='queen'&&score.black>=1)sc+=28;
      if(queenState==='pending_black'&&coin.type==='black')sc+=40;
-
      if(sc>bestScore){
       bestScore=sc;
-      const reqPower=clamp(0.46+(shotDist+distToPk)/1450+(1-cutDot)*0.22,0.45,0.92);
+      const reqPower=clamp(0.48+(shotDist+distToPk)/1350+(1-cutDot)*0.22,0.48,0.94);
       bestShot={along,dirX:sdx,dirY:sdy,power:reqPower};
      }
     }
    }
   }
-
   if(!bestShot&&targets.length){
-   const pick=targets[Math.floor(Math.random()*targets.length)];
-   const cp=pick.body.position;
-   const along=clamp(cp.x/10+(Math.random()*12-6),minA,maxA);
-   const sx=along*10;
-   const dx=cp.x-sx, dy=cp.y-botY, len=Math.hypot(dx,dy)||1;
-   bestShot={along,dirX:dx/len,dirY:dy/len,power:0.68};
+   const pick=targets[Math.floor(Math.random()*targets.length)], cp=pick.body.position;
+   const along=findClearBaselineAlong(cp.x/10+(Math.random()*12-6));
+   const pos=rawPosForSide('top',along);
+   const dx=cp.x-pos.x, dy=cp.y-pos.y, len=Math.hypot(dx,dy)||1;
+   bestShot={along,dirX:dx/len,dirY:dy/len,power:0.7};
   }
-
-  if(!bestShot){
-   bestShot={along:50,dirX:0,dirY:1,power:0.75};
-  }
-
-  const spread=botDiff==='PRO'?0.018:0.065;
+  if(!bestShot)bestShot={along:findClearBaselineAlong(50),dirX:0,dirY:1,power:0.76};
+  const spread=botDiff==='PRO'?0.016:0.065;
   const baseAng=Math.atan2(bestShot.dirY,bestShot.dirX)+(Math.random()*2-1)*spread;
-  bestShot.dirX=Math.cos(baseAng);
-  bestShot.dirY=Math.sin(baseAng);
-  if(botDiff==='EASY')bestShot.power=clamp(bestShot.power+(Math.random()*0.18-0.09),0.4,0.95);
+  bestShot.dirX=Math.cos(baseAng);bestShot.dirY=Math.sin(baseAng);
+  if(botDiff==='EASY')bestShot.power=clamp(bestShot.power+(Math.random()*0.18-0.09),0.45,0.95);
   return bestShot;
  }
-
  function runBotTurn(){
   if(!isBotTurn()||shotActive||botThinking||gameOver)return;
   botThinking=true;
   status.textContent='AI BOT চিন্তা করছে...';
-
-  const plan=planBotShot();
-  const startAlong=targetAlong;
-  const slideSteps=18;
+  const plan=planBotShot(), startAlong=targetAlong, slideSteps=16;
   let step=0;
-
   const slideInterval=setInterval(()=>{
    if(!isBotTurn()){clearInterval(slideInterval);botThinking=false;return;}
    step++;
-   const t=step/slideSteps;
-   const ease=1-Math.pow(1-t,3);
-   targetAlong=startAlong+(plan.along-startAlong)*ease;
-   slider.value=String(targetAlong);
-   placeStriker();
-
+   const t=step/slideSteps, ease=1-Math.pow(1-t,3);
+   placeStriker(startAlong+(plan.along-startAlong)*ease);
    if(step>=slideSteps){
     clearInterval(slideInterval);
+    placeStriker(plan.along);
     const t2=setTimeout(()=>{
      if(!isBotTurn()){botThinking=false;return;}
      status.textContent='AI BOT নিশানা নিচ্ছে...';
      aimVector={x:plan.dirX,y:plan.dirY};
      let chargeStep=0;
-     const chargeMax=14;
-     const targetPull=plan.power*230;
+     const chargeMax=14, targetPull=plan.power*230;
      const chargeInt=setInterval(()=>{
       if(!isBotTurn()){clearInterval(chargeInt);clearAim();botThinking=false;return;}
       chargeStep++;
@@ -634,45 +554,48 @@ window.addEventListener('DOMContentLoaded',()=>{
       if(chargeStep>=chargeMax){
        clearInterval(chargeInt);
        const t3=setTimeout(()=>{
-        clearAim();
-        botThinking=false;
+        clearAim();botThinking=false;
         if(!isBotTurn())return;
-        const speed=1.6+Math.pow(plan.power,1.32)*42;
-        shotEvents={white:0,black:0,queen:false,foul:false};
-        playFlick(plan.power);
-        Matter.Body.setVelocity(strikerBody,{x:plan.dirX*speed,y:plan.dirY*speed});
-        shotActive=true;
-        status.textContent='';
-       },180);
+        fireStriker(plan.dirX,plan.dirY,plan.power);
+       },170);
        botTimers.push(t3);
       }
-     },28);
+     },26);
      botIntervals.push(chargeInt);
-    },320);
+    },300);
     botTimers.push(t2);
    }
-  },24);
+  },22);
   botIntervals.push(slideInterval);
  }
 
+ // Fire striker cleanly from static placement into dynamic motion
+ function fireStriker(dirX,dirY,power){
+  const speed=2.2+Math.pow(power,1.3)*46;
+  shotEvents={white:0,black:0,queen:false,foul:false};
+  Matter.Body.setStatic(strikerBody,false);
+  Matter.Body.setVelocity(strikerBody,{x:dirX*speed,y:dirY*speed});
+  playFlick(power);
+  shotActive=true;
+  status.textContent='';
+ }
+
+ // Prevent coin overlap when dropping into pockets
  function checkPockets(){
   if(!shotActive)return;
-
   for(const c of coins){
    if(c.pocketed)continue;
    const p=c.body.position;
    for(const pk of POCKETS){
     if(Math.hypot(p.x-pk.x,p.y-pk.y)<=COIN_DROP_RADIUS){
      c.pocketed=true;
-     playPocketDrop(false);
-     const vx=c.body.velocity.x, vy=c.body.velocity.y;
-     const dropX=clamp(p.x+vx*1.4,pk.x-8,pk.x+8);
-     const dropY=clamp(p.y+vy*1.4,pk.y-8,pk.y+8);
-     c.el.style.left=(dropX/WORLD*100)+'%';
-     c.el.style.top=(dropY/WORLD*100)+'%';
-     c.el.classList.add('pocketed');
+     // Remove physical body immediately so subsequent coins never overlap or bounce off a pocketed coin
      Matter.Composite.remove(engine.world,c.body);
-
+     playPocketDrop(false);
+     // Keep visual drop centered in pocket hole
+     c.el.style.left=(pk.x/WORLD*100)+'%';
+     c.el.style.top=(pk.y/WORLD*100)+'%';
+     c.el.classList.add('pocketed');
      if(c.type==='white'){score.white++;shotEvents.white++;}
      else if(c.type==='black'){score.black++;shotEvents.black++;}
      else if(c.type==='queen'){shotEvents.queen=true;}
@@ -681,32 +604,29 @@ window.addEventListener('DOMContentLoaded',()=>{
     }
    }
   }
-
   if(!strikerPocketed&&strikerBody){
    const sp=strikerBody.position;
    for(const pk of POCKETS){
     if(Math.hypot(sp.x-pk.x,sp.y-pk.y)<=STRIKER_DROP_RADIUS){
-     strikerPocketed=true;
-     shotEvents.foul=true;
-     playPocketDrop(true);
-     const vx=strikerBody.velocity.x, vy=strikerBody.velocity.y;
-     const dropX=clamp(sp.x+vx*1.3,pk.x-7,pk.x+7);
-     const dropY=clamp(sp.y+vy*1.3,pk.y-7,pk.y+7);
+     strikerPocketed=true;shotEvents.foul=true;
+     Matter.Body.setStatic(strikerBody,true);
      Matter.Body.setVelocity(strikerBody,{x:0,y:0});
-     Matter.Body.setPosition(strikerBody,{x:dropX,y:dropY});
-     render();
-     strikerEl.classList.add('pocketed');
+     Matter.Body.setPosition(strikerBody,{x:pk.x,y:pk.y});
+     playPocketDrop(true);
+     render();strikerEl.classList.add('pocketed');
      break;
     }
    }
   }
  }
 
+ // Authentic wood surface braking curve: smooth powder glide at high speed, natural wood grab as it slows
  function applyWoodFriction(){
   const dampBody=(b)=>{
+   if(b.isStatic)return;
    const speed=Math.hypot(b.velocity.x,b.velocity.y);
-   if(speed>0&&speed<2.2){
-    const factor=speed<0.35?0.82:0.955;
+   if(speed>0&&speed<4.5){
+    const factor=speed<0.45?0.80:0.962;
     Matter.Body.setVelocity(b,{x:b.velocity.x*factor,y:b.velocity.y*factor});
    }
   };
@@ -715,7 +635,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  }
 
  function allStopped(){
-  if(!strikerPocketed&&strikerBody&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.14)return false;
+  if(!strikerPocketed&&strikerBody&&!strikerBody.isStatic&&Math.hypot(strikerBody.velocity.x,strikerBody.velocity.y)>=.14)return false;
   for(const c of coins){
    if(!c.pocketed&&Math.hypot(c.body.velocity.x,c.body.velocity.y)>=.14)return false;
   }
@@ -747,59 +667,42 @@ window.addEventListener('DOMContentLoaded',()=>{
   const team=currentTeam();
   const actor=isBotTurn()?'AI BOT':(mode==='VS BOT'?'তুমি':SIDE_NAMES[side]);
   const myCount=shotEvents[team];
-  let keepTurn=false;
-  let msg='';
-
+  let keepTurn=false, msg='';
   if(shotEvents.foul){
    msg='FOUL! '+actor+' স্ট্রাইকার পকেটে ফেলেছে। ';
    if(queenState==='pending_'+team||shotEvents.queen){
-    queenState='board';
-    returnCoinToCenter('queen');
-    msg+='রানি বোর্ডে ফিরে গেছে। ';
+    queenState='board';returnCoinToCenter('queen');msg+='রানি বোর্ডে ফিরে গেছে। ';
    }
    if(score[team]>0){
-    score[team]--;
-    returnCoinToCenter(team);
-    msg+='পেনাল্টি হিসেবে ১টি '+team.toUpperCase()+' গুটি ফেরত এলো।';
+    score[team]--;returnCoinToCenter(team);msg+='পেনাল্টি হিসেবে ১টি '+team.toUpperCase()+' গুটি ফেরত এলো।';
    }
    keepTurn=false;
   }else{
    if(queenState==='pending_'+team){
     if(myCount>0){
-     queenState='covered_'+team;
-     keepTurn=true;
-     playChime([587.33,739.99,880]);
+     queenState='covered_'+team;keepTurn=true;playChime([587.33,739.99,880]);
      msg='দারুণ! '+actor+' রানি (QUEEN) কভার করেছে! আবার চাল।';
     }else{
-     queenState='board';
-     returnCoinToCenter('queen');
-     keepTurn=false;
+     queenState='board';returnCoinToCenter('queen');keepTurn=false;
      msg='রানি কভার হয়নি — রানি আবার বোর্ডের মাঝখানে ফিরে গেছে।';
     }
    }else if(shotEvents.queen){
     if(myCount>0){
-     queenState='covered_'+team;
-     keepTurn=true;
-     playChime([587.33,739.99,880]);
+     queenState='covered_'+team;keepTurn=true;playChime([587.33,739.99,880]);
      msg='অসাধারণ! '+actor+' রানি ও নিজের গুটি একসাথে ফেলে রানি কভার করেছে!';
     }else{
-     queenState='pending_'+team;
-     keepTurn=true;
-     playChime([523.25,659.25]);
+     queenState='pending_'+team;keepTurn=true;playChime([523.25,659.25]);
      msg=actor+' রানি পকেটে ফেলেছে! কভার করার জন্য পরের শটে নিজের গুটি ফেলতে হবে।';
     }
    }else if(myCount>0){
     keepTurn=true;
     msg='চমৎকার শট! '+myCount+'টি '+team.toUpperCase()+' গুটি পকেটে পড়েছে — আবার চাল।';
    }else{
-    keepTurn=false;
-    msg='কোনো গুটি পড়েনি — চাল বদল হচ্ছে।';
+    keepTurn=false;msg='কোনো গুটি পড়েনি — চাল বদল হচ্ছে।';
    }
   }
-
   updateHUD();
   if(checkWinner())return;
-
   status.textContent=msg;
   clearTimeout(turnTimer);
   turnTimer=setTimeout(()=>{
@@ -808,14 +711,13 @@ window.addEventListener('DOMContentLoaded',()=>{
     side=turnOrder[turnIdx];
    }
    strikerPocketed=false;
-   updateHUD();
-   syncSliderForSide();
+   updateHUD();syncSliderForSide();
    if(isBotTurn()){
     runBotTurn();
    }else if(!keepTurn){
     status.textContent=mode==='VS BOT'?'তোমার চাল — স্ট্রাইকার বসিয়ে শট নাও।':SIDE_NAMES[side]+' ('+currentTeam().toUpperCase()+') এর চাল।';
    }
-  },strikerPocketed?1100:500);
+  },strikerPocketed?1000:450);
  }
 
  function initPhysics(){
@@ -824,11 +726,10 @@ window.addEventListener('DOMContentLoaded',()=>{
    return;
   }
   const {Engine,Bodies,Composite,Events}=Matter;
-  engine=Engine.create({enableSleeping:false});
+  engine=Engine.create({enableSleeping:false,positionIterations:10,velocityIterations:8});
   engine.gravity.x=0;engine.gravity.y=0;
-
   const t=10, bottomWall=48, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
-  const railOpt={isStatic:true,label:'rail',restitution:.78,friction:.12,frictionStatic:.18};
+  const railOpt={isStatic:true,label:'rail',restitution:.78,friction:.10,frictionStatic:.15};
   const rails=[
    Bodies.rectangle(500,topWall,gapB-gapA,t,railOpt),
    Bodies.rectangle(500,1000-bottomWall,gapB-gapA,t,railOpt),
@@ -840,35 +741,35 @@ window.addEventListener('DOMContentLoaded',()=>{
    Bodies.rectangle(982,500,20,1000,railOpt)
   ];
   strikerBody=Bodies.circle(500,BASE*10,STRIKER_R,{
-   label:'striker',restitution:.62,friction:.08,frictionAir:.031,density:.0048
+   label:'striker',isStatic:true,restitution:.65,friction:.06,frictionAir:.044,density:.0052
   });
   Composite.add(engine.world,[...rails,strikerBody]);
-
-  // Collision Audio Triggers
   Events.on(engine,'collisionStart',e=>{
+   if(!shotActive)return;
    for(const pair of e.pairs){
     const {bodyA,bodyB}=pair;
-    const relVx=bodyA.velocity.x-bodyB.velocity.x;
-    const relVy=bodyA.velocity.y-bodyB.velocity.y;
+    const relVx=bodyA.velocity.x-bodyB.velocity.x, relVy=bodyA.velocity.y-bodyB.velocity.y;
     const impact=Math.hypot(relVx,relVy);
-    if(impact<0.6)continue;
+    if(impact<0.65)continue;
     const norm=clamp(impact/28,0.08,1);
-    if(bodyA.label==='rail'||bodyB.label==='rail'){
-     playRailThud(norm);
-    }else{
-     playWoodClack(norm);
-    }
+    if(bodyA.label==='rail'||bodyB.label==='rail')playRailThud(norm);
+    else playCarromClack(norm);
    }
   });
-
   startNewGame();
 
+  // Ultra-smooth 240Hz sub-stepped physics loop so fast shots never tunnel or jitter
   const tick=()=>{
-   Engine.update(engine,1000/120);
+   const subSteps=2;
+   const dt=(1000/120)/subSteps;
+   for(let s=0;s<subSteps;s++){
+    Engine.update(engine,dt);
+    checkPockets();
+   }
    applyWoodFriction();
-   checkPockets();
    render();
    if(shotActive&&allStopped()){
+    Matter.Body.setStatic(strikerBody,true);
     Matter.Body.setVelocity(strikerBody,{x:0,y:0});
     for(const c of coins)if(!c.pocketed)Matter.Body.setVelocity(c.body,{x:0,y:0});
     resolveShot();
@@ -879,31 +780,21 @@ window.addEventListener('DOMContentLoaded',()=>{
  }
 
  function startNewGame(){
-  clearTimeout(turnTimer);
-  clearBotTimers();
-  clearAim();
-  gameOver=false;
-  winOverlay.classList.remove('show');
-  shotActive=false;
-  aiming=false;
-  strikerPocketed=false;
-  score={white:0,black:0};
-  queenState='board';
+  clearTimeout(turnTimer);clearBotTimers();clearAim();
+  gameOver=false;winOverlay.classList.remove('show');
+  shotActive=false;aiming=false;strikerPocketed=false;
+  score={white:0,black:0};queenState='board';
   turnOrder=mode==='4P'?['bottom','left','top','right']:['bottom','top'];
-  turnIdx=0;
-  side=turnOrder[0];
+  turnIdx=0;side=turnOrder[0];
   diffBtn.classList.toggle('hidden',mode!=='VS BOT');
-  createRack();
-  updateHUD();
-  syncSliderForSide();
+  createRack();updateHUD();syncSliderForSide();
   status.textContent=mode==='VS BOT'?'সিঙ্গেল প্লেয়ার (VS BOT) — তোমার ব্রেক শট নাও!':'নতুন গেম শুরু ('+mode+') — BOTTOM (WHITE) ব্রেক শট নাও!';
  }
 
  modeBtn.addEventListener('click',()=>{
   ensureAudio();
   const nextIdx=(MODES.indexOf(mode)+1)%MODES.length;
-  mode=MODES[nextIdx];
-  modeBtn.textContent='MODE: '+mode;
+  mode=MODES[nextIdx];modeBtn.textContent='MODE: '+mode;
   startNewGame();
  });
  diffBtn.addEventListener('click',()=>{
@@ -915,10 +806,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  soundBtn.addEventListener('click',()=>{
   soundOn=!soundOn;
   soundBtn.textContent='SOUND: '+(soundOn?'ON':'OFF');
-  if(soundOn){
-   ensureAudio();
-   playWoodClack(0.7);
-  }
+  if(soundOn){ensureAudio();playCarromClack(0.75);}
  });
  resetBtn.addEventListener('click',()=>{ensureAudio();startNewGame();});
  playAgainBtn.addEventListener('click',()=>{ensureAudio();startNewGame();});
@@ -926,60 +814,44 @@ window.addEventListener('DOMContentLoaded',()=>{
  slider.addEventListener('input',e=>{
   if(shotActive||aiming||strikerPocketed||gameOver||isBotTurn())return;
   ensureAudio();
-  const [minA,maxA]=SIDE_LIMITS[side];
-  targetAlong=clamp(Number(e.target.value),minA,maxA);
-  placeStriker();
+  placeStriker(Number(e.target.value));
  });
 
  function point(e){
   const r=board.getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width*WORLD,y:(e.clientY-r.top)/r.height*WORLD};
  }
-
  function updateAim(){
-  const power=clamp(pullLength/230,0,1);
-  const angle=Math.atan2(aimVector.y,aimVector.x);
-
+  const power=clamp(pullLength/230,0,1), angle=Math.atan2(aimVector.y,aimVector.x);
   arrow.style.width=(6+power*25)+'%';
   arrow.style.transform='rotate('+angle+'rad)';
   arrow.style.opacity=power>0.03?'1':'0';
   arrow.classList.toggle('max-power',power>=0.78);
-
   const size=6.2+power*13;
-  aura.style.width=size+'%';
-  aura.style.height=size+'%';
+  aura.style.width=size+'%';aura.style.height=size+'%';
   aura.style.opacity=String(clamp(0.18+power*0.75,0,0.95));
-
   if(power<0.45){
    aura.style.background='radial-gradient(circle, rgba(255,232,150,.75) 25%, rgba(255,175,60,.28) 65%, transparent 75%)';
    aura.style.boxShadow='0 0 10px rgba(255,195,80,.45)';
-   thunderRing.style.opacity='0';
-   thunderRing.classList.remove('active');
+   thunderRing.style.opacity='0';thunderRing.classList.remove('active');
   }else if(power<0.78){
    aura.style.background='radial-gradient(circle, rgba(255,245,190,.85) 20%, rgba(110,215,255,.42) 60%, transparent 75%)';
    aura.style.boxShadow='0 0 16px rgba(100,210,255,.65), 0 0 24px rgba(255,190,70,.5)';
-   thunderRing.style.opacity=String((power-0.45)*1.4);
-   thunderRing.classList.add('active');
+   thunderRing.style.opacity=String((power-0.45)*1.4);thunderRing.classList.add('active');
   }else{
    aura.style.background='radial-gradient(circle, rgba(255,255,255,.95) 20%, rgba(65,205,255,.65) 55%, rgba(255,200,70,.3) 72%, transparent 80%)';
    aura.style.boxShadow='0 0 22px #45d0ff, 0 0 36px rgba(135,230,255,.85)';
-   thunderRing.style.opacity='1';
-   thunderRing.classList.add('active');
+   thunderRing.style.opacity='1';thunderRing.classList.add('active');
   }
  }
-
  function clearAim(){
-  aura.style.opacity='0';
-  thunderRing.style.opacity='0';
-  thunderRing.classList.remove('active');
-  arrow.style.opacity='0';
+  aura.style.opacity='0';thunderRing.style.opacity='0';
+  thunderRing.classList.remove('active');arrow.style.opacity='0';
   arrow.classList.remove('max-power');
  }
-
  strikerEl.addEventListener('pointerdown',e=>{
   if(!strikerBody||shotActive||strikerPocketed||gameOver||isBotTurn())return;
-  e.preventDefault();
-  ensureAudio();
+  e.preventDefault();ensureAudio();
   aiming=true;aimStart=point(e);pullLength=0;
   aimVector={x:side==='left'?1:side==='right'?-1:0,y:side==='bottom'?-1:side==='top'?1:0};
   strikerEl.setPointerCapture(e.pointerId);
@@ -998,18 +870,13 @@ window.addEventListener('DOMContentLoaded',()=>{
   const q=point(e),dx=aimStart.x-q.x,dy=aimStart.y-q.y,len=Math.hypot(dx,dy);
   aiming=false;clearAim();
   if(len>7){
-   const power=clamp(len/230,0,1),speed=1.6+Math.pow(power,1.32)*42;
-   shotEvents={white:0,black:0,queen:false,foul:false};
-   playFlick(power);
-   Matter.Body.setVelocity(strikerBody,{x:dx/(len||1)*speed,y:dy/(len||1)*speed});
-   shotActive=true;
-   status.textContent='';
+   const power=clamp(len/230,0,1);
+   fireStriker(dx/(len||1),dy/(len||1),power);
   }else status.textContent='আরও একটু পিছনে টেনে ছাড়ো।';
  }
  strikerEl.addEventListener('pointerup',releaseShot);
  strikerEl.addEventListener('pointercancel',()=>{aiming=false;clearAim();});
  window.addEventListener('resize',render);
-
  initPhysics();
 });
 </script></body></html>
