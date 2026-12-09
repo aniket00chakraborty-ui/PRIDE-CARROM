@@ -52,19 +52,19 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
  const ring=document.getElementById('powerRing');
  const arrow=document.getElementById('aimArrow');
 
- // Approved Bottom Baseline (Unchanged) & PNG-measured Baselines for Top, Left, Right
+ // Approved Bottom Baseline (Unchanged) & Refined Baselines for Top, Left, Right
  const BASE=80.5;
  const SIDE_BASE={
   bottom:80.5,
-  top:18.2,
-  left:17.6,
-  right:82.4
+  top:19.5,
+  left:19.4,
+  right:80.6
  };
  const SIDE_LIMITS={
   bottom:[22,78],
-  top:[21.2,78.8],
-  left:[21.2,78.8],
-  right:[21.2,78.8]
+  top:[22.5,77.5],
+  left:[22.5,77.5],
+  right:[22.5,77.5]
  };
 
  const R=31, WORLD=1000;
@@ -106,8 +106,7 @@ html,body{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:col
   const engine=Engine.create({enableSleeping:false});
   engine.gravity.x=0;engine.gravity.y=0;
 
-  // Bottom rail remains untouched (wall = 48 -> y = 952).
-  // Top, Left, and Right rails adjusted slightly outward to match inner wood cushion edge and eliminate gaps.
+  // Hitboxes verified and kept unchanged
   const t=10, bottomWall=48, topWall=41, leftWall=39, rightWall=39, gapA=112, gapB=888;
   const railOpt={isStatic:true,restitution:.78,friction:.12,frictionStatic:.18};
   const rails=[
